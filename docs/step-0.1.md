@@ -58,8 +58,6 @@ Run `make repl`, then:
 (hp/ one (string->hp "0"))    ; DATA ERROR
 ```
 
-CHICKEN prints some `Note: re-importing` lines when it starts. They are harmless.
-
 The second answer is not 1, and that is correct: the 1/3 was rounded to ten digits first.
 
 ## Exercises
@@ -76,4 +74,4 @@ The second answer is not 1, and that is correct: the 1/3 was rounded to ten digi
 We round every exact result once. The real machine carries a few extra digits inside,
 so a last digit could differ in rare cases.
 
-<sub>v0.2.0 · made by Claude AI</sub>
+<sub>v0.3.0 · made by Claude AI</sub>

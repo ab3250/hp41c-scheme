@@ -1,5 +1,5 @@
 ;;;; hp41/stack.scm -- the four-level RPN stack
-;;;; hp41c-scheme v0.2.0 -- made by Claude AI
+;;;; hp41c-scheme v0.3.0 -- made by Claude AI
 ;;;
 ;;;     T   top
 ;;;     Z
@@ -19,9 +19,11 @@
           stack-x stack-y stack-z stack-t   ; look at the registers
           stack-last-x stack-lift?
           stack-push                        ; a number arrives
+          stack-set-x                       ; ...and changes as you type
           stack-enter                       ; ENTER
           stack-clear-x stack-clear         ; CLX, CLST
-          stack-swap stack-roll-down        ; X<>Y, RDN
+          stack-swap                        ; X<>Y
+          stack-roll-down stack-roll-up     ; RDN, R^
           stack-recall-last-x               ; LASTX
           stack-change-sign                 ; CHS
           stack-apply-1 stack-apply-2)      ; 1/X and friends, + - * /
@@ -64,6 +66,11 @@
           (with-levels s number (stack-x s) (stack-y s) (stack-z s))
           (with-levels s number (stack-y s) (stack-z s) (stack-t s))))
 
+    ;; Replace X and nothing else.  Used while a number is being typed,
+    ;; when each digit gives X a new value.
+    (define (stack-set-x s number)
+      (with-levels s number (stack-y s) (stack-z s) (stack-t s)))
+
     ;; ENTER copies X up into Y and turns lift off, so that the next
     ;; number replaces the copy left in X.
     (define (stack-enter s)
@@ -89,6 +96,10 @@
     ;; RDN: everything moves down one, and X goes round to T.
     (define (stack-roll-down s)
       (with-levels s (stack-y s) (stack-z s) (stack-t s) (stack-x s)))
+
+    ;; R^: everything moves up one, and T comes round to X.
+    (define (stack-roll-up s)
+      (with-levels s (stack-t s) (stack-x s) (stack-y s) (stack-z s)))
 
     (define (stack-recall-last-x s)
       (stack-push s (stack-last-x s)))
