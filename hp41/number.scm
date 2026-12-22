@@ -1,5 +1,5 @@
 ;;;; hp41/number.scm -- HP-41C style decimal numbers
-;;;; hp41c-scheme v0.1.1 -- made by Claude AI
+;;;; hp41c-scheme v0.2.0 -- made by Claude AI
 ;;;
 ;;; An HP-41C register holds a sign, a 10-digit decimal mantissa and
 ;;; a 2-digit exponent.  We store the same thing as two integers:
@@ -15,7 +15,7 @@
   (export hp? hp-mantissa hp-exponent     ; look inside a number
           exact->hp hp->exact             ; convert to and from Scheme numbers
           string->hp hp->string           ; convert to and from text
-          hp+ hp- hp* hp/                 ; arithmetic
+          hp+ hp- hp* hp/ hp-negate       ; arithmetic
           hp=? hp<? hp-zero?              ; comparison
           hp-error? hp-error-message)     ; calculator errors
 
@@ -115,6 +115,11 @@
       (if (hp-zero? b)
           (fail "DATA ERROR")
           (exact->hp (/ (hp->exact a) (hp->exact b)))))
+
+    ;; Flipping the sign never needs rounding, so build the result
+    ;; directly.  Zero stays zero, because (- 0) is 0.
+    (define (hp-negate x)
+      (make-hp (- (hp-mantissa x)) (hp-exponent x)))
 
     ;;; --- Comparison --------------------------------------------------
 

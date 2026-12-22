@@ -64,8 +64,8 @@ The second answer is not 1, and that is correct: the 1/3 was rounded to ten digi
 
 ## Exercises
 
-1. Add `hp-negate`, the CHS key. Export it and write a test for it.
-   What should happen to zero?
+1. Write `hp-negate`, the CHS key, yourself. What should happen to zero?
+   (It was added to the library in step 0.2, so you can compare.)
 2. Add `hp-sqrt`. A negative number is a `DATA ERROR`.
    Hint: `exact-integer-sqrt` returns two values, a whole root and a remainder. Scale the number
    up by an even power of ten first so that the whole root has more than ten digits.
@@ -76,4 +76,4 @@ The second answer is not 1, and that is correct: the 1/3 was rounded to ten digi
 We round every exact result once. The real machine carries a few extra digits inside,
 so a last digit could differ in rare cases.
 
-<sub>v0.1.1 · made by Claude AI</sub>
+<sub>v0.2.0 · made by Claude AI</sub>
