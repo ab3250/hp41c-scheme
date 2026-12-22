@@ -20,7 +20,7 @@ Words are separated by spaces. An empty line is ENTER. Type `help` for the list 
 | `(hp41 calc)` | decides what each key does |
 | `(hp41 terminal)` | turns typed words into keys, and shows the stack |
 
-`calc` knows nothing about terminals. In step 0.4 the GTK window will send it the same keys, so
+`calc` knows nothing about terminals. In step 0.5 the GTK window will send it the same keys, so
 the calculator itself won't change.
 
 ## Two ideas
@@ -65,7 +65,7 @@ There is no variable called "state". The data already tells us, so the two can n
 
 ## Differences from the real calculator
 
-- Every digit that matters is shown. The real one starts in FIX 4, which comes in step 0.6.
+- Every digit that matters is shown. The real one starts in FIX 4, which comes in step 0.7.
 - In the terminal, a space ends a number, so `3 4 +` works without ENTER.
 
-<sub>v0.3.0 · made by Claude AI</sub>
+<sub>v0.4.0 · made by Claude AI</sub>

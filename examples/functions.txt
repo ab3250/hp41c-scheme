@@ -1,0 +1,24 @@
+# examples/functions.txt -- functions written as key presses
+# hp41c-scheme v0.4.0 -- made by Claude AI
+#
+# Load with:  load examples/functions.txt
+
+lbl cube          # x * x * x
+  enter enter * *
+end
+
+lbl c>f           # Celsius to Fahrenheit
+  1.8 * 32 +
+end
+
+lbl f>c           # and back
+  32 - 1.8 /
+end
+
+lbl area          # area of a circle, from its radius
+  x^2 3.141592654 *
+end
+
+lbl volume        # volume of a sphere: 4/3 pi r^3.  Uses cube, above
+  cube 3.141592654 * 4 * 3 /
+end
