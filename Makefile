@@ -1,11 +1,11 @@
-# hp41c-scheme v0.2.0 -- made by Claude AI
+# hp41c-scheme v0.3.0 -- made by Claude AI
 # -R r7rs loads the r7rs egg, so files can use define-library.
 CSC  = csc -X r7rs -R r7rs
 CSI  = csi -R r7rs
 
-LIBS = hp41.number.so hp41.stack.so
+LIBS = hp41.number.so hp41.stack.so hp41.display.so hp41.calc.so hp41.terminal.so
 
-.PHONY: all test repl clean
+.PHONY: all run test repl clean
 
 all: $(LIBS)
 
@@ -14,15 +14,24 @@ all: $(LIBS)
 hp41.%.so: hp41/%.scm
 	$(CSC) -s -J -O2 $< -o $@
 
-# The stack imports the number library, so that one must be built first.
-hp41.stack.so: hp41.number.so
+# A library must be built after the ones it imports.
+hp41.stack.so:    hp41.number.so
+hp41.display.so:  hp41.number.so
+hp41.calc.so:     hp41.number.so hp41.stack.so hp41.display.so
+hp41.terminal.so: hp41.calc.so
+
+run: $(LIBS)
+	@$(CSI) -s calculator.scm
 
 test: $(LIBS)
 	$(CSI) -s tests/run.scm
 	$(CSI) -s tests/stack.scm
+	$(CSI) -s tests/calc.scm
 
+# No -R r7rs here: it would replace 25 standard names in the REPL and
+# print a note about each one.  The compiled libraries don't need it.
 repl: $(LIBS)
-	@$(CSI) -q -R "(hp41 number)" -R "(hp41 stack)"
+	@csi -q -R "(hp41 number)" -R "(hp41 stack)" -R "(hp41 display)" -R "(hp41 calc)"
 
 clean:
 	rm -f *.so *.import.scm *.o

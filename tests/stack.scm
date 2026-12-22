@@ -1,5 +1,5 @@
 ;;;; tests/stack.scm -- tests for (hp41 stack)
-;;;; hp41c-scheme v0.2.0 -- made by Claude AI
+;;;; hp41c-scheme v0.3.0 -- made by Claude AI
 
 (import (scheme base)
         (test)
@@ -22,6 +22,7 @@
 (define CLST  stack-clear)
 (define SWAP  stack-swap)
 (define RDN   stack-roll-down)
+(define RUP   stack-roll-up)
 (define LASTX stack-recall-last-x)
 (define CHS   stack-change-sign)
 (define (add s) (stack-apply-2 s hp+))
@@ -52,6 +53,8 @@
   (test "X<>Y" '(3 4 2 1) (levels (press full SWAP)))
   (test "RDN" '(3 2 1 4) (levels (press full RDN)))
   (test "RDN four times" '(4 3 2 1) (levels (press full RDN RDN RDN RDN)))
+  (test "R^" '(1 4 3 2) (levels (press full RUP)))
+  (test "RDN then R^" '(4 3 2 1) (levels (press full RDN RUP)))
   (test "CLST" '(0 0 0 0) (levels (press full CLST)))
   (test "CLST keeps LASTx" 4 (last-x (press full add CLST))))
 

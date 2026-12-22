@@ -13,7 +13,7 @@ and you see X. Numbers go in at the bottom, and functions use them up from the b
 | `+ - * /` | uses Y and X, the stack drops, T is copied into Z | on | **yes** |
 | 1/X and friends | replaces X | on | **yes** |
 | CHS | flips the sign of X | on | no |
-| X<>Y, RDN, CLST | rearrange or clear the levels | on | no |
+| X<>Y, RDN, R^, CLST | rearrange or clear the levels | on | no |
 | LASTX | brings back the saved X, as if you keyed it in | on | no |
 
 **Stack lift** is the clever part. After `3 ENTER`, both X and Y hold 3. Lift is off, so keying
@@ -57,10 +57,10 @@ s                                  ; still 3: s itself did not change
 
 ## Exercises
 
-1. Add `stack-roll-up`, the R^ function. It is RDN backwards: X moves to Y, Y to Z, Z to T,
-   and T comes round to X. Test that RDN followed by R^ gets you back where you started.
+1. Write `stack-roll-up`, the R^ function, yourself. It is RDN backwards: X moves to Y, Y to Z,
+   Z to T, and T comes round to X. (It was added in step 0.3, so you can compare.)
 2. Add `stack-percent`. The % key works out Y * X / 100, puts it in X and saves LASTx, but
    it **keeps Y**, so `50 ENTER 10 %` leaves 5 in X and 50 in Y. Why can't you use `stack-apply-2`?
 3. Put 1.05 in all four levels and press `*` a few times. What is this useful for?
 
-<sub>v0.2.0 · made by Claude AI</sub>
+<sub>v0.3.0 · made by Claude AI</sub>
