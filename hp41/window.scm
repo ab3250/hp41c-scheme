@@ -1,5 +1,5 @@
 ;;;; hp41/window.scm -- the GTK 4 window
-;;;; hp41c-scheme v0.7.2 -- made by Claude AI
+;;;; hp41c-scheme v0.7.3 -- made by Claude AI
 ;;;
 ;;; The window owns one variable, `calc`.  A click or a key press
 ;;; replaces it with the next calculator and redraws the display.
@@ -22,64 +22,70 @@
   (begin
 
     (define style-sheet "
-      window.calculator { background: #e9ecef; }
+      window.calculator { background: #26221f; }
 
       .screen {
-        background: #16323d; color: #c9f2ea;
-        border-radius: 14px; padding: 10px 14px;
+        background: #b9bfa6; color: #1d2118;
+        border: 3px solid #0f0d0c; border-radius: 6px;
+        padding: 8px 12px;
       }
       .screen label  { font-family: monospace; }
-      .screen .level { font-size: 13px; opacity: 0.65; }
+      .screen .level { font-size: 13px; opacity: 0.7; }
       .screen .x     { font-size: 25px; font-weight: bold; }
+      .annunciator   { font-size: 11px; font-weight: bold; }
 
-      .status { color: #4a5a63; font-size: 12px; }
+      .status { color: #d9a441; font-size: 12px; }
 
       window.calculator button {
-        background: #ffffff; color: #1e2b31;
-        border: none; border-radius: 17px;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.22); text-shadow: none;
+        background: #3b3531; color: #f3eee6;
+        border: 1px solid #0f0d0c; border-radius: 16px;
+        box-shadow: none; text-shadow: none;
         min-height: 32px; min-width: 44px; padding: 0 4px;
         font-size: 14px;
       }
-      window.calculator button:hover  { background: #dff3ef; }
-      window.calculator button:active { background: #b9e2da; }
-      window.calculator button:focus-visible { outline: 2px solid #e4572e; }
-      window.calculator button:disabled { opacity: 0.4; box-shadow: none; }
+      window.calculator button:hover    { background: #4d4640; }
+      window.calculator button:active   { background: #6a6058; }
+      window.calculator button:disabled { opacity: 0.4; }
+      window.calculator button:focus-visible { outline: 2px solid #d9a441; }
 
       window.calculator button.digit {
-        background: #cfdadf; font-size: 18px; font-weight: bold;
+        background: #57504a; font-size: 18px; font-weight: bold;
       }
       window.calculator button.operator {
-        background: #1f7a70; color: #ffffff;
-        font-size: 18px; font-weight: bold;
+        background: #6b5a33; font-size: 18px; font-weight: bold;
       }
-      window.calculator button.enter { background: #16323d; color: #ffffff; }
+      window.calculator button.enter { background: #d9a441; color: #1b1815; }
       window.calculator button.shift {
-        background: #e4572e; color: #ffffff; font-size: 12px;
+        background: #b9bfa6; color: #1d2118; font-size: 12px;
       }
-      window.calculator button.digit:hover    { background: #bccbd2; }
-      window.calculator button.operator:hover { background: #2a9287; }
-      window.calculator button.enter:hover    { background: #24505f; }
-      window.calculator button.shift:hover    { background: #f0704a; }
+      window.calculator button.loaded { color: #f0c573; }
+      window.calculator button.digit:hover,
+      window.calculator button.operator:hover { background: #7d7263; }
+      window.calculator button.enter:hover    { background: #ebbd66; }
+      window.calculator button.shift:hover    { background: #cdd3ba; }
+
+      /* The Functions menu.  Square and without a shadow, because
+         see-through edges turn black on a desktop with no compositor. */
+      window.calculator popover > contents {
+        background: #26221f; padding: 12px; margin: 0;
+        border: 1px solid #6a6058; border-radius: 0; box-shadow: none;
+      }
+      .hint { color: #b9bfa6; font-size: 13px; }
 
       /* The shifted function, printed above each key. */
       .legend {
-        color: #a8380f; font-size: 11px; font-weight: bold;
+        color: #b9bfa6; font-size: 11px; font-weight: bold;
         border-radius: 6px; padding: 0 2px;
       }
       .legend.later { opacity: 0.4; }
-      .legend.lit   { background: #e4572e; color: #ffffff; }
-
-      .annunciator { font-size: 11px; font-weight: bold; }
+      .legend.lit   { background: #b9bfa6; color: #1d2118; }
 
       /* The five keys that pick a stack letter, after STO and a point. */
-      window.calculator button.letter {
-        background: #fbe3da; color: #8f2c0f;
-      }
+      window.calculator button.letter { background: #b9bfa6; color: #1d2118; }
       window.calculator button label.letter {
         font-size: 14px; font-weight: normal;
       }
-      window.calculator button.letter:hover { background: #f7cdbd; }")
+      window.calculator button.letter:hover { background: #cdd3ba; }")
 
     ;;; --- Small helpers -----------------------------------------------
 
@@ -144,7 +150,10 @@
       (define level-x (make-label "x" 1.0))
       (define annunciator (make-label "annunciator" 1.0))
       (define status  (make-label "status" 0.0))
+      (define menu (gtk-popover-new))
       (define loaded-grid (make-grid 7))
+      (define loaded-scroll (gtk-scrolled-window-new))
+      (define hint (gtk-label-new "No functions loaded yet"))
       (define loaded-names '())         ; functions that have a button
       (define keypad '())               ; (button widget labels legend)
       (define shown-mode #f)            ; how the keypad looks now
@@ -232,14 +241,15 @@
 
       ;; Returning #t tells GTK that we have dealt with the key.
       (define (key-pressed controller keyval keycode state)
-        (let* ((name (or (gdk-keyval-name keyval) ""))
-               (key  (and (not (shortcut? state))
-                          ;; In "STO __", x means the X register.
-                          (or (and (calc-asking? calc)
-                                   (keyname->letter name))
-                              (keyname->key name)))))
-          (and key
-               (begin (press key) #t))))
+        (let ((name (or (gdk-keyval-name keyval) "")))
+          (cond ((get-property menu 'visible) #f) ; the menu wants its keys
+                ((shortcut? state) #f)
+                ((string=? name "f") (gtk-popover-popup menu) #t)
+                ;; In "STO __", x means the X register.
+                ((or (and (calc-asking? calc) (keyname->letter name))
+                     (keyname->key name))
+                 => (lambda (key) (press key) #t))
+                (else #f))))
 
       ;;; Loading functions
 
@@ -267,10 +277,18 @@
              (let ((place (length loaded-names)))
                (gtk-grid-attach loaded-grid
                                 (make-button (symbol->string name) "loaded"
-                                             (lambda () (press name)))
+                                             (lambda ()
+                                               (gtk-popover-popdown menu)
+                                               (press name)))
                                 (modulo place 4) (quotient place 4) 1 1)
                (set! loaded-names (cons name loaded-names)))))
-         (calc-added-names calc)))
+         (calc-added-names calc))
+        (show-hint))
+
+      ;; An empty menu says so.
+      (define (show-hint)
+        (gtk-widget-set-visible hint (null? loaded-names))
+        (gtk-widget-set-visible loaded-scroll (pair? loaded-names)))
 
       ;;; Building
 
@@ -332,6 +350,33 @@
           (show-keypad)
           grid))
 
+      ;; A button that opens a menu of the loaded functions.  They live
+      ;; there, and not on the keypad, so the window stays the same
+      ;; however many you load.
+      (define (build-menu)
+        (let ((button (gtk-menu-button-new))
+              (box    (gtk-box-new 'vertical 10)))
+          (gtk-widget-add-css-class hint "hint")
+          ;; Grow with the list, then scroll if it gets very long.
+          (gtk-scrolled-window-set-policy loaded-scroll 'never 'automatic)
+          (set-property! loaded-scroll 'propagate-natural-height #t)
+          (set-property! loaded-scroll 'max-content-height 320)
+          (gtk-widget-set-margins loaded-grid 3)
+          (gtk-scrolled-window-set-child loaded-scroll loaded-grid)
+          (gtk-box-append* box
+                           hint
+                           loaded-scroll
+                           (make-button "Load functions…" "load"
+                                        (lambda ()
+                                          (gtk-popover-popdown menu)
+                                          (choose-file))))
+          (show-hint)
+          (gtk-popover-set-child menu box)
+          (gtk-popover-set-has-arrow menu #f)
+          (gtk-menu-button-set-label button "Functions")
+          (set-property! button 'popover menu)
+          button))
+
       (define (build-window)
         (let ((box  (gtk-box-new 'vertical 10))
               (keys (gtk-event-controller-key-new)))
@@ -343,9 +388,7 @@
           (gtk-box-append* box
                            (build-screen)
                            (build-keys)
-                           loaded-grid
-                           (make-button "Load functions…" "function"
-                                        choose-file)
+                           (build-menu)
                            status)
           (gtk-window-set-child window box)
           ;; Look at keys before the buttons do, so that Return is
