@@ -1,7 +1,9 @@
-;;;; tests/run.scm -- tests for hp-number
-;;;; hp41c-scheme v0.1.0 -- made by Claude AI
+;;;; tests/run.scm -- tests for (hp41 number)
+;;;; hp41c-scheme v0.1.1 -- made by Claude AI
 
-(import scheme (chicken base) (chicken condition) test hp-number)
+(import (scheme base)
+        (test)                  ; the CHICKEN test egg
+        (hp41 number))
 
 ;; Shorthand: read text, apply an operation, show every digit.
 (define (calc operation a b)
@@ -9,8 +11,7 @@
 
 ;; Run a thunk and return the calculator error it raises, or #f.
 (define (error-from thunk)
-  (handle-exceptions e
-      (if (hp-error? e) (hp-error-message e) (abort e))
+  (guard (e ((hp-error? e) (hp-error-message e)))
     (thunk)
     #f))
 
@@ -58,6 +59,16 @@
   (test #f (string->hp "."))
   (test #f (string->hp "1.2.3"))
   (test #f (string->hp "1/3"))
+  (test #f (string->hp "1e"))
+  (test #f (string->hp "e5"))
+  (test #f (string->hp "+-1"))
+  (test #f (string->hp " 1"))
   (test #f (string->hp "1e100")))
+
+(test-group "good text"
+  (test "point first" "5.000000000e-1" (hp->string (string->hp ".5")))
+  (test "point last" "5.000000000e0" (hp->string (string->hp "5.")))
+  (test "every part" "-1.250000000e-7" (hp->string (string->hp "-12.5E-08")))
+  (test "plus signs" "2.000000000e3" (hp->string (string->hp "+2e+3"))))
 
 (test-exit)

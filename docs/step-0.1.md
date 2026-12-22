@@ -14,7 +14,7 @@ Because each number has only one form, there is never a question of how it is st
 
 ## Read the code in this order
 
-1. **`define-record-type hp`** makes a new type. `make-hp` is missing from the module's
+1. **`define-record-type hp`** makes a new type. `make-hp` is missing from the library's
    export list, so other code cannot build a badly formed number.
 2. **`hp->exact`** turns our number into an ordinary Scheme number. Scheme has exact
    fractions of any size, so `1/3` is really one third.
@@ -22,7 +22,26 @@ Because each number has only one form, there is never a question of how it is st
    This is the only place where anything is rounded.
 4. **`lift`** takes a Scheme operation such as `+` and returns the calculator version.
    That is why `hp+`, `hp-` and `hp*` are one line each.
-5. **`hp-error`** raises a condition carrying the text the real display would show.
+5. **`fail`** raises an `hp-error` record holding the text the real display would show.
+   `guard` catches it; see `error-from` in `tests/run.scm`.
+6. **`number-syntax?`** checks text by walking a position through it, one small helper per part.
+
+## R7RS
+
+The file is a standard R7RS library:
+
+```scheme
+(define-library (hp41 number)
+  (export ...)
+  (import (scheme base) ...)
+  (begin ...))
+```
+
+- A library name is a list, so users write `(import (hp41 number))`.
+- CHICKEN needs the `r7rs` egg for this. The Makefile loads it with `-R r7rs`.
+- CHICKEN looks for `(hp41 number)` in a file called `hp41.number.so`.
+- `cond-expand` holds the one CHICKEN-only part, which makes numbers print readably in the REPL.
+- Eggs are imported by name in the same way: `(import (gtk4))`.
 
 ## Try it
 
@@ -38,6 +57,8 @@ Run `make repl`, then:
       (string->hp ".3"))       ; ours: #t
 (hp/ one (string->hp "0"))    ; DATA ERROR
 ```
+
+CHICKEN prints some `Note: re-importing` lines when it starts. They are harmless.
 
 The second answer is not 1, and that is correct: the 1/3 was rounded to ten digits first.
 
@@ -55,4 +76,4 @@ The second answer is not 1, and that is correct: the 1/3 was rounded to ten digi
 We round every exact result once. The real machine carries a few extra digits inside,
 so a last digit could differ in rare cases.
 
-<sub>v0.1.0 · made by Claude AI</sub>
+<sub>v0.1.1 · made by Claude AI</sub>
