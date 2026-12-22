@@ -1,5 +1,5 @@
 ;;;; window.scm -- start the calculator window (make window)
-;;;; hp41c-scheme v0.6.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 ;;;
 ;;; Function files named on the command line are loaded first.
 

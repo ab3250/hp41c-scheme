@@ -1,5 +1,5 @@
 ;;;; hp41/loader.scm -- load functions from a file
-;;;; hp41c-scheme v0.6.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 
 (define-library (hp41 loader)
 

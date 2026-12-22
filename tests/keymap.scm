@@ -1,5 +1,5 @@
 ;;;; tests/keymap.scm -- tests for (hp41 keymap)
-;;;; hp41c-scheme v0.6.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 
 (import (scheme base)
         (test)
@@ -37,5 +37,16 @@
   (test "function key is not a digit" #f (keyname->key "F1"))
   (test "unused key" #f (keyname->key "q"))
   (test "no name" #f (keyname->key "")))
+
+(test-group "stack letters"
+  (test "five buttons have one" '(l t x y z)
+        (let loop ((buttons buttons) (found '()))
+          (cond ((null? buttons) (reverse found))
+                ((button-letter (car buttons))
+                 => (lambda (letter)
+                      (loop (cdr buttons) (cons letter found))))
+                (else (loop (cdr buttons) found)))))
+  (test "PC key" 'y (keyname->letter "Y"))
+  (test "not a letter" #f (keyname->letter "q")))
 
 (test-exit)

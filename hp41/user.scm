@@ -1,5 +1,5 @@
 ;;;; hp41/user.scm -- functions written in Scheme
-;;;; hp41c-scheme v0.6.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 ;;;
 ;;; A Scheme file imports this library and adds functions with it:
 ;;;
@@ -18,6 +18,7 @@
           (hp41 number)
           (hp41 math)
           (hp41 stack)
+          (hp41 machine)
           (hp41 words))
 
   (begin
@@ -38,7 +39,8 @@
         (error "a function name must be a symbol, like 'cube" name))
       (let ((name (word->name (symbol->string name))))
         (set! added
-              (cons (cons name (explain-errors name procedure)) added))))
+              (cons (cons name (on-stack (explain-errors name procedure)))
+                    added))))
 
     ;; Turn a mistake in your code, such as an unbound variable, into a
     ;; message on the display instead of a crash.

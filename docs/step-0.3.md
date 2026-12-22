@@ -64,7 +64,7 @@ There is no variable called "state". The data already tells us, so the two can n
 
 ## Differences from the real calculator
 
-- Every digit that matters is shown. The real one starts in FIX 4, which comes in step 0.8.
+- At this step every digit that matters was shown. FIX 4 arrived in step 0.7.
 - In the terminal, a space ends a number, so `3 4 +` works without ENTER.
 
-<sub>v0.6.0 · made by Claude AI</sub>
+<sub>v0.7.0 · made by Claude AI</sub>

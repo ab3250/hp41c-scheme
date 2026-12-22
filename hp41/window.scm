@@ -1,5 +1,5 @@
 ;;;; hp41/window.scm -- the GTK 4 window
-;;;; hp41c-scheme v0.6.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 ;;;
 ;;; The window owns one variable, `calc`.  A click or a key press
 ;;; replaces it with the next calculator and redraws the display.
@@ -10,10 +10,10 @@
   (export run-window)
 
   (import (scheme base)
+          (scheme char)
           (gtk4)
           (only (chicken process-context) current-directory)
-          (hp41 stack)
-          (hp41 display)
+          (hp41 machine)
           (hp41 words)
           (hp41 calc)
           (hp41 loader)
@@ -116,17 +116,19 @@
       (define loaded-grid (make-grid 7))
       (define loaded-names '())         ; functions that have a button
       (define keypad '())               ; (button . GTK widget) pairs
+      (define shown-mode #f)            ; how the keypad looks now
 
       ;;; Showing
 
       (define (show-calc)
-        (let ((stack (calc-stack calc)))
-          (define (show-level label name value)
+        (let ((m (calc-machine calc)))
+          (define (show-level label name letter)
             (gtk-label-set-text
-             label (string-append name "  " (hp->display value))))
-          (show-level level-t "T" (stack-t stack))
-          (show-level level-z "Z" (stack-z stack))
-          (show-level level-y "Y" (stack-y stack))
+             label (string-append name "  "
+                                  (show-number m (machine-ref m letter)))))
+          (show-level level-t "T" 't)
+          (show-level level-z "Z" 'z)
+          (show-level level-y "Y" 'y)
           (gtk-label-set-text level-x (calc-display calc))
           ;; A long message is cut short: hover to read all of it.
           (gtk-widget-set-tooltip-text level-x (calc-message calc))))
@@ -139,24 +141,51 @@
         (cond ((eq? key 'shift) (set-shift! (not shifted?)))
               (else
                (set! calc (calc-press calc key))
-               (set-shift! #f)
+               (set! shifted? #f)
+               (show-keypad)
                (show-calc))))
 
       (define (set-shift! on?)
         (unless (eq? on? shifted?)
           (set! shifted? on?)
+          (show-keypad)))
+
+      ;; What the buttons should look like depends on this.  Remember
+      ;; what they show now, so that most presses redraw nothing.
+      (define (keypad-mode)
+        (cond ((calc-wants-letter? calc) 'letters)
+              (shifted? 'shifted)
+              (else 'normal)))
+
+      (define (show-keypad)
+        (unless (eq? shown-mode (keypad-mode))
+          (set! shown-mode (keypad-mode))
           (for-each show-button keypad)))
 
-      ;; Give a button the label, color and tooltip for its key.
+      ;; The key a button sends right now, or #f for none.
+      (define (current-key button)
+        (if (and (calc-wants-letter? calc)
+                 (not (eq? (button-key button #f) 'back)))
+            (button-letter button)
+            (button-key button shifted?)))
+
+      ;; Give a button the label, color and tooltip for its key.  A key
+      ;; that is a string is a note about a function not built yet.
       (define (show-button pair)
-        (let* ((button (car pair))
-               (widget (cdr pair))
-               (key    (button-key button shifted?))
-               (ready? (not (string? key))))
-          (gtk-button-set-label widget (button-label button shifted?))
+        (let* ((button  (car pair))
+               (widget  (cdr pair))
+               (key     (current-key button))
+               (letter? (and (calc-wants-letter? calc) key
+                             (not (eq? key 'back))))
+               (ready?  (and key (not (string? key)))))
+          (gtk-button-set-label
+           widget
+           (if letter?
+               (string-upcase (symbol->string key))
+               (button-label button shifted?)))
           (gtk-widget-set-sensitive widget ready?)
-          (gtk-widget-set-tooltip-text widget (if ready? #f key))
-          (if (and shifted? (not (eq? key 'shift)))
+          (gtk-widget-set-tooltip-text widget (if (string? key) key #f))
+          (if (or letter? (and shifted? (not (eq? key 'shift))))
               (gtk-widget-add-css-class widget "second")
               (gtk-widget-remove-css-class widget "second"))))
 
@@ -168,8 +197,12 @@
 
       ;; Returning #t tells GTK that we have dealt with the key.
       (define (key-pressed controller keyval keycode state)
-        (let ((key (and (not (shortcut? state))
-                        (keyname->key (or (gdk-keyval-name keyval) "")))))
+        (let* ((name (or (gdk-keyval-name keyval) ""))
+               (key  (and (not (shortcut? state))
+                          ;; In "STO __", x means the X register.
+                          (or (and (calc-asking? calc)
+                                   (keyname->letter name))
+                              (keyname->key name)))))
           (and key
                (begin (press key) #t))))
 
@@ -217,7 +250,10 @@
       (define (make-key button)
         (make-button ""
                      (symbol->string (button-style button))
-                     (lambda () (press (button-key button shifted?)))))
+                     (lambda ()
+                       (let ((key (current-key button)))
+                         (when (and key (not (string? key)))
+                           (press key))))))
 
       (define (build-keys)
         (let ((grid (make-grid 7)))
@@ -232,7 +268,7 @@
                     (gtk-grid-attach grid widget column row width 1)
                     (loop-buttons (cdr buttons) (+ column width)))))
               (loop-rows (cdr rows) (+ row 1))))
-          (for-each show-button keypad)
+          (show-keypad)
           grid))
 
       (define (build-window)

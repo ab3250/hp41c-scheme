@@ -61,4 +61,4 @@ terminal didn't need to change.
 - TAN of 90 shows DATA ERROR.
 - R-up and CLST have no button. Use the Up arrow and the terminal.
 
-<sub>v0.6.0 · made by Claude AI</sub>
+<sub>v0.7.0 · made by Claude AI</sub>

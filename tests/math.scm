@@ -1,12 +1,16 @@
 ;;;; tests/math.scm -- tests for (hp41 math) and its keys
-;;;; hp41c-scheme v0.6.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 
 (import (scheme base)
         (test)
         (hp41 calc)
         (hp41 terminal))
 
-(define (shown text) (calc-display (press-line new-calc text)))
+;; Show every digit and no commas, so that results are easy to compare.
+(define plain-calc
+  (calc-press (calc-answer (calc-press new-calc 'cf) "29") 'all))
+
+(define (shown text) (calc-display (press-line plain-calc text)))
 
 (test-group "roots and powers"
   (test "1.414213562" (shown "2 sqrt"))

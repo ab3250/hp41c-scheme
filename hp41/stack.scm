@@ -1,5 +1,5 @@
 ;;;; hp41/stack.scm -- the four-level RPN stack
-;;;; hp41c-scheme v0.6.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 ;;;
 ;;;     T   top
 ;;;     Z
@@ -27,7 +27,9 @@
           stack-recall-last-x               ; LASTX
           stack-change-sign                 ; CHS
           stack-apply-1 stack-apply-2       ; 1/X and friends, + - * /
-          stack-apply-pair)                 ; P-R, R-P
+          stack-apply-pair                  ; P-R, R-P
+          stack-show-count                  ; S+, S-
+          stack-ref stack-store)            ; RCL Y, STO Y
 
   (import (scheme base)
           (scheme write)
@@ -136,7 +138,30 @@
                   (new-y (stack-x s) (stack-y s))
                   (stack-z s) (stack-t s)
                   (stack-x s)
-                  #t)))
+                  #t))
+
+    ;; After S+, X shows how many points there are.  Lift is off, so the
+    ;; next number replaces that count.
+    (define (stack-show-count s count)
+      (make-stack count (stack-y s) (stack-z s) (stack-t s)
+                  (stack-x s)
+                  #f))
+
+    ;;; --- One level by its letter: x y z t, or l for LASTx ------------
+
+    (define (stack-ref s letter)
+      (case letter
+        ((x) (stack-x s))
+        ((y) (stack-y s))
+        ((z) (stack-z s))
+        ((t) (stack-t s))
+        ((l) (stack-last-x s))
+        (else (error "not a stack letter" letter))))
+
+    (define (stack-store s letter number)
+      (define (new this)
+        (if (eq? this letter) number (stack-ref s this)))
+      (make-stack (new 'x) (new 'y) (new 'z) (new 't) (new 'l) #t)))
 
   ;;; --- CHICKEN only: print readably in the REPL ----------------------
 

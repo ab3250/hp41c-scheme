@@ -1,5 +1,5 @@
 ;;;; hp41/keystrokes.scm -- functions written as key presses
-;;;; hp41c-scheme v0.6.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 ;;;
 ;;; A text file holds functions like this:
 ;;;
@@ -7,7 +7,7 @@
 ;;;       enter enter * *
 ;;;     end
 ;;;
-;;; Each one becomes a single procedure from stack to stack, just like
+;;; Each one becomes a single procedure from machine to machine, just like
 ;;; the built-in functions.  Tests, jumps and loops come in a later step.
 
 (define-library (hp41 keystrokes)
@@ -17,29 +17,57 @@
   (import (scheme base)
           (hp41 number)
           (hp41 stack)
+          (hp41 machine)
+          (hp41 functions)
           (hp41 words)
           (hp41 calc))
 
   (begin
 
-    ;; Turn one word into a procedure from stack to stack.  Names are
-    ;; looked up now, not when the function runs, so a spelling mistake
-    ;; is found while loading.
-    (define (word->step c word)
-      (let ((function (calc-function c (word->name word))))
-        (cond (function)
-              ((number-word? word)
-               (let ((number (string->hp word)))
-                 (lambda (s) (stack-push s number))))
-              (else (error "unknown word" word)))))
+    ;; Turn a list of words into a list of procedures from machine to
+    ;; machine.  Names are looked up now, not when the function runs, so
+    ;; a spelling mistake is found while loading.
+    (define (words->steps c words)
+      (if (null? words)
+          '()
+          (let* ((word     (car words))
+                 (rest     (cdr words))
+                 (name     (word->name word))
+                 (function (calc-function c name)))
+            (cond (function
+                   (cons function (words->steps c rest)))
+                  ((find-asking name)
+                   (asking->steps c name rest))
+                  ((number-word? word)
+                   (let ((number (string->hp word)))
+                     (cons (on-stack (lambda (s) (stack-push s number)))
+                           (words->steps c rest))))
+                  (else (error "unknown word" word))))))
+
+    ;; STO and friends use up the next word as well: sto 05, sto + 05.
+    (define (asking->steps c name words)
+      (if (null? words)
+          (error "needs a number after it" name)
+          (let ((combined (combine-names name (word->name (car words)))))
+            (if combined
+                (asking->steps c combined (cdr words))
+                (let* ((asking (find-asking name))
+                       (place  (argument-word->place
+                                asking
+                                (symbol->string
+                                 (word->name (car words))))))
+                  (unless place
+                    (error "cannot use this word after" name (car words)))
+                  (cons (lambda (m) (run-asking asking m place))
+                        (words->steps c (cdr words))))))))
 
     ;; Join steps into one procedure that does them in order.
     (define (steps->function steps)
-      (lambda (s)
-        (let loop ((s s) (steps steps))
+      (lambda (m)
+        (let loop ((m m) (steps steps))
           (if (null? steps)
-              s
-              (loop ((car steps) s) (cdr steps))))))
+              m
+              (loop ((car steps) m) (cdr steps))))))
 
     (define (add-one c name-word body)
       (when (number-word? name-word)
@@ -47,7 +75,7 @@
       (calc-add-function
        c
        (word->name name-word)
-       (steps->function (map (lambda (word) (word->step c word)) body))))
+       (steps->function (words->steps c body))))
 
     (define (word-is? word name)
       (eq? (word->name word) name))

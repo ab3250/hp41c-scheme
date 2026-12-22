@@ -1,8 +1,8 @@
 ;;;; hp41/terminal.scm -- use the calculator from a terminal
-;;;; hp41c-scheme v0.6.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 ;;;
-;;; You type words separated by spaces, such as "3 4 +".  This library
-;;; turns each word into key presses.
+;;; You type words separated by spaces, such as "3 4 +".  Each word is
+;;; a key or a whole number.
 
 (define-library (hp41 terminal)
 
@@ -11,43 +11,30 @@
   (import (scheme base)
           (scheme char)
           (scheme write)
-          (hp41 stack)
           (hp41 words)
-          (hp41 display)
+          (hp41 machine)
           (hp41 calc)
           (hp41 loader))
 
   (begin
 
-    ;;; --- Words -> keys -----------------------------------------------
-
-    ;; Type a number the way you would on the keyboard, where the minus
-    ;; sign comes after the digits: "-2e-5" is 2 CHS EEX 5 CHS.
-    (define (number->keys text)
-      (let loop ((chars (string->list text)) (minus? #f) (keys '()))
-        (define (finish-part)
-          (if minus? (cons 'chs keys) keys))
-        (if (null? chars)
-            (reverse (finish-part))
-            (case (char-downcase (car chars))
-              ((#\-) (loop (cdr chars) #t keys))
-              ((#\+) (loop (cdr chars) minus? keys))
-              ((#\e) (loop (cdr chars) #f (cons 'eex (finish-part))))
-              (else  (loop (cdr chars) minus? (cons (car chars) keys)))))))
+    ;;; --- Words -------------------------------------------------------
 
     ;; A key's name wins, so "-" is subtract.  Then try a number.
     (define (press-word c word)
       (let ((name (word->name word)))
-        (cond ((calc-key? c name) (calc-press c name))
+        (cond ((calc-asking? c) (press-answer c name))
+              ((calc-key? c name) (calc-press c name))
               ((number-word? word)
-               (calc-end-entry
-                (press-keys (calc-end-entry c) (number->keys word))))
+               (calc-enter-number c word))
               (else (calc-press c name)))))       ; NONEXISTENT
 
-    (define (press-keys c keys)
-      (if (null? keys)
-          c
-          (press-keys (calc-press c (car keys)) (cdr keys))))
+    ;; The word after STO and friends: an operator, as in "sto + 5", or
+    ;; the answer itself.
+    (define (press-answer c name)
+      (if (memq name '(+ - * /))
+          (calc-press c name)
+          (calc-answer c (symbol->string name))))
 
     ;; Run every word on the line.  Stop at an error, so that later
     ;; words do not go on with the wrong numbers.
@@ -67,17 +54,19 @@
       (newline))
 
     (define (show c)
-      (let ((s (calc-stack c)))
-        (say "  T  " (hp->display (stack-t s)))
-        (say "  Z  " (hp->display (stack-z s)))
-        (say "  Y  " (hp->display (stack-y s)))
+      (let ((m (calc-machine c)))
+        (say "  T  " (show-number m (machine-ref m 't)))
+        (say "  Z  " (show-number m (machine-ref m 'z)))
+        (say "  Y  " (show-number m (machine-ref m 'y)))
         (say "  X  " (calc-display c))))
 
     (define (help c)
       (say "Type numbers and functions separated by spaces: 3 4 + 2 *")
       (say "An empty line is ENTER.  Functions:")
-      (for-each (lambda (name) (display " ") (display name)) (calc-function-names c))
+      (for-each (lambda (name) (display " ") (display name))
+                (calc-function-names c))
       (newline)
+      (say "Memory: 5 sto 1, rcl 1, sto + 1.  Display: fix 2, sci 4, all.")
       (say "Also: back, help, quit, load FILE"))
 
     (define (command? words name)
@@ -100,7 +89,7 @@
 
     ;; files: names of function files to load before starting
     (define (run-terminal files)
-      (say "HP-41C style calculator, v0.5.0.  Type help or quit.")
+      (say "HP-41C style calculator, v0.7.0.  Type help or quit.")
       (let loop ((c (load-files new-calc files)))
         (show c)
         (display "> ")

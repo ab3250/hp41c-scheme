@@ -1,5 +1,5 @@
 ;;;; hp41/math.scm -- SIN, LOG, Y^X and friends
-;;;; hp41c-scheme v0.6.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 ;;;
 ;;; Scheme's own sin, log and so on work in floating point, which is
 ;;; good for about 16 digits.  We need 10, so there is room to spare,
@@ -129,8 +129,10 @@
     (define (sin-degrees d)
       (call-with-quarters d
         (lambda (quarter left)
-          (let ((s (lambda () (if (zero? left) 0 (sin (degrees->radians left)))))
-                (c (lambda () (if (zero? left) 1 (cos (degrees->radians left))))))
+          (let ((s (lambda ()
+                     (if (zero? left) 0 (sin (degrees->radians left)))))
+                (c (lambda ()
+                     (if (zero? left) 1 (cos (degrees->radians left))))))
             (case quarter
               ((0) (s))
               ((1) (c))
