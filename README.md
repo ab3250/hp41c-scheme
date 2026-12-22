@@ -4,9 +4,10 @@ An HP-41C style calculator in CHICKEN Scheme 5.4 and GTK 4, built one small step
 The calculator is written in R7RS Scheme.
 It imitates the calculator's behavior. It does not emulate the processor or use HP's ROMs.
 
-**Version 0.5.0:** a GTK 4 window, and a terminal version, both able to load your own functions.
+**Version 0.6.0:** the full 35-key pad with SHIFT and math functions, in a GTK 4 window or a
+terminal. Both can load your own functions.
 
-![The calculator window](docs/window-0.5.png)
+![The calculator window](docs/window-0.6.png)
 
 ## Use it
 
@@ -26,9 +27,10 @@ make repl                   # try the Scheme code interactively
 - [x] [0.3 Terminal calculator](docs/step-0.3.md)
 - [x] [0.4 Your own functions, from text and Scheme files](docs/step-0.4.md)
 - [x] [0.5 GTK 4 window](docs/step-0.5.md)
-- [ ] 0.6 Keyboard, SHIFT, USER and ALPHA
-- [ ] 0.7 Registers, flags and display formats
-- [ ] 0.8 Programs with tests, jumps and loops
-- [ ] 0.9 Saved state and AppImage
+- [x] [0.6 The full keypad, SHIFT and math functions](docs/step-0.6.md)
+- [ ] 0.7 USER, ALPHA, XEQ and ASN
+- [ ] 0.8 Registers, flags and display formats
+- [ ] 0.9 Programs with tests, jumps and loops
+- [ ] 1.0 Saved state and AppImage
 
-<sub>v0.5.0 · made by Claude AI</sub>
+<sub>v0.6.0 · made by Claude AI</sub>

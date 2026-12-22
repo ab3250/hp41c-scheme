@@ -1,5 +1,5 @@
 ;;;; hp41/window.scm -- the GTK 4 window
-;;;; hp41c-scheme v0.5.0 -- made by Claude AI
+;;;; hp41c-scheme v0.6.0 -- made by Claude AI
 ;;;
 ;;; The window owns one variable, `calc`.  A click or a key press
 ;;; replaces it with the next calculator and redraws the display.
@@ -22,41 +22,52 @@
   (begin
 
     (define style-sheet "
-      window.calculator { background: #26221f; }
+      window.calculator { background: #e9ecef; }
 
       .screen {
-        background: #b9bfa6; color: #1d2118;
-        border: 3px solid #0f0d0c; border-radius: 6px;
-        padding: 8px 12px;
+        background: #16323d; color: #c9f2ea;
+        border-radius: 14px; padding: 10px 14px;
       }
       .screen label  { font-family: monospace; }
-      .screen .level { font-size: 13px; opacity: 0.7; }
-      .screen .x     { font-size: 23px; font-weight: bold; }
+      .screen .level { font-size: 13px; opacity: 0.65; }
+      .screen .x     { font-size: 25px; font-weight: bold; }
 
-      .status { color: #d9a441; font-size: 12px; }
+      .status { color: #4a5a63; font-size: 12px; }
 
       window.calculator button {
-        background: #3b3531; color: #f3eee6;
-        border: 1px solid #0f0d0c; border-radius: 5px;
-        box-shadow: none; text-shadow: none;
-        min-height: 34px; min-width: 58px; padding: 0 4px;
-        font-size: 15px;
+        background: #ffffff; color: #1e2b31;
+        border: none; border-radius: 17px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.22); text-shadow: none;
+        min-height: 36px; min-width: 44px; padding: 0 4px;
+        font-size: 14px;
       }
-      window.calculator button:hover  { background: #4d4640; }
-      window.calculator button:active { background: #6a6058; }
-      window.calculator button:focus-visible { outline: 2px solid #d9a441; }
+      window.calculator button:hover  { background: #dff3ef; }
+      window.calculator button:active { background: #b9e2da; }
+      window.calculator button:focus-visible { outline: 2px solid #e4572e; }
+      window.calculator button:disabled { opacity: 0.4; box-shadow: none; }
 
       window.calculator button.digit {
-        background: #57504a; font-size: 18px; font-weight: bold;
+        background: #cfdadf; font-size: 18px; font-weight: bold;
       }
       window.calculator button.operator {
-        background: #6b5a33; font-size: 18px; font-weight: bold;
+        background: #1f7a70; color: #ffffff;
+        font-size: 18px; font-weight: bold;
       }
-      window.calculator button.enter { background: #d9a441; color: #1b1815; }
-      window.calculator button.loaded { color: #f0c573; }
-      window.calculator button.digit:hover,
-      window.calculator button.operator:hover { background: #7d7263; }
-      window.calculator button.enter:hover { background: #ebbd66; }")
+      window.calculator button.enter { background: #16323d; color: #ffffff; }
+      window.calculator button.shift {
+        background: #e4572e; color: #ffffff; font-size: 12px;
+      }
+      window.calculator button.digit:hover    { background: #bccbd2; }
+      window.calculator button.operator:hover { background: #2a9287; }
+      window.calculator button.enter:hover    { background: #24505f; }
+      window.calculator button.shift:hover    { background: #f0704a; }
+
+      /* While SHIFT is on, buttons show their second function. */
+      window.calculator button.second {
+        background: #fbe3da; color: #8f2c0f;
+        font-size: 14px; font-weight: normal;
+      }
+      window.calculator button.second:hover { background: #f7cdbd; }")
 
     ;;; --- Small helpers -----------------------------------------------
 
@@ -78,10 +89,10 @@
         (gtk-widget-set-hexpand button #t)
         button))
 
-    (define (make-grid)
+    (define (make-grid spacing)
       (let ((grid (gtk-grid-new)))
         (gtk-grid-set-row-spacing grid 7)
-        (gtk-grid-set-column-spacing grid 7)
+        (gtk-grid-set-column-spacing grid spacing)
         (gtk-grid-set-column-homogeneous grid #t)
         grid))
 
@@ -93,7 +104,8 @@
                (lambda (app) (open-window app files))))
 
     (define (open-window app files)
-      (define calc new-calc)            ; the only thing that changes
+      (define calc new-calc)            ; the calculator right now
+      (define shifted? #f)              ; was SHIFT the last key?
 
       (define window (gtk-application-window-new app))
       (define level-t (make-label "level" 0.0))
@@ -101,8 +113,9 @@
       (define level-y (make-label "level" 0.0))
       (define level-x (make-label "x" 1.0))
       (define status  (make-label "status" 0.0))
-      (define loaded-grid (make-grid))
+      (define loaded-grid (make-grid 7))
       (define loaded-names '())         ; functions that have a button
+      (define keypad '())               ; (button . GTK widget) pairs
 
       ;;; Showing
 
@@ -120,16 +133,38 @@
 
       ;;; Pressing
 
+      ;; SHIFT belongs to the keypad, not to the calculator: it only
+      ;; chooses which key the next button sends.
       (define (press key)
-        (set! calc (calc-press calc key))
-        (show-calc))
+        (cond ((eq? key 'shift) (set-shift! (not shifted?)))
+              (else
+               (set! calc (calc-press calc key))
+               (set-shift! #f)
+               (show-calc))))
+
+      (define (set-shift! on?)
+        (unless (eq? on? shifted?)
+          (set! shifted? on?)
+          (for-each show-button keypad)))
+
+      ;; Give a button the label, color and tooltip for its key.
+      (define (show-button pair)
+        (let* ((button (car pair))
+               (widget (cdr pair))
+               (key    (button-key button shifted?))
+               (ready? (not (string? key))))
+          (gtk-button-set-label widget (button-label button shifted?))
+          (gtk-widget-set-sensitive widget ready?)
+          (gtk-widget-set-tooltip-text widget (if ready? #f key))
+          (if (and shifted? (not (eq? key 'shift)))
+              (gtk-widget-add-css-class widget "second")
+              (gtk-widget-remove-css-class widget "second"))))
 
       ;; Is this one of Ctrl+something or Alt+something?  Leave those
       ;; to GTK.
       (define (shortcut? state)
-        (not (zero? (modulo (+ (quotient state gdk-control-mask)
-                               (quotient state gdk-alt-mask))
-                            2))))
+        (or (odd? (quotient state gdk-control-mask))
+            (odd? (quotient state gdk-alt-mask))))
 
       ;; Returning #t tells GTK that we have dealt with the key.
       (define (key-pressed controller keyval keycode state)
@@ -177,22 +212,27 @@
           (gtk-box-append* screen level-t level-z level-y level-x)
           screen))
 
+      ;; The key is looked up when you click, not now, because it
+      ;; depends on SHIFT.
+      (define (make-key button)
+        (make-button ""
+                     (symbol->string (button-style button))
+                     (lambda () (press (button-key button shifted?)))))
+
       (define (build-keys)
-        (let ((grid (make-grid)))
+        (let ((grid (make-grid 7)))
           (let loop-rows ((rows button-rows) (row 0))
             (unless (null? rows)
               (let loop-buttons ((buttons (car rows)) (column 0))
                 (unless (null? buttons)
                   (let* ((button (car buttons))
-                         (width  (button-width button)))
-                    (gtk-grid-attach
-                     grid
-                     (make-button (button-label button)
-                                  (symbol->string (button-style button))
-                                  (lambda () (press (button-key button))))
-                     column row width 1)
+                         (width  (button-width button))
+                         (widget (make-key button)))
+                    (set! keypad (cons (cons button widget) keypad))
+                    (gtk-grid-attach grid widget column row width 1)
                     (loop-buttons (cdr buttons) (+ column width)))))
               (loop-rows (cdr rows) (+ row 1))))
+          (for-each show-button keypad)
           grid))
 
       (define (build-window)

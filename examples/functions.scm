@@ -1,5 +1,5 @@
 ;;;; examples/functions.scm -- functions written in Scheme
-;;;; hp41c-scheme v0.4.0 -- made by Claude AI
+;;;; hp41c-scheme v0.6.0 -- made by Claude AI
 ;;;
 ;;; Load with:  load examples/functions.scm
 
@@ -9,11 +9,15 @@
         (hp41 stack)
         (hp41 user))
 
-;; A constant: pushes a number.
-(add-constant 'pi (* 4 (atan 1)))
+;; A constant: pushes a number.  This is the golden ratio.
+(add-constant 'phi (/ (+ 1 (sqrt 5)) 2))
 
 ;; One number in, one out.  Any Scheme procedure will do.
-(add-one-number 'sqrt sqrt)
+(add-one-number 'cuberoot
+  (lambda (x)
+    (if (negative? x)
+        (- (expt (- x) 1/3))
+        (expt x 1/3))))
 
 (add-one-number 'fact
   (lambda (x)
@@ -28,8 +32,11 @@
 (add-two-number 'hypot
   (lambda (y x) (sqrt (+ (* y y) (* x x)))))
 
-;; The whole stack.  % keeps Y, so add-two-number doesn't fit.
-(add-stack-function '%
+;; The whole stack.  This keeps Y, so add-two-number doesn't fit:
+;; 100 enter 10 more leaves 100 in Y and 110 in X.
+(add-stack-function 'more
   (lambda (s)
     (stack-apply-1 s
-      (lambda (x) (hp/ (hp* (stack-y s) x) (string->hp "100"))))))
+      (lambda (x)
+        (hp+ (stack-y s)
+             (hp/ (hp* (stack-y s) x) (string->hp "100")))))))

@@ -59,13 +59,12 @@ There is no variable called "state". The data already tells us, so the two can n
 ## Exercises
 
 1. Add a `cube` function to the table. Which line can you copy?
-2. Add `pi`. It takes nothing from the stack and pushes a number, so neither `one-number` nor
-   `two-number` fits. What does?
-3. Add `%`, using `stack-percent` from the step 0.2 exercises.
+2. Add `e`, the number 2.718281828. It takes nothing from the stack and pushes a number, so
+   neither `one-number` nor `two-number` fits. How does `pi` do it?
 
 ## Differences from the real calculator
 
-- Every digit that matters is shown. The real one starts in FIX 4, which comes in step 0.7.
+- Every digit that matters is shown. The real one starts in FIX 4, which comes in step 0.8.
 - In the terminal, a space ends a number, so `3 4 +` works without ENTER.
 
-<sub>v0.4.0 · made by Claude AI</sub>
+<sub>v0.6.0 · made by Claude AI</sub>

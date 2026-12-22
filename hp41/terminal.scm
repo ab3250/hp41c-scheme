@@ -1,5 +1,5 @@
 ;;;; hp41/terminal.scm -- use the calculator from a terminal
-;;;; hp41c-scheme v0.5.0 -- made by Claude AI
+;;;; hp41c-scheme v0.6.0 -- made by Claude AI
 ;;;
 ;;; You type words separated by spaces, such as "3 4 +".  This library
 ;;; turns each word into key presses.

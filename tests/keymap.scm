@@ -1,5 +1,5 @@
 ;;;; tests/keymap.scm -- tests for (hp41 keymap)
-;;;; hp41c-scheme v0.5.0 -- made by Claude AI
+;;;; hp41c-scheme v0.6.0 -- made by Claude AI
 
 (import (scheme base)
         (test)
@@ -8,15 +8,25 @@
 
 (define buttons (apply append button-rows))
 
+;; A key must be SHIFT, a note for later, or something the calculator
+;; knows.
+(define (good-key? key)
+  (or (eq? key 'shift) (string? key) (calc-key? new-calc key)))
+
+(define (bad-labels shifted?)
+  (let loop ((buttons buttons) (bad '()))
+    (cond ((null? buttons) bad)
+          ((good-key? (button-key (car buttons) shifted?))
+           (loop (cdr buttons) bad))
+          (else (loop (cdr buttons)
+                      (cons (button-label (car buttons) shifted?) bad))))))
+
 (test-group "buttons"
-  (test "every row is four wide" '(4 4 4 4 4 4 4)
+  (test "every row is 20 units wide" '(20 20 20 20 20 20 20 20)
         (map (lambda (row) (apply + (map button-width row))) button-rows))
-  (test "every button does something" '()
-        (let loop ((buttons buttons) (bad '()))
-          (cond ((null? buttons) bad)
-                ((calc-key? new-calc (button-key (car buttons)))
-                 (loop (cdr buttons) bad))
-                (else (loop (cdr buttons) (cons (car buttons) bad)))))))
+  (test "how many" 35 (length buttons))
+  (test "every key is known" '() (bad-labels #f))
+  (test "every shifted key is known" '() (bad-labels #t)))
 
 (test-group "PC keyboard"
   (test "digit" #\7 (keyname->key "7"))

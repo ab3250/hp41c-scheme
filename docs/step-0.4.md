@@ -26,14 +26,14 @@ end
 ```
 
 A function can use any function above it in the file, or from a file loaded earlier.
-Tests, jumps and loops come in step 0.8.
+Tests, jumps and loops come in step 0.9.
 
 ## In Scheme, in a .scm file
 
 ```scheme
 (import (scheme base) (scheme inexact) (hp41 user))
 
-(add-constant   'pi    (* 4 (atan 1)))
+(add-constant   'phi   (/ (+ 1 (sqrt 5)) 2))
 (add-one-number 'cube  (lambda (x) (* x x x)))
 (add-two-number 'hypot (lambda (y x) (sqrt (+ (* y y) (* x x)))))
 ```
@@ -42,7 +42,7 @@ Your procedure gets ordinary Scheme numbers and returns one. The calculator roun
 result to ten digits, moves the stack and saves LASTx. You can use loops, `if`, other
 procedures and any egg.
 
-For full control, `add-stack-function` hands you the whole stack. See `%` in
+For full control, `add-stack-function` hands you the whole stack. See `more` in
 `examples/functions.scm`.
 
 **A .scm file is a program.** It can do anything you can do on your computer, so only load
@@ -75,7 +75,8 @@ stack to stack. That is why they can use each other, and why nothing else had to
 ## Exercises
 
 1. Write a text file with a function that adds 7% sales tax.
-2. Write `cuberoot` in Scheme. Hint: `(expt x 1/3)`. What happens for -8, and how can you fix it?
+2. `cuberoot` in `examples/functions.scm` treats negative numbers separately. Take that part out
+   and try `-8 cuberoot`. What happens, and why?
 3. Text functions cannot call themselves. Why would that be useless without tests and jumps?
 
-<sub>v0.5.0 · made by Claude AI</sub>
+<sub>v0.6.0 · made by Claude AI</sub>

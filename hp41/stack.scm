@@ -1,5 +1,5 @@
 ;;;; hp41/stack.scm -- the four-level RPN stack
-;;;; hp41c-scheme v0.5.0 -- made by Claude AI
+;;;; hp41c-scheme v0.6.0 -- made by Claude AI
 ;;;
 ;;;     T   top
 ;;;     Z
@@ -26,7 +26,8 @@
           stack-roll-down stack-roll-up     ; RDN, R^
           stack-recall-last-x               ; LASTX
           stack-change-sign                 ; CHS
-          stack-apply-1 stack-apply-2)      ; 1/X and friends, + - * /
+          stack-apply-1 stack-apply-2       ; 1/X and friends, + - * /
+          stack-apply-pair)                 ; P-R, R-P
 
   (import (scheme base)
           (scheme write)
@@ -125,6 +126,15 @@
     (define (stack-apply-2 s operation)
       (make-stack (operation (stack-y s) (stack-x s))
                   (stack-z s) (stack-t s) (stack-t s)
+                  (stack-x s)
+                  #t))
+
+    ;; Replace both X and Y, and drop nothing.  Each procedure gets the
+    ;; old x and the old y.
+    (define (stack-apply-pair s new-x new-y)
+      (make-stack (new-x (stack-x s) (stack-y s))
+                  (new-y (stack-x s) (stack-y s))
+                  (stack-z s) (stack-t s)
                   (stack-x s)
                   #t)))
 

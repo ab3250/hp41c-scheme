@@ -1,5 +1,5 @@
 ;;;; hp41/calc.scm -- what each key does
-;;;; hp41c-scheme v0.5.0 -- made by Claude AI
+;;;; hp41c-scheme v0.6.0 -- made by Claude AI
 ;;;
 ;;; The whole calculator is one value.  Pressing a key gives you the
 ;;; next calculator:
@@ -24,6 +24,7 @@
   (import (scheme base)
           (hp41 number)
           (hp41 stack)
+          (hp41 math)
           (hp41 display))
 
   (begin
@@ -185,8 +186,6 @@
 
     ;;; --- Functions ---------------------------------------------------
 
-    (define one (exact->hp 1))
-
     (define (one-number operation)
       (lambda (s) (stack-apply-1 s operation)))
 
@@ -208,8 +207,35 @@
             (cons '-     (two-number hp-))
             (cons '*     (two-number hp*))
             (cons '/     (two-number hp/))
-            (cons '1/x   (one-number (lambda (x) (hp/ one x))))
-            (cons 'x^2   (one-number (lambda (x) (hp* x x))))))
+            (cons 'y^x   (two-number hp-power))
+            (cons '1/x   (one-number hp-inverse))
+            (cons 'x^2   (one-number hp-square))
+            (cons 'sqrt  (one-number hp-sqrt))
+            (cons 'ln    (one-number hp-ln))
+            (cons 'e^x   (one-number hp-exp))
+            (cons 'log   (one-number hp-log))
+            (cons '10^x  (one-number hp-exp10))
+            (cons 'sin   (one-number hp-sin))
+            (cons 'cos   (one-number hp-cos))
+            (cons 'tan   (one-number hp-tan))
+            (cons 'asin  (one-number hp-asin))
+            (cons 'acos  (one-number hp-acos))
+            (cons 'atan  (one-number hp-atan))
+            (cons 'pi    (lambda (s) (stack-push s hp-pi)))
+            ;; Y keeps its value, so "50 enter 10 % +" adds 10 percent.
+            (cons '%     (lambda (s)
+                           (stack-apply-1
+                            s (lambda (x) (percent-of (stack-y s) x)))))
+            ;; X is x or the radius, and Y is y or the angle.
+            (cons 'p-r   (lambda (s)
+                           (stack-apply-pair s polar->x polar->y)))
+            (cons 'r-p   (lambda (s)
+                           (stack-apply-pair s xy->radius xy->angle)))))
+
+    (define hundred (exact->hp 100))
+
+    (define (percent-of base percent)
+      (hp/ (hp* base percent) hundred))
 
     ;; Find a function by name, or #f.  Built-in ones come first.
     (define (calc-function c name)
