@@ -3,9 +3,10 @@
 All 35 keys are here now, with each function where an HP-41C owner's fingers expect it.
 The design is our own.
 
-Press **SHIFT** (or `s` on the PC keyboard) and every button changes to its second function.
-Press a button, and they change back. Greyed-out keys come in later steps: hover over one to
-see which.
+The small print above each key is its second function. Press **SHIFT** (or `s` on the PC
+keyboard), then the key. While SHIFT is on, the functions you can use light up. Press SHIFT
+again to change your mind. Greyed-out functions come in later steps: hover over one to see
+which.
 
 ## New functions
 
@@ -61,4 +62,4 @@ terminal didn't need to change.
 - TAN of 90 shows DATA ERROR.
 - R-up and CLST have no button. Use the Up arrow and the terminal.
 
-<sub>v0.7.0 · made by Claude AI</sub>
+<sub>v0.7.2 · made by Claude AI</sub>
