@@ -1,5 +1,5 @@
 ;;;; hp41/terminal.scm -- use the calculator from a terminal
-;;;; hp41c-scheme v0.3.0 -- made by Claude AI
+;;;; hp41c-scheme v0.4.0 -- made by Claude AI
 ;;;
 ;;; You type words separated by spaces, such as "3 4 +".  This library
 ;;; turns each word into key presses.
@@ -11,27 +11,15 @@
   (import (scheme base)
           (scheme char)
           (scheme write)
-          (hp41 number)
           (hp41 stack)
+          (hp41 words)
           (hp41 display)
-          (hp41 calc))
+          (hp41 calc)
+          (hp41 loader))
 
   (begin
 
     ;;; --- Words -> keys -----------------------------------------------
-
-    ;; "3  4 +" -> ("3" "4" "+")
-    (define (split-words text)
-      (let loop ((chars (string->list text)) (word '()) (words '()))
-        (define (finish)
-          (if (null? word)
-              words
-              (cons (list->string (reverse word)) words)))
-        (cond ((null? chars) (reverse (finish)))
-              ((char-whitespace? (car chars))
-               (loop (cdr chars) '() (finish)))
-              (else
-               (loop (cdr chars) (cons (car chars) word) words)))))
 
     ;; Type a number the way you would on the keyboard, where the minus
     ;; sign comes after the digits: "-2e-5" is 2 CHS EEX 5 CHS.
@@ -49,18 +37,12 @@
 
     ;; A key's name wins, so "-" is subtract.  Then try a number.
     (define (press-word c word)
-      (let ((name (string->symbol (string-downcase word))))
-        (cond ((calc-key? name) (calc-press c name))
+      (let ((name (word->name word)))
+        (cond ((calc-key? c name) (calc-press c name))
               ((number-word? word)
                (calc-end-entry
                 (press-keys (calc-end-entry c) (number->keys word))))
               (else (calc-press c name)))))       ; NONEXISTENT
-
-    ;; string->hp raises an error for 9999999999e99, but it is still a
-    ;; number, and the calculator will report the problem itself.
-    (define (number-word? word)
-      (guard (e ((hp-error? e) #t))
-        (and (string->hp word) #t)))
 
     (define (press-keys c keys)
       (if (null? keys)
@@ -91,24 +73,45 @@
         (say "  Y  " (hp->display (stack-y s)))
         (say "  X  " (calc-display c))))
 
-    (define (help)
+    (define (help c)
       (say "Type numbers and functions separated by spaces: 3 4 + 2 *")
       (say "An empty line is ENTER.  Functions:")
-      (for-each (lambda (name) (display " ") (display name)) function-names)
+      (for-each (lambda (name) (display " ") (display name)) (calc-function-names c))
       (newline)
-      (say "Also: back, help, quit"))
+      (say "Also: back, help, quit, load FILE"))
 
-    (define (run-terminal)
-      (say "HP-41C style calculator, v0.3.0.  Type help or quit.")
-      (let loop ((c new-calc))
+    (define (command? words name)
+      (string=? (string-downcase (car words)) name))
+
+    ;; Load files one after another.  A file with a mistake in it is
+    ;; reported and skipped, and the calculator carries on without it.
+    (define (load-files c files)
+      (if (null? files)
+          c
+          (load-files (load-file c (car files)) (cdr files))))
+
+    (define (load-file c file)
+      (guard (e ((error-object? e)
+                 (say "Could not load " file ": " (error->string e))
+                 c))
+        (let ((loaded (load-functions c file)))
+          (say "Loaded " file)
+          loaded)))
+
+    ;; files: names of function files to load before starting
+    (define (run-terminal files)
+      (say "HP-41C style calculator, v0.4.0.  Type help or quit.")
+      (let loop ((c (load-files new-calc files)))
         (show c)
         (display "> ")
         (flush-output-port)
         (let ((line (read-line)))
           (if (eof-object? line)
               (newline)
-              (let ((words (split-words (string-downcase line))))
+              (let ((words (split-words line)))
                 (cond ((null? words) (loop (calc-press c 'enter)))
-                      ((equal? words '("quit")) (say "Bye."))
-                      ((equal? words '("help")) (help) (loop c))
+                      ((command? words "quit") (say "Bye."))
+                      ((command? words "help") (help c) (loop c))
+                      ((command? words "load")
+                       (loop (load-files c (cdr words))))
                       (else (loop (press-line c line)))))))))))

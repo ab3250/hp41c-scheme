@@ -1,5 +1,5 @@
 ;;;; hp41/calc.scm -- what each key does
-;;;; hp41c-scheme v0.3.0 -- made by Claude AI
+;;;; hp41c-scheme v0.4.0 -- made by Claude AI
 ;;;
 ;;; The whole calculator is one value.  Pressing a key gives you the
 ;;; next calculator:
@@ -18,7 +18,8 @@
           calc-press calc-end-entry
           calc-stack calc-display calc-message
           calc-entering?
-          calc-key? function-names)
+          calc-key? calc-function calc-function-names
+          calc-add-function calc-can-add?)
 
   (import (scheme base)
           (hp41 number)
@@ -30,13 +31,19 @@
     ;;; --- The calculator ----------------------------------------------
 
     (define-record-type calc
-      (make-calc stack entry message)
+      (make-calc stack entry message added)
       calc?
       (stack   calc-stack)
       (entry   calc-entry)              ; the number being typed, or #f
-      (message calc-message))           ; an error to show, or #f
+      (message calc-message)            ; an error to show, or #f
+      (added   calc-added))             ; functions loaded from files
 
-    (define new-calc (make-calc empty-stack #f #f))
+    (define new-calc (make-calc empty-stack #f #f '()))
+
+    ;; The calculator after a key: a new stack, entry and message.  The
+    ;; loaded functions always carry over.
+    (define (next c stack entry message)
+      (make-calc stack entry message (calc-added c)))
 
     (define (calc-entering? c)
       (and (calc-entry c) #t))
@@ -166,15 +173,15 @@
                           (stack-push (calc-stack c) (exact->hp 0))))
              (entry   (edit (or typing? blank-entry))))
         (if entry
-            (make-calc (stack-set-x stack (entry->hp-so-far entry)) entry #f)
-            (make-calc (stack-clear-x stack) #f #f))))
+            (next c (stack-set-x stack (entry->hp-so-far entry)) entry #f)
+            (next c (stack-clear-x stack) #f #f))))
 
     ;; Stop typing.  The value is already in X, so there is only the
     ;; range left to check: entry->hp raises an error if it is too big.
     (define (finish-entry c)
       (when (calc-entry c)
         (entry->hp (calc-entry c)))
-      (make-calc (calc-stack c) #f (calc-message c)))
+      (next c (calc-stack c) #f (calc-message c)))
 
     ;;; --- Functions ---------------------------------------------------
 
@@ -187,7 +194,7 @@
       (lambda (s) (stack-apply-2 s operation)))
 
     ;; The dispatch table: a key's name, and a procedure from stack to
-    ;; stack.  To add a function to the calculator, add a line here.
+    ;; stack.  To build in a new function, add a line here.
     (define functions
       (list (cons 'enter stack-enter)
             (cons 'clx   stack-clear-x)
@@ -204,26 +211,54 @@
             (cons '1/x   (one-number (lambda (x) (hp/ one x))))
             (cons 'x^2   (one-number (lambda (x) (hp* x x))))))
 
-    (define function-names (map car functions))
+    ;; Find a function by name, or #f.  Built-in ones come first.
+    (define (calc-function c name)
+      (let ((found (or (assq name functions)
+                       (assq name (calc-added c)))))
+        (and found (cdr found))))
+
+    (define (calc-function-names c)
+      (append (map car functions)
+              (reverse (map car (calc-added c)))))
+
+    ;; Loaded functions may replace each other, but not these.
+    (define reserved '(eex back load help quit lbl end))
+
+    (define (calc-can-add? name)
+      (not (or (assq name functions) (memq name reserved))))
+
+    ;; A calculator with one more function.  An old one of the same name
+    ;; is dropped, so you can edit a file and load it again.
+    (define (calc-add-function c name procedure)
+      (unless (calc-can-add? name)
+        (error "name is built in" name))
+      (make-calc (calc-stack c) (calc-entry c) (calc-message c)
+                 (cons (cons name procedure)
+                       (remove-name name (calc-added c)))))
+
+    (define (remove-name name table)
+      (cond ((null? table) '())
+            ((eq? (car (car table)) name) (cdr table))
+            (else (cons (car table) (remove-name name (cdr table))))))
 
     (define (press-function c name)
-      (let ((found (assq name functions)))
-        (if found
-            (make-calc ((cdr found) (calc-stack c)) #f #f)
+      (let ((function (calc-function c name)))
+        (if function
+            (next c (function (calc-stack c)) #f #f)
             (with-message c "NONEXISTENT"))))
 
     ;;; --- Pressing a key ----------------------------------------------
 
     (define (with-message c text)
-      (make-calc (calc-stack c) #f text))
+      (next c (calc-stack c) #f text))
 
     (define (digit-key? key)
       (and (char? key) (char<=? #\0 key #\9)))
 
-    (define (calc-key? key)
+    (define (calc-key? c key)
       (or (digit-key? key)
           (and (memv key '(#\. eex back)) #t)
-          (and (assq key functions) #t)))
+          (and (calc-function c key) #t)))
 
     (define (press-key c key)
       (cond ((digit-key? key)
@@ -248,7 +283,7 @@
     ;; Any key clears a message.  The back key does only that.
     (define (calc-press c key)
       (if (and (calc-message c) (eq? key 'back))
-          (make-calc (calc-stack c) #f #f)
+          (next c (calc-stack c) #f #f)
           (try c (lambda (c) (press-key c key)))))
 
     ;; Finish a number without pressing a function.  The next digit

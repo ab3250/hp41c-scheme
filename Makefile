@@ -1,9 +1,14 @@
-# hp41c-scheme v0.3.0 -- made by Claude AI
+# hp41c-scheme v0.4.0 -- made by Claude AI
 # -R r7rs loads the r7rs egg, so files can use define-library.
 CSC  = csc -X r7rs -R r7rs
 CSI  = csi -R r7rs
 
-LIBS = hp41.number.so hp41.stack.so hp41.display.so hp41.calc.so hp41.terminal.so
+NAMES = number stack display calc words keystrokes user loader terminal
+LIBS  = $(NAMES:%=hp41.%.so)
+
+# Function files for `make run` to load, for example:
+#   make run FILES="examples/functions.txt examples/functions.scm"
+FILES =
 
 .PHONY: all run test repl clean
 
@@ -15,18 +20,23 @@ hp41.%.so: hp41/%.scm
 	$(CSC) -s -J -O2 $< -o $@
 
 # A library must be built after the ones it imports.
-hp41.stack.so:    hp41.number.so
-hp41.display.so:  hp41.number.so
-hp41.calc.so:     hp41.number.so hp41.stack.so hp41.display.so
-hp41.terminal.so: hp41.calc.so
+hp41.stack.so:      hp41.number.so
+hp41.display.so:    hp41.number.so
+hp41.words.so:      hp41.number.so
+hp41.calc.so:       hp41.stack.so hp41.display.so
+hp41.keystrokes.so: hp41.calc.so hp41.words.so
+hp41.user.so:       hp41.stack.so hp41.words.so
+hp41.loader.so:     hp41.keystrokes.so hp41.user.so
+hp41.terminal.so:   hp41.loader.so
 
 run: $(LIBS)
-	@$(CSI) -s calculator.scm
+	@$(CSI) -s calculator.scm $(FILES)
 
 test: $(LIBS)
 	$(CSI) -s tests/run.scm
 	$(CSI) -s tests/stack.scm
 	$(CSI) -s tests/calc.scm
+	$(CSI) -s tests/loader.scm
 
 # No -R r7rs here: it would replace 25 standard names in the REPL and
 # print a note about each one.  The compiled libraries don't need it.

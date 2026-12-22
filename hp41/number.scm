@@ -1,5 +1,5 @@
 ;;;; hp41/number.scm -- HP-41C style decimal numbers
-;;;; hp41c-scheme v0.3.0 -- made by Claude AI
+;;;; hp41c-scheme v0.4.0 -- made by Claude AI
 ;;;
 ;;; An HP-41C register holds a sign, a 10-digit decimal mantissa and
 ;;; a 2-digit exponent.  We store the same thing as two integers:
@@ -17,7 +17,7 @@
           string->hp hp->string           ; convert to and from text
           hp+ hp- hp* hp/ hp-negate       ; arithmetic
           hp=? hp<? hp-zero?              ; comparison
-          hp-error? hp-error-message)     ; calculator errors
+          hp-error? hp-error-message fail) ; calculator errors
 
   (import (scheme base)                   ; most of the language
           (scheme char)                   ; char-ci=?
