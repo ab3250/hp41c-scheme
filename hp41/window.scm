@@ -1,5 +1,5 @@
 ;;;; hp41/window.scm -- the GTK 4 window
-;;;; hp41c-scheme v0.7.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.1 -- made by Claude AI
 ;;;
 ;;; The window owns one variable, `calc`.  A click or a key press
 ;;; replaces it with the next calculator and redraws the display.
@@ -65,6 +65,8 @@
       /* While SHIFT is on, buttons show their second function. */
       window.calculator button.second {
         background: #fbe3da; color: #8f2c0f;
+      }
+      window.calculator button label.second {
         font-size: 14px; font-weight: normal;
       }
       window.calculator button.second:hover { background: #f7cdbd; }")
@@ -88,6 +90,21 @@
         (set-property! button 'focus-on-click #f)
         (gtk-widget-set-hexpand button #t)
         button))
+
+    ;; A button's labels, one for each keypad mode.  A GTK stack shows
+    ;; one of its children at a time but is always as big as the largest.
+    ;; So changing the label never changes the size of the button, and
+    ;; the window stays still.
+    (define (make-label-stack normal shifted letter)
+      (let ((labels (gtk-stack-new)))
+        (define (add name text css-class)
+          (let ((label (gtk-label-new text)))
+            (when css-class (gtk-widget-add-css-class label css-class))
+            (gtk-stack-add-titled labels label name name)))
+        (add "normal" normal #f)
+        (add "shifted" shifted (if (string=? normal shifted) #f "second"))
+        (add "letters" (or letter normal) (and letter "second"))
+        labels))
 
     (define (make-grid spacing)
       (let ((grid (gtk-grid-new)))
@@ -115,7 +132,7 @@
       (define status  (make-label "status" 0.0))
       (define loaded-grid (make-grid 7))
       (define loaded-names '())         ; functions that have a button
-      (define keypad '())               ; (button . GTK widget) pairs
+      (define keypad '())               ; (button widget labels) lists
       (define shown-mode #f)            ; how the keypad looks now
 
       ;;; Showing
@@ -171,21 +188,20 @@
 
       ;; Give a button the label, color and tooltip for its key.  A key
       ;; that is a string is a note about a function not built yet.
-      (define (show-button pair)
-        (let* ((button  (car pair))
-               (widget  (cdr pair))
+      (define (show-button entry)
+        (let* ((button  (list-ref entry 0))
+               (widget  (list-ref entry 1))
+               (labels  (list-ref entry 2))
                (key     (current-key button))
-               (letter? (and (calc-wants-letter? calc) key
-                             (not (eq? key 'back))))
-               (ready?  (and key (not (string? key)))))
-          (gtk-button-set-label
-           widget
-           (if letter?
-               (string-upcase (symbol->string key))
-               (button-label button shifted?)))
-          (gtk-widget-set-sensitive widget ready?)
+               (second? (case shown-mode
+                          ((shifted) (not (eq? key 'shift)))
+                          ((letters) (button-letter button))
+                          (else #f))))
+          (gtk-stack-set-visible-child-name labels
+                                            (symbol->string shown-mode))
+          (gtk-widget-set-sensitive widget (and key (not (string? key))))
           (gtk-widget-set-tooltip-text widget (if (string? key) key #f))
-          (if (or letter? (and shifted? (not (eq? key 'shift))))
+          (if second?
               (gtk-widget-add-css-class widget "second")
               (gtk-widget-remove-css-class widget "second"))))
 
@@ -248,12 +264,22 @@
       ;; The key is looked up when you click, not now, because it
       ;; depends on SHIFT.
       (define (make-key button)
-        (make-button ""
-                     (symbol->string (button-style button))
-                     (lambda ()
-                       (let ((key (current-key button)))
-                         (when (and key (not (string? key)))
-                           (press key))))))
+        (let* ((letter (button-letter button))
+               (labels (make-label-stack
+                        (button-label button #f)
+                        (button-label button #t)
+                        (and letter
+                             (string-upcase (symbol->string letter)))))
+               (widget (make-button
+                        ""
+                        (symbol->string (button-style button))
+                        (lambda ()
+                          (let ((key (current-key button)))
+                            (when (and key (not (string? key)))
+                              (press key)))))))
+          (gtk-button-set-child widget labels)
+          (set! keypad (cons (list button widget labels) keypad))
+          widget))
 
       (define (build-keys)
         (let ((grid (make-grid 7)))
@@ -264,7 +290,6 @@
                   (let* ((button (car buttons))
                          (width  (button-width button))
                          (widget (make-key button)))
-                    (set! keypad (cons (cons button widget) keypad))
                     (gtk-grid-attach grid widget column row width 1)
                     (loop-buttons (cdr buttons) (+ column width)))))
               (loop-rows (cdr rows) (+ row 1))))
