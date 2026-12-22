@@ -1,0 +1,550 @@
+From 29543dd3cd5ea9bba33c34325a30eaf7146a6a3e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 12:01:30 -0500
+Subject: [PATCH] Step 0.1.1: make the number type an R7RS library
+
+---
+ Makefile         |  22 +++---
+ README.md        |  11 +--
+ docs/step-0.1.md |  27 ++++++-
+ hp-number.scm    | 153 ------------------------------------
+ hp41/number.scm  | 197 +++++++++++++++++++++++++++++++++++++++++++++++
+ tests/run.scm    |  21 +++--
+ 6 files changed, 255 insertions(+), 176 deletions(-)
+ delete mode 100644 hp-number.scm
+ create mode 100644 hp41/number.scm
+
+diff --git a/Makefile b/Makefile
+index e00dcc49..4561c24f 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,20 +1,22 @@
+-# hp41c-scheme v0.1.0 -- made by Claude AI
+-CSC  = csc
+-CSI  = csi
++# hp41c-scheme v0.1.1 -- made by Claude AI
++# -R r7rs loads the r7rs egg, so files can use define-library.
++CSC  = csc -X r7rs -R r7rs
++CSI  = csi -R r7rs
+ 
+ .PHONY: all test repl clean
+ 
+-all: hp-number.so
++all: hp41.number.so
+ 
+-# -s builds a loadable library, -J writes hp-number.import.scm
+-hp-number.so: hp-number.scm
+-	$(CSC) -s -J -O2 $<
++# CHICKEN looks for the library (hp41 number) in a file named hp41.number.so.
++# -s builds a loadable library, -J writes hp41.number.import.scm
++hp41.number.so: hp41/number.scm
++	$(CSC) -s -J -O2 $< -o $@
+ 
+-test: hp-number.so
++test: hp41.number.so
+ 	$(CSI) -s tests/run.scm
+ 
+-repl: hp-number.so
+-	$(CSI) -R hp-number
++repl: hp41.number.so
++	@$(CSI) -q -R "(hp41 number)"
+ 
+ clean:
+ 	rm -f *.so *.import.scm *.o
+diff --git a/README.md b/README.md
+index 57dc4e09..6e7c35d6 100644
+--- a/README.md
++++ b/README.md
+@@ -1,16 +1,17 @@
+ # hp41c-scheme
+ 
+ An HP-41C style calculator in CHICKEN Scheme 5.4 and GTK 4, built one small step at a time.
++The calculator is written in R7RS Scheme.
+ It imitates the calculator's behavior. It does not emulate the processor or use HP's ROMs.
+ 
+-**Version 0.1.0:** the number type.
++**Version 0.1.1:** the number type, as an R7RS library.
+ 
+ ## Use it
+ 
+ ```sh
+-chicken-install test   # once, if you don't have the egg (may need root)
+-make test              # build and run the tests
+-make repl              # try it interactively
++chicken-install r7rs test   # once, if you don't have the eggs (may need root)
++make test                   # build and run the tests
++make repl                   # try it interactively
+ ```
+ 
+ ## Steps
+@@ -24,4 +25,4 @@ make repl              # try it interactively
+ - [ ] 0.7 Programs
+ - [ ] 0.8 Saved state and AppImage
+ 
+-<sub>v0.1.0 · made by Claude AI</sub>
++<sub>v0.1.1 · made by Claude AI</sub>
+diff --git a/docs/step-0.1.md b/docs/step-0.1.md
+index a04e0c30..2101d703 100644
+--- a/docs/step-0.1.md
++++ b/docs/step-0.1.md
+@@ -14,7 +14,7 @@ Because each number has only one form, there is never a question of how it is st
+ 
+ ## Read the code in this order
+ 
+-1. **`define-record-type hp`** makes a new type. `make-hp` is missing from the module's
++1. **`define-record-type hp`** makes a new type. `make-hp` is missing from the library's
+    export list, so other code cannot build a badly formed number.
+ 2. **`hp->exact`** turns our number into an ordinary Scheme number. Scheme has exact
+    fractions of any size, so `1/3` is really one third.
+@@ -22,7 +22,26 @@ Because each number has only one form, there is never a question of how it is st
+    This is the only place where anything is rounded.
+ 4. **`lift`** takes a Scheme operation such as `+` and returns the calculator version.
+    That is why `hp+`, `hp-` and `hp*` are one line each.
+-5. **`hp-error`** raises a condition carrying the text the real display would show.
++5. **`fail`** raises an `hp-error` record holding the text the real display would show.
++   `guard` catches it; see `error-from` in `tests/run.scm`.
++6. **`number-syntax?`** checks text by walking a position through it, one small helper per part.
++
++## R7RS
++
++The file is a standard R7RS library:
++
++```scheme
++(define-library (hp41 number)
++  (export ...)
++  (import (scheme base) ...)
++  (begin ...))
++```
++
++- A library name is a list, so users write `(import (hp41 number))`.
++- CHICKEN needs the `r7rs` egg for this. The Makefile loads it with `-R r7rs`.
++- CHICKEN looks for `(hp41 number)` in a file called `hp41.number.so`.
++- `cond-expand` holds the one CHICKEN-only part, which makes numbers print readably in the REPL.
++- Eggs are imported by name in the same way: `(import (gtk4))`.
+ 
+ ## Try it
+ 
+@@ -39,6 +58,8 @@ Run `make repl`, then:
+ (hp/ one (string->hp "0"))    ; DATA ERROR
+ ```
+ 
++CHICKEN prints some `Note: re-importing` lines when it starts. They are harmless.
++
+ The second answer is not 1, and that is correct: the 1/3 was rounded to ten digits first.
+ 
+ ## Exercises
+@@ -55,4 +76,4 @@ The second answer is not 1, and that is correct: the 1/3 was rounded to ten digi
+ We round every exact result once. The real machine carries a few extra digits inside,
+ so a last digit could differ in rare cases.
+ 
+-<sub>v0.1.0 · made by Claude AI</sub>
++<sub>v0.1.1 · made by Claude AI</sub>
+diff --git a/hp-number.scm b/hp-number.scm
+deleted file mode 100644
+index e16192d0..00000000
+--- a/hp-number.scm
++++ /dev/null
+@@ -1,153 +0,0 @@
+-;;;; hp-number.scm -- HP-41C style decimal numbers
+-;;;; hp41c-scheme v0.1.0 -- made by Claude AI
+-;;;
+-;;; An HP-41C register holds a sign, a 10-digit decimal mantissa and
+-;;; a 2-digit exponent.  We store the same thing as two integers:
+-;;;
+-;;;     value = mantissa * 10^(exponent - 9)
+-;;;
+-;;; The mantissa carries the sign.  Its size is always exactly ten
+-;;; digits (1000000000 .. 9999999999), or it is 0 for zero.
+-;;; So 1.5 is mantissa 1500000000, exponent 0.
+-
+-(module hp-number
+-  (hp? hp-mantissa hp-exponent            ; look inside a number
+-   exact->hp hp->exact                    ; convert to and from Scheme numbers
+-   string->hp hp->string                  ; convert to and from text
+-   hp+ hp- hp* hp/                        ; arithmetic
+-   hp=? hp<? hp-zero?                     ; comparison
+-   hp-error? hp-error-message)            ; calculator errors
+-
+-(import scheme
+-        (chicken base)
+-        (chicken condition)
+-        (chicken irregex))
+-
+-;;; --- The record ------------------------------------------------------
+-
+-;; make-hp is not exported.  Code outside this module can only get a
+-;; number through exact->hp or string->hp, so every hp is well formed.
+-(define-record-type hp
+-  (make-hp mantissa exponent)
+-  hp?
+-  (mantissa hp-mantissa)
+-  (exponent hp-exponent))
+-
+-(define digits 10)
+-(define max-exponent 99)
+-(define mantissa-limit (expt 10 digits))          ; first 11-digit integer
+-
+-;;; --- Errors ----------------------------------------------------------
+-
+-;; Raise a condition whose message is what the real display would show.
+-(define (hp-error message)
+-  (abort (make-composite-condition
+-          (make-property-condition 'exn 'message message)
+-          (make-property-condition 'hp41))))
+-
+-(define hp-error? (condition-predicate 'hp41))
+-(define hp-error-message (condition-property-accessor 'exn 'message))
+-
+-;;; --- Scheme number -> hp ---------------------------------------------
+-
+-;; How many decimal digits does the positive integer n have?
+-(define (digit-count n)
+-  (string-length (number->string n)))
+-
+-;; Find e such that 10^e <= q < 10^(e+1), for an exact q > 0.
+-;; Digit counts give a guess that is right or one too high.
+-(define (decimal-exponent q)
+-  (let ((guess (- (digit-count (numerator q))
+-                  (digit-count (denominator q)))))
+-    (if (< q (expt 10 guess))
+-        (- guess 1)
+-        guess)))
+-
+-;; Round a positive exact number to an integer, halves going up.
+-;; (Scheme's own `round` sends halves to the even neighbour.)
+-(define (round-half-up q)
+-  (floor (+ q 1/2)))
+-
+-;; Build an hp, checking the exponent range.
+-;; Too big is an error.  Too small quietly becomes zero.
+-(define (checked-hp negative? mantissa exponent)
+-  (cond ((> exponent max-exponent) (hp-error "OUT OF RANGE"))
+-        ((< exponent (- max-exponent)) (make-hp 0 0))
+-        (else (make-hp (if negative? (- mantissa) mantissa) exponent))))
+-
+-;; The one place where rounding happens.
+-(define (exact->hp q)
+-  (unless (and (rational? q) (exact? q))
+-    (error 'exact->hp "expected an exact number" q))
+-  (if (zero? q)
+-      (make-hp 0 0)
+-      (let* ((size (abs q))
+-             (e    (decimal-exponent size))
+-             (m    (round-half-up (* size (expt 10 (- digits 1 e))))))
+-        ;; 9.99999999996 rounds up to eleven digits, so shift it back.
+-        (if (= m mantissa-limit)
+-            (checked-hp (negative? q) (quotient m 10) (+ e 1))
+-            (checked-hp (negative? q) m e)))))
+-
+-;;; --- hp -> Scheme number ---------------------------------------------
+-
+-(define (hp->exact x)
+-  (* (hp-mantissa x)
+-     (expt 10 (- (hp-exponent x) (- digits 1)))))
+-
+-;;; --- Arithmetic ------------------------------------------------------
+-
+-;; Every operation has the same shape: go to exact Scheme numbers, do
+-;; the sum with no error at all, then round once on the way back.
+-(define (lift operation)
+-  (lambda (a b)
+-    (exact->hp (operation (hp->exact a) (hp->exact b)))))
+-
+-(define hp+ (lift +))
+-(define hp- (lift -))
+-(define hp* (lift *))
+-
+-(define (hp/ a b)
+-  (if (hp-zero? b)
+-      (hp-error "DATA ERROR")
+-      (exact->hp (/ (hp->exact a) (hp->exact b)))))
+-
+-;;; --- Comparison ------------------------------------------------------
+-
+-(define (hp-zero? x) (zero? (hp-mantissa x)))
+-(define (hp=? a b) (= (hp->exact a) (hp->exact b)))
+-(define (hp<? a b) (< (hp->exact a) (hp->exact b)))
+-
+-;;; --- Text ------------------------------------------------------------
+-
+-;; Optional sign, digits with at most one point, optional exponent of
+-;; one or two digits.
+-(define number-syntax
+-  (irregex "[+-]?([0-9]+[.]?[0-9]*|[.][0-9]+)([eE][+-]?[0-9][0-9]?)?"))
+-
+-;; Return an hp, or #f if the text is not a number (like string->number).
+-(define (string->hp text)
+-  (and (irregex-match number-syntax text)
+-       ;; "#e" asks Scheme to read the decimal exactly, not as a float.
+-       (exact->hp (string->number (string-append "#e" text)))))
+-
+-;; Every digit, for debugging.  FIX, SCI and ENG come in a later step.
+-(define (hp->string x)
+-  (let ((text (number->string (abs (hp-mantissa x)))))
+-    (if (hp-zero? x)
+-        "0.000000000e0"
+-        (string-append (if (negative? (hp-mantissa x)) "-" "")
+-                       (substring text 0 1)
+-                       "."
+-                       (substring text 1 digits)
+-                       "e"
+-                       (number->string (hp-exponent x))))))
+-
+-;; Teach the REPL to print our numbers readably.
+-(set! (record-printer hp)
+-  (lambda (x port)
+-    (display "#<hp " port)
+-    (display (hp->string x) port)
+-    (display ">" port)))
+-
+-) ; end of module
+diff --git a/hp41/number.scm b/hp41/number.scm
+new file mode 100644
+index 00000000..2a638f84
+--- /dev/null
++++ b/hp41/number.scm
+@@ -0,0 +1,197 @@
++;;;; hp41/number.scm -- HP-41C style decimal numbers
++;;;; hp41c-scheme v0.1.1 -- made by Claude AI
++;;;
++;;; An HP-41C register holds a sign, a 10-digit decimal mantissa and
++;;; a 2-digit exponent.  We store the same thing as two integers:
++;;;
++;;;     value = mantissa * 10^(exponent - 9)
++;;;
++;;; The mantissa carries the sign.  Its size is always exactly ten
++;;; digits (1000000000 .. 9999999999), or it is 0 for zero.
++;;; So 1.5 is mantissa 1500000000, exponent 0.
++
++(define-library (hp41 number)
++
++  (export hp? hp-mantissa hp-exponent     ; look inside a number
++          exact->hp hp->exact             ; convert to and from Scheme numbers
++          string->hp hp->string           ; convert to and from text
++          hp+ hp- hp* hp/                 ; arithmetic
++          hp=? hp<? hp-zero?              ; comparison
++          hp-error? hp-error-message)     ; calculator errors
++
++  (import (scheme base)                   ; most of the language
++          (scheme char)                   ; char-ci=?
++          (scheme write))                 ; display
++
++  (begin
++
++    ;;; --- The record --------------------------------------------------
++
++    ;; make-hp is not exported.  Code outside this library can only get
++    ;; a number through exact->hp or string->hp, so every hp is well
++    ;; formed.
++    (define-record-type hp
++      (make-hp mantissa exponent)
++      hp?
++      (mantissa hp-mantissa)
++      (exponent hp-exponent))
++
++    (define digits 10)
++    (define max-exponent 99)
++    (define mantissa-limit (expt 10 digits))      ; first 11-digit integer
++
++    ;;; --- Errors ------------------------------------------------------
++
++    ;; R7RS lets us raise any object, so a calculator error is simply a
++    ;; record holding the text the real display would show.
++    (define-record-type hp-error
++      (make-hp-error message)
++      hp-error?
++      (message hp-error-message))
++
++    (define (fail message)
++      (raise (make-hp-error message)))
++
++    ;;; --- Scheme number -> hp -----------------------------------------
++
++    ;; How many decimal digits does the positive integer n have?
++    (define (digit-count n)
++      (string-length (number->string n)))
++
++    ;; Find e such that 10^e <= q < 10^(e+1), for an exact q > 0.
++    ;; Digit counts give a guess that is right or one too high.
++    (define (decimal-exponent q)
++      (let ((guess (- (digit-count (numerator q))
++                      (digit-count (denominator q)))))
++        (if (< q (expt 10 guess))
++            (- guess 1)
++            guess)))
++
++    ;; Round a positive exact number to an integer, halves going up.
++    ;; (Scheme's own `round` sends halves to the even neighbour.)
++    (define (round-half-up q)
++      (floor (+ q 1/2)))
++
++    ;; Build an hp, checking the exponent range.
++    ;; Too big is an error.  Too small quietly becomes zero.
++    (define (checked-hp negative? mantissa exponent)
++      (cond ((> exponent max-exponent) (fail "OUT OF RANGE"))
++            ((< exponent (- max-exponent)) (make-hp 0 0))
++            (else (make-hp (if negative? (- mantissa) mantissa) exponent))))
++
++    ;; The one place where rounding happens.
++    (define (exact->hp q)
++      (unless (and (rational? q) (exact? q))
++        (error "exact->hp: expected an exact number" q))
++      (if (zero? q)
++          (make-hp 0 0)
++          (let* ((size (abs q))
++                 (e    (decimal-exponent size))
++                 (m    (round-half-up (* size (expt 10 (- digits 1 e))))))
++            ;; 9.99999999996 rounds up to eleven digits: shift it back.
++            (if (= m mantissa-limit)
++                (checked-hp (negative? q) (quotient m 10) (+ e 1))
++                (checked-hp (negative? q) m e)))))
++
++    ;;; --- hp -> Scheme number -----------------------------------------
++
++    (define (hp->exact x)
++      (* (hp-mantissa x)
++         (expt 10 (- (hp-exponent x) (- digits 1)))))
++
++    ;;; --- Arithmetic --------------------------------------------------
++
++    ;; Every operation has the same shape: go to exact Scheme numbers,
++    ;; do the sum with no error at all, then round once on the way back.
++    (define (lift operation)
++      (lambda (a b)
++        (exact->hp (operation (hp->exact a) (hp->exact b)))))
++
++    (define hp+ (lift +))
++    (define hp- (lift -))
++    (define hp* (lift *))
++
++    (define (hp/ a b)
++      (if (hp-zero? b)
++          (fail "DATA ERROR")
++          (exact->hp (/ (hp->exact a) (hp->exact b)))))
++
++    ;;; --- Comparison --------------------------------------------------
++
++    (define (hp-zero? x) (zero? (hp-mantissa x)))
++    (define (hp=? a b) (= (hp->exact a) (hp->exact b)))
++    (define (hp<? a b) (< (hp->exact a) (hp->exact b)))
++
++    ;;; --- Text --------------------------------------------------------
++
++    ;; Is text an optional sign, digits with at most one point, then an
++    ;; optional exponent of one or two digits?
++    ;;
++    ;; Each helper takes a position and returns the position after
++    ;; whatever it recognised, or the same position if it saw nothing.
++    (define (number-syntax? text)
++      (define end (string-length text))
++      (define (at? i ok?)
++        (and (< i end) (ok? (string-ref text i))))
++      (define (skip-one i ok?)
++        (if (at? i ok?) (+ i 1) i))
++      (define (skip-digits i)
++        (if (at? i ascii-digit?) (skip-digits (+ i 1)) i))
++      (define (sign? c) (or (char=? c #\+) (char=? c #\-)))
++      (define (point? c) (char=? c #\.))
++      (define (e? c) (char-ci=? c #\e))
++      (let* ((whole     (skip-one 0 sign?))
++             (point     (skip-digits whole))
++             (fraction  (skip-one point point?))
++             (after     (skip-digits fraction))
++             (any-digit? (or (< whole point) (< fraction after))))
++        (and any-digit?
++             (or (= after end)
++                 (and (at? after e?)
++                      (let* ((start (skip-one (+ after 1) sign?))
++                             (stop  (skip-digits start)))
++                        (and (= stop end)
++                             (<= 1 (- stop start) 2))))))))
++
++    ;; R7RS char-numeric? also accepts digits from other scripts.
++    (define (ascii-digit? c)
++      (char<=? #\0 c #\9))
++
++    ;; Return an hp, or #f if the text is not a number (like
++    ;; string->number).
++    (define (string->hp text)
++      (and (number-syntax? text)
++           ;; "#e" asks Scheme to read the decimal exactly, not as a float.
++           (exact->hp (string->number (string-append "#e" text)))))
++
++    ;; Every digit, for debugging.  FIX, SCI and ENG come in a later step.
++    (define (hp->string x)
++      (let ((text (number->string (abs (hp-mantissa x)))))
++        (if (hp-zero? x)
++            "0.000000000e0"
++            (string-append (if (negative? (hp-mantissa x)) "-" "")
++                           (substring text 0 1)
++                           "."
++                           (substring text 1 digits)
++                           "e"
++                           (number->string (hp-exponent x)))))))
++
++  ;;; --- CHICKEN only --------------------------------------------------
++
++  ;; R7RS has no way to say how a record prints.  CHICKEN does, so use
++  ;; it when we can.  Other Schemes skip this part.
++  (cond-expand
++    (chicken
++     (import (only (chicken base) record-printer))
++     (begin
++       (define (print-as name text-of)
++         (lambda (x port)
++           (display "#<" port)
++           (display name port)
++           (display " " port)
++           (display (text-of x) port)
++           (display ">" port)))
++       (set! (record-printer hp) (print-as "hp" hp->string))
++       (set! (record-printer hp-error)
++             (print-as "hp-error" hp-error-message))))
++    (else)))
+diff --git a/tests/run.scm b/tests/run.scm
+index dde270b4..5947302e 100644
+--- a/tests/run.scm
++++ b/tests/run.scm
+@@ -1,7 +1,9 @@
+-;;;; tests/run.scm -- tests for hp-number
+-;;;; hp41c-scheme v0.1.0 -- made by Claude AI
++;;;; tests/run.scm -- tests for (hp41 number)
++;;;; hp41c-scheme v0.1.1 -- made by Claude AI
+ 
+-(import scheme (chicken base) (chicken condition) test hp-number)
++(import (scheme base)
++        (test)                  ; the CHICKEN test egg
++        (hp41 number))
+ 
+ ;; Shorthand: read text, apply an operation, show every digit.
+ (define (calc operation a b)
+@@ -9,8 +11,7 @@
+ 
+ ;; Run a thunk and return the calculator error it raises, or #f.
+ (define (error-from thunk)
+-  (handle-exceptions e
+-      (if (hp-error? e) (hp-error-message e) (abort e))
++  (guard (e ((hp-error? e) (hp-error-message e)))
+     (thunk)
+     #f))
+ 
+@@ -58,6 +59,16 @@
+   (test #f (string->hp "."))
+   (test #f (string->hp "1.2.3"))
+   (test #f (string->hp "1/3"))
++  (test #f (string->hp "1e"))
++  (test #f (string->hp "e5"))
++  (test #f (string->hp "+-1"))
++  (test #f (string->hp " 1"))
+   (test #f (string->hp "1e100")))
+ 
++(test-group "good text"
++  (test "point first" "5.000000000e-1" (hp->string (string->hp ".5")))
++  (test "point last" "5.000000000e0" (hp->string (string->hp "5.")))
++  (test "every part" "-1.250000000e-7" (hp->string (string->hp "-12.5E-08")))
++  (test "plus signs" "2.000000000e3" (hp->string (string->hp "+2e+3"))))
++
+ (test-exit)
+-- 
+2.43.0
+
