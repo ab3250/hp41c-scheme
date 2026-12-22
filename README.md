@@ -1,0 +1,27 @@
+# hp41c-scheme
+
+An HP-41C style calculator in CHICKEN Scheme 5.4 and GTK 4, built one small step at a time.
+It imitates the calculator's behavior. It does not emulate the processor or use HP's ROMs.
+
+**Version 0.1.0:** the number type.
+
+## Use it
+
+```sh
+chicken-install test   # once, if you don't have the egg (may need root)
+make test              # build and run the tests
+make repl              # try it interactively
+```
+
+## Steps
+
+- [x] [0.1 Numbers](docs/step-0.1.md)
+- [ ] 0.2 The stack
+- [ ] 0.3 Terminal calculator
+- [ ] 0.4 GTK 4 window and display
+- [ ] 0.5 Keyboard, SHIFT, USER and ALPHA
+- [ ] 0.6 Registers, flags and display formats
+- [ ] 0.7 Programs
+- [ ] 0.8 Saved state and AppImage
+
+<sub>v0.1.0 · made by Claude AI</sub>

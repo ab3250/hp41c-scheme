@@ -1,0 +1,15 @@
+;;;; gtk4.egg -- egg specification for the gtk4 bindings.   Version 1.2
+;;;; Install from this folder with:  chicken-install -s
+
+((synopsis "GTK 4 bindings for CHICKEN 5 (generic signals, properties, cairo subset)")
+ (version "1.2")
+ (category ui)
+ (license "BSD")
+ (dependencies)                         ; srfi-4 is part of CHICKEN 5 itself
+ (foreign-dependencies gtk4 gmodule-2.0)
+ (distribution-files "gtk4.egg" "gtk4.scm" "build-gtk4" "README.md")
+ (components
+  (extension gtk4
+    (source "gtk4.scm")
+    (custom-build "build-gtk4")         ; adds pkg-config flags for GTK 4
+    (csc-options "-O2" "-d1"))))

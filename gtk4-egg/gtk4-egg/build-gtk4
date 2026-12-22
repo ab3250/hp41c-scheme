@@ -1,0 +1,20 @@
+#!/bin/sh
+# build-gtk4 -- custom build step for the gtk4 egg.   Version 1.2
+# chicken-install runs this in place of csc, with csc's arguments in "$@";
+# it only adds the C and linker flags for GTK 4 and GModule.
+set -e
+
+PKGS="gtk4 gmodule-2.0"
+
+if ! pkg-config --exists $PKGS; then
+  echo "gtk4 egg: pkg-config cannot find: $PKGS" >&2
+  echo "Install the GTK 4 development files (>= 4.12) first." >&2
+  exit 1
+fi
+
+if ! pkg-config --atleast-version=4.12 gtk4; then
+  echo "gtk4 egg: GTK 4.12 or newer is required (found $(pkg-config --modversion gtk4))." >&2
+  exit 1
+fi
+
+exec "$CHICKEN_CSC" -C "$(pkg-config --cflags $PKGS)" -L "$(pkg-config --libs $PKGS)" "$@"
