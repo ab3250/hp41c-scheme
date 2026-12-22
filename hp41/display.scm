@@ -1,5 +1,5 @@
 ;;;; hp41/display.scm -- numbers as people like to read them
-;;;; hp41c-scheme v0.4.0 -- made by Claude AI
+;;;; hp41c-scheme v0.5.0 -- made by Claude AI
 ;;;
 ;;; Shows every digit that matters and drops trailing zeros.  The real
 ;;; FIX, SCI and ENG formats will join this library in step 0.7.

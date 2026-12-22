@@ -78,4 +78,4 @@ stack to stack. That is why they can use each other, and why nothing else had to
 2. Write `cuberoot` in Scheme. Hint: `(expt x 1/3)`. What happens for -8, and how can you fix it?
 3. Text functions cannot call themselves. Why would that be useless without tests and jumps?
 
-<sub>v0.4.0 · made by Claude AI</sub>
+<sub>v0.5.0 · made by Claude AI</sub>

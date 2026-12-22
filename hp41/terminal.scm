@@ -1,5 +1,5 @@
 ;;;; hp41/terminal.scm -- use the calculator from a terminal
-;;;; hp41c-scheme v0.4.0 -- made by Claude AI
+;;;; hp41c-scheme v0.5.0 -- made by Claude AI
 ;;;
 ;;; You type words separated by spaces, such as "3 4 +".  This library
 ;;; turns each word into key presses.
@@ -100,7 +100,7 @@
 
     ;; files: names of function files to load before starting
     (define (run-terminal files)
-      (say "HP-41C style calculator, v0.4.0.  Type help or quit.")
+      (say "HP-41C style calculator, v0.5.0.  Type help or quit.")
       (let loop ((c (load-files new-calc files)))
         (show c)
         (display "> ")

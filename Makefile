@@ -1,16 +1,16 @@
-# hp41c-scheme v0.4.0 -- made by Claude AI
+# hp41c-scheme v0.5.0 -- made by Claude AI
 # -R r7rs loads the r7rs egg, so files can use define-library.
 CSC  = csc -X r7rs -R r7rs
 CSI  = csi -R r7rs
 
-NAMES = number stack display calc words keystrokes user loader terminal
+NAMES = number stack display calc words keystrokes user loader terminal keymap
 LIBS  = $(NAMES:%=hp41.%.so)
 
-# Function files for `make run` to load, for example:
+# Function files for `make run` and `make window` to load, for example:
 #   make run FILES="examples/functions.txt examples/functions.scm"
 FILES =
 
-.PHONY: all run test repl clean
+.PHONY: all run window test repl clean
 
 all: $(LIBS)
 
@@ -32,11 +32,18 @@ hp41.terminal.so:   hp41.loader.so
 run: $(LIBS)
 	@$(CSI) -s calculator.scm $(FILES)
 
+# The window is separate, because only it needs GTK and the gtk4 egg.
+hp41.window.so: hp41.loader.so hp41.keymap.so
+
+window: $(LIBS) hp41.window.so
+	@$(CSI) -s window.scm $(FILES)
+
 test: $(LIBS)
 	$(CSI) -s tests/run.scm
 	$(CSI) -s tests/stack.scm
 	$(CSI) -s tests/calc.scm
 	$(CSI) -s tests/loader.scm
+	$(CSI) -s tests/keymap.scm
 
 # No -R r7rs here: it would replace 25 standard names in the REPL and
 # print a note about each one.  The compiled libraries don't need it.

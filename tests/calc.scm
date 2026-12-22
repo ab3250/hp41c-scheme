@@ -1,5 +1,5 @@
 ;;;; tests/calc.scm -- tests for (hp41 display), (hp41 calc), (hp41 terminal)
-;;;; hp41c-scheme v0.4.0 -- made by Claude AI
+;;;; hp41c-scheme v0.5.0 -- made by Claude AI
 
 (import (scheme base)
         (test)

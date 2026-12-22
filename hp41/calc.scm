@@ -1,5 +1,5 @@
 ;;;; hp41/calc.scm -- what each key does
-;;;; hp41c-scheme v0.4.0 -- made by Claude AI
+;;;; hp41c-scheme v0.5.0 -- made by Claude AI
 ;;;
 ;;; The whole calculator is one value.  Pressing a key gives you the
 ;;; next calculator:
@@ -18,7 +18,7 @@
           calc-press calc-end-entry
           calc-stack calc-display calc-message
           calc-entering?
-          calc-key? calc-function calc-function-names
+          calc-key? calc-function calc-function-names calc-added-names
           calc-add-function calc-can-add?)
 
   (import (scheme base)
@@ -217,9 +217,12 @@
                        (assq name (calc-added c)))))
         (and found (cdr found))))
 
+    ;; Loaded functions, oldest first.
+    (define (calc-added-names c)
+      (reverse (map car (calc-added c))))
+
     (define (calc-function-names c)
-      (append (map car functions)
-              (reverse (map car (calc-added c)))))
+      (append (map car functions) (calc-added-names c)))
 
     ;; Loaded functions may replace each other, but not these.
     (define reserved '(eex back load help quit lbl end))
