@@ -1,7 +1,0 @@
-;; -*- mode: scheme -*-
-(repo git "https://git.sr.ht/~dieggsy/{egg-name}")
-(uri targz "https://git.sr.ht/~dieggsy/{egg-name}/archive/{egg-release}.tar.gz")
-(release "1.0.3") ; Fix markdown int-link (wiki internal link)
-(release "1.0.2") ; Fix inline bold/italic for Org/Markdown
-(release "1.0.1") ; Bug fix and revert some incompatible args
-(release "1.0.0") ; Initial release splitting syntax from executable

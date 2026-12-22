@@ -1,6 +1,0 @@
-(uri targz "https://code.dieggsy.com/{egg-name}/snapshot/{egg-name}-{egg-release}.tar.gz")
-(release "0.2.3")
-(release "0.2.2")
-(release "0.2.1")
-(release "0.2.0")
-(release "0.1.0")

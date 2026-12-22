@@ -1,5 +1,0 @@
-((synopsis "Optimized record access")
- (author "Jim Ursetto")
- (category lang-exts)
- (license "BSD")
- (components (extension record-variants)))

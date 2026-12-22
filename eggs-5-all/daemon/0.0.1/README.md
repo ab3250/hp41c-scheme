@@ -1,2 +1,0 @@
-# daemon
-Create daemon processes

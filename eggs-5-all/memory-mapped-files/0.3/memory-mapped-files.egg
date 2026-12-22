@@ -1,8 +1,0 @@
-;;; memory-mapped-files.egg -*- Scheme -*- vim: ft=scheme:
-
-((synopsis "Memory-mapped file access for UNIX and Windows")
- (category misc)
- (license "BSD")
- (author "The CHICKEN Team, Windows support by \"rivo\"")
- (components (extension memory-mapped-files (types-file (predefined)))))
- 

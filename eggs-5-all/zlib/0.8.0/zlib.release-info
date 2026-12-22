@@ -1,7 +1,0 @@
-;; -*- scheme -*-
-(repo git "git://codeberg.org/kristianlm/chicken-zlib.git")
-(uri targz "https://codeberg.org/kristianlm/chicken-zlib/archive/{egg-release}.tar.gz")
-(uri targz "https://github.com/r1b/zlib/tarball/{egg-release}" v070)
-
-(release "0.8.0")
-(release "0.7.0" v070)

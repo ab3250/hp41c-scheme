@@ -1,6 +1,0 @@
-((synopsis "An SCSS emitter with extensions")
- (category web)
- (depends matchable)
- (test-depends test)
- (license "BSD")
- (author "Moritz Heidkamp"))

@@ -1,6 +1,0 @@
-((synopsis "explicitly implicit renaming")
- (author "Idiomdrottning")
- (category lang-exts)
- (license "BSD 1-clause")
- (dependencies matchable quasiwalk)
- (components (extension define-er-syntax)))

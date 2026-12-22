@@ -1,7 +1,0 @@
-((synopsis "Bindings to the OpenSSL SSL/TLS library")
- (author "Thomas Chust")
- (license "BSD")
- (category net)
- (dependencies srfi-13 srfi-18 address-info)
- (components (extension openssl
-                        (custom-build "build-openssl"))))

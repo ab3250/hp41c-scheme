@@ -1,1 +1,0 @@
-(load "format-test.scm")

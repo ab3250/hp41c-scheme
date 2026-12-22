@@ -1,3 +1,0 @@
-(repo git "git://upyum.com/hyperscene-chicken")
-(uri targz "https://www.upyum.com/cgit.cgi/hyperscene-chicken/snapshot/hyperscene-chicken-{egg-release}.tar.gz")
-(release "0.4.0")

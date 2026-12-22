@@ -1,5 +1,0 @@
-((synopsis "Convenient shell-command invocation")
- (author "Felix Winkelmann")
- (license "public domain")
- (category misc)
- (components (extension shell)))

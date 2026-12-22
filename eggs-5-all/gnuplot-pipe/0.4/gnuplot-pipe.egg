@@ -1,7 +1,0 @@
-((license "GPL-3")
- (category graphics)
- (author "Francesco Montanari")
- (synopsis "A simple interface to Gnuplot")
- (dependencies srfi-1 srfi-13)
- (test-dependencies test)
- (components (extension gnuplot-pipe)))

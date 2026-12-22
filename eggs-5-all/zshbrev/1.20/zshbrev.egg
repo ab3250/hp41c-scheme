@@ -1,7 +1,0 @@
-((synopsis "Access Chicken functions from any shell and access zsh functions from Chicken")
- (category ffi)
- (license "LGPLv3")
- (author "Idiomdrottning")
- (dependencies brev)
- (platform unix)
- (components (program zshbrev)))

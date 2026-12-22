@@ -1,6 +1,0 @@
-syntax: glob
-*.so
-*.o
-\#*
-.\#*
-a.out

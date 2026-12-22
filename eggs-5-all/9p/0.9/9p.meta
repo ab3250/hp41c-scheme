@@ -1,8 +1,0 @@
-((egg "9p.egg")
- (synopsis "9p networked filesystem protocol implementation.  Includes high-level client and server code library")
- (needs iset srfi-1 srfi-13 srfi-18 srfi-69)
- (author "Peter Bex")
- (category net)
- (license "BSD")
- (doc-from-wiki)
- (files "9p.release-info" "9p-client.scm" "9p-server.scm" "9p-lolevel.scm" "9p.meta" "9p.setup"))

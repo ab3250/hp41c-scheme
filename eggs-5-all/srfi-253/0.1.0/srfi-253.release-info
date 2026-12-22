@@ -1,6 +1,0 @@
-;; -*- Scheme -*- vim: ft=scheme
-
-(repo git "https://gitlab.com/ThatGeoGuy/srfi-253.git")
-(uri targz "https://gitlab.com/ThatGeoGuy/srfi-253/-/archive/{egg-release}/srfi-253-{egg-release}.tar.gz")
-
-(release "0.1.0")

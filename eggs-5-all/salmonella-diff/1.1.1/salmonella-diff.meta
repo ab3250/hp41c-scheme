@@ -1,8 +1,0 @@
-;;;; -*- scheme -*-
-((synopsis "A tool to diff salmonella log files")
- (author "Mario Domenech Goulart")
- (license "BSD")
- (category egg-tools)
- (depends sxml-transforms
-          (salmonella "2.8")
-          (salmonella-html-report "1.7")))

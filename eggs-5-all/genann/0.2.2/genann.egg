@@ -1,9 +1,0 @@
-((author "Diego A. Mundo")
- (synopsis "Chicken bindings to genann - a simple neural network library in ANSI C")
- (category misc)
- (license "Zlib")
- (components
-  #;(c-object genann_src)
-  (extension genann
-             (csc-options -O3 -C -O3)
-             #;(objects genann_src))))

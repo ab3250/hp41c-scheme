@@ -1,8 +1,0 @@
-;; -*- scheme -*-
-
-((synopsis "Tool to generate static pages out of awful applications")
- (author "Mario Domenech Goulart")
- (category tools)
- (license "BSD")
- (depends (awful "0.40.0"))
- (test-depends test))

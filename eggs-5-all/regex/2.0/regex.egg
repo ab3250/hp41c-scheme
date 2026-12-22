@@ -1,7 +1,0 @@
-((synopsis "Compatibility library for old regular expression API")
- (version "2.0")
- (category misc)
- (license "BSD")
- (author "felix winkelmann")
- (maintainer "The CHICKEN team")
- (components (extension regex)))

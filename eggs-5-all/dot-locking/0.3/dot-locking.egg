@@ -1,7 +1,0 @@
-((synopsis "advisory locking mechanism based on standard file operations")
- (category os)
- (author "Olin Shivers")
- (maintainer "felix")
- (license "BSD")
- (components (extension dot-locking)))
-

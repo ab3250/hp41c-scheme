@@ -1,8 +1,0 @@
-;;; srfi-71.egg -*- Scheme -*- vim: ft=scheme:
-
-((synopsis "SRFI-71: Extended LET-syntax for multiple values")
- (license "SRFI")
- (category lang-exts)
- (author "Sebastian Egner")
- (maintainer "The CHICKEN Team")
- (components (extension srfi-71)))

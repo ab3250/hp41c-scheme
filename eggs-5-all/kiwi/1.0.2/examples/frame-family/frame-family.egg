@@ -1,7 +1,0 @@
-((synopsis "frame family example")
- (author "Vasilij Schneidermann")
- (license "zlib")
- (category ui)
- (dependencies kiwi sdl2)
- (components (program frame-family
-                      (csc-options "-m" "example"))))

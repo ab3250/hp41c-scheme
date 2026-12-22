@@ -1,3 +1,0 @@
-(repo fossil "https://the-brannons.com/fossil/ssql")
-(uri targz "https://the-brannons.com/fossil/{egg-name}/tarball/{egg-name}.tar.gz?uuid={egg-release}")
-(release "0.3")

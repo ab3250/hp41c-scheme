@@ -1,6 +1,0 @@
-(object-evict#object-evict (#(procedure #:clean #:enforce) object-evict#object-evict (* #!optional (procedure (fixnum) pointer)) *))
-(object-evict#object-evict-to-location (#(procedure #:clean #:enforce) object-evict#object-evict-to-location (* (or pointer locative procedure port) #!optional fixnum) * pointer))
-(object-evict#object-evicted? (#(procedure #:pure) object-evict#object-evicted? (*) boolean))
-(object-evict#object-release (#(procedure #:enforce) object-evict#object-release (* #!optional (procedure (pointer) *)) *))
-(object-evict#object-size (#(procedure #:clean) object-evict#object-size (*) fixnum))
-(object-evict#object-unevict (procedure object-evict#object-unevict (* #!optional *) *))

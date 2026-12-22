@@ -1,8 +1,0 @@
-(repo git "https://git.sr.ht/~siiky/transmission.scm")
-(uri targz "https://git.sr.ht/~siiky/transmission.scm/archive/{egg-release}.tar.gz")
-(release "0.1.0")
-(release "0.1.1")
-(release "0.2.0")
-(release "0.2.1")
-(release "0.2.2")
-(release "0.3.0")

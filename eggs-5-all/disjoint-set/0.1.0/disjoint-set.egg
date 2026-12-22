@@ -1,7 +1,0 @@
-; vim: ft=scheme
-((author "siiky")
- (license "unlicense")
- (synopsis "Disjoint set implementation based on Scheme vectors and their indexes")
- (version "0.1.0")
- (category data)
- (components (extension disjoint-set (source disjoint-set.scm))))

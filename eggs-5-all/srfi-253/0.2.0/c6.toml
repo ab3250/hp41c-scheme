@@ -1,5 +1,0 @@
-[toolchain]
-version = "6.0.0-git"
-
-[environment]
-prefix = "c6"

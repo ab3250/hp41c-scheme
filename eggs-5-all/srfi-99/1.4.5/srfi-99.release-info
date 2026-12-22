@@ -1,5 +1,0 @@
-;; -*- mode: Scheme; -*-
-(repo fossil "https://chust.org/repos/chicken-{egg-name}")
-
-(uri targz "https://chust.org/repos/chicken-{egg-name}/tarball/{egg-name}.tar.gz?uuid=v{egg-release}")
-(release "1.4.5")

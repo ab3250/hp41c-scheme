@@ -1,6 +1,0 @@
-;; -*- scheme -*-
-((synopsis "Breadcrumbs for web pages")
- (author "Mario Domenech Goulart")
- (license "BSD")
- (category web)
- (test-depends test))

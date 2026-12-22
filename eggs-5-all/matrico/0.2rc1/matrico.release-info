@@ -1,9 +1,0 @@
-(repo git "git://github.com/gramian/{egg-name}.git")
-
-(uri targz "https://github.com/gramian/{egg-name}/archive/refs/tags/{egg-name}-{egg-release}.tar.gz")
-
-(release "0.1rc1")
-(release "0.1rc2")
-(release "0.1rel")
-
-(release "0.2rc1")

@@ -1,3 +1,0 @@
-(repo git "git://upyum.com/gl-math")
-(uri targz "http://www.upyum.com/cgit.cgi/{egg-name}/snapshot/{egg-name}-{egg-release}.tar.gz")
-(release "0.9.0")

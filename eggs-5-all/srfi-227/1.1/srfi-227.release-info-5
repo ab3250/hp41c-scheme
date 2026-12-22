@@ -1,4 +1,0 @@
-(repo git "git://github.com/shawnw/chicken-srfi-227.git")
-(uri targz "https://codeload.github.com/shawnw/chicken-srfi-227/tar.gz/{egg-release}")
-(release "1.0")
-(release "1.1")

@@ -1,5 +1,0 @@
-;; -*- mode: scheme -*-
-(repo git "git://github.com/dieggsy/{egg-name}.git")
-
-(uri targz "https://github.com/dieggsy/{egg-name}/archive/{egg-release}.tar.gz")
-(release "0.1.0")

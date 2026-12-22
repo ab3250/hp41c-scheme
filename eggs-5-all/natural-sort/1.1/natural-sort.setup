@@ -1,7 +1,0 @@
-(compile -s -O3 -d1 "natural-sort.scm" -J)
-(compile -s "natural-sort.import.scm")
-
-(install-extension
- 'natural-sort
- '("natural-sort.so" "natural-sort.import.so")
- '((version "0.1")))

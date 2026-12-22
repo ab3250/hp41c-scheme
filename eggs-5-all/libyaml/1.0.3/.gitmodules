@@ -1,3 +1,0 @@
-[submodule "git/yaml/libyaml"]
-	path = git/yaml/libyaml
-	url = https://github.com/yaml/libyaml

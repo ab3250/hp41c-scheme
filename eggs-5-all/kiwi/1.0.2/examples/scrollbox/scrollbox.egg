@@ -1,7 +1,0 @@
-((synopsis "scrollbox example")
- (author "Vasilij Schneidermann")
- (license "zlib")
- (category ui)
- (dependencies kiwi sdl2)
- (components (program scrollbox
-                      (csc-options "-m" "example"))))

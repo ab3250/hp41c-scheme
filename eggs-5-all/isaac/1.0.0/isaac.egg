@@ -1,9 +1,0 @@
-((synopsis "Bindings to the ISAAC CSPRNG")
- (author "Evan Hanson")
- (license "BSD")
- (category crypt)
- (build-dependencies module-declarations)
- (components
-  (extension isaac
-   (source-dependencies "randport.c" "rand.h" "standard.h")
-   (csc-options "-d1" "-O3" "-X" "module-declarations"))))

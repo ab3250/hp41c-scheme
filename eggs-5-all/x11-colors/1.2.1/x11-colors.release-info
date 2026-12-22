@@ -1,6 +1,0 @@
-(repo git "https://gitlab.com/erik.falor/{egg-name}.git")
-(uri targz "https://gitlab.com/erik.falor/{egg-name}/-/archive/{egg-release}/{egg-name}-{egg-release}.tar.gz")
-(release "1.2.1")
-(release "1.2")
-(release "1.1")
-(release "1.0")

@@ -1,6 +1,0 @@
-((egg "macaw.egg")
- (synopsis "Efficient color types and math")
- (category graphics)
- (author "John Croisant")
- (license "BSD")
- (test-depends test))

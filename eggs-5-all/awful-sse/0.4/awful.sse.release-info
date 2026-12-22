@@ -1,4 +1,0 @@
-(repo git "https:///forgejo.lyrion.ch/Chicken/awful-sse.git")
-(uri targz "https://forgejo.lyrion.ch/Chicken/awful-sse/archive/{egg-release}.tar.gz")
-(release "0.4")
-(release "0.3")

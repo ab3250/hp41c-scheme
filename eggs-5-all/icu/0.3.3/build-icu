@@ -1,2 +1,0 @@
-#!/bin/sh
-"$CHICKEN_CSC" -O3 -X chalk -d0 -C "$(pkg-config icu-uc --cflags)" -C -DX_DISPLAY_MISSING -C "$CFLAGS" -L "$(pkg-config icu-uc --libs)" -L "$LDFLAGS" "$@"

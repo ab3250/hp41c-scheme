@@ -1,9 +1,0 @@
-;;; dbus.meta -*- Scheme -*-
-
-((synopsis "A binding for libdbus, the IPC mechanism")
- (category os)
- (license "MIT")
- (depends miscmacros foreigners)
- (doc-from-wiki)
- (author "Shawn Rutledge")
- (maintainer "John J. Foerch"))

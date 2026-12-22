@@ -1,3 +1,0 @@
-(repo git "git://github.com/justinmeiners/chicken-{egg-name}.git")
-(uri targz "https://github.com/justinmeiners/chicken-{egg-name}/tarball/{egg-release}")
-(release "0.2")

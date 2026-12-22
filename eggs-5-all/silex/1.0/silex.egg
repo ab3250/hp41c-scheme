@@ -1,9 +1,0 @@
-;;; silex.egg
-
-((synopsis "An efficient and powerful lexer generator")
- (category parsing)
- (license "BSD")
- (dependencies srfi-13)
- (test-dependencies test)
- (author "Danny Dub&eacute;")
- (components (extension silex)))

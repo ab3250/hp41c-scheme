@@ -1,2 +1,0 @@
-#!/bin/sh
-"$CHICKEN_CSC" -O2 -d0 -C "$(imlib2-config --cflags)" -C -DX_DISPLAY_MISSING -C "$CFLAGS" -L "$(imlib2-config --libs)" -L "$LDFLAGS" "$@"

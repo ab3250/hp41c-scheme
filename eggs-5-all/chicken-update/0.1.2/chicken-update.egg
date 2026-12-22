@@ -1,6 +1,0 @@
-((synopsis "Update installed eggs")
- (category tools)
- (author "Diego A. Mundo")
- (license "public domain")
- (dependencies srfi-1 srfi-13 fmt sxpath http-client uri-common optimism ssax)
- (components (program chicken-update)))

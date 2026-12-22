@@ -1,8 +1,0 @@
-(memory-mapped-files#map-file-to-memory (#(procedure #:clean #:enforce) memory-mapped-files#map-file-to-memory (* fixnum fixnum fixnum fixnum #!optional fixnum) (struct mmap)))
-(memory-mapped-files#map/anonymous fixnum)
-(memory-mapped-files#map/file fixnum)
-(memory-mapped-files#map/fixed fixnum)
-(memory-mapped-files#map/private fixnum)
-(memory-mapped-files#map/shared fixnum)
-(memory-mapped-files#memory-mapped-file-pointer (#(procedure #:clean #:enforce) memory-mapped-files#memory-mapped-file-pointer ((struct mmap)) pointer))
-(memory-mapped-files#memory-mapped-file? (#(procedure #:clean #:predicate (struct mmap)) memory-mapped-files#memory-mapped-file? (*) boolean))

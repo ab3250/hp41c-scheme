@@ -1,9 +1,0 @@
-((license "BSD")
-(category crypt)
-(author "Alaric Snell-Pym")
-(synopsis "Useful cryptographic primitives")
-(version "1.4")
-(components 
-  (extension crypto-tools 
-             (csc-options "-O2" "-d1")
-	     (linkage dynamic))))

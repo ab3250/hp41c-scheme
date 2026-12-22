@@ -1,7 +1,0 @@
-((synopsis "A simple .env file loader")
- (author "Masood Ahmed")
- (category tools)
- (license "MIT")
- (dependencies srfi-13)
- (test-dependencies test)
- (components (extension dotenv)))

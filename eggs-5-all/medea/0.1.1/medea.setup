@@ -1,7 +1,0 @@
-(compile -d0 -O3 -s medea.scm -J)
-(compile -d0 -O3 -s medea.import.scm)
-
-(install-extension
- 'medea
- '("medea.so" "medea.import.so")
- '((version "0.1.1")))

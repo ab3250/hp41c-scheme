@@ -1,7 +1,0 @@
-;;; miscmacros.egg
-
-((synopsis "Various helper macros")
- (category lang-exts)
- (license "BSD")
- (author "[[felix winkelmann]]")
- (components (extension miscmacros)))

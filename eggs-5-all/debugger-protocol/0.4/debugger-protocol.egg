@@ -1,9 +1,0 @@
-;;; debugger-protocol.egg -*- Scheme -*- vim: ft=scheme:
-
-((synopsis "Low-level interface to debugger-protocol")
- (license "BSD")
- (author "Felix Winkelmann")
- (maintainer "The CHICKEN Team")
- (category debugging)
- (dependencies matchable)
- (components (extension debugger-protocol)))

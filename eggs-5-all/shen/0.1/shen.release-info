@@ -1,3 +1,0 @@
-(repo fossil "https://code.sarnath.xyz/chicken-{egg-name}")
-(uri targz "https://code.sarnath.xyz/chicken-{egg-name}/tarball/{egg-name}.tar.gz?uuid=v{egg-release}")
-(release "0.1")

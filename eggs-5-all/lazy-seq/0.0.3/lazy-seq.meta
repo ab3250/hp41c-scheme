@@ -1,5 +1,0 @@
-((synopsis "Clojure-like lazy sequences")
- (author "Moritz Heidkamp")
- (category data)
- (license "BSD")
- (test-depends test))

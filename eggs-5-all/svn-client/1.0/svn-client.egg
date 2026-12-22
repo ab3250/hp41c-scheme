@@ -1,9 +1,0 @@
-;;; svn-client.meta -*- scheme -*-
-((author "Alejandro Forero Cuervo")
- (maintainer "Peter Bex")
- (synopsis "A wrapper around Subversion's libsvn_client C library.")
- (category misc)
- (test-dependencies test)
- (license "Public Domain")
- (components (extension svn-client
-                        (custom-build "build-svn-client"))))

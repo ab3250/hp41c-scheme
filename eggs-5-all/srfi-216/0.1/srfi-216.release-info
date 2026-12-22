@@ -1,7 +1,0 @@
-;;;; SPDX-FileCopyrightText: 2021 Vasilij Schneidermann <mail@vasilij.de>
-;;;;
-;;;; SPDX-License-Identifier: MIT
-
-(repo git "https://depp.brause.cc/{egg-name}.git")
-(uri targz "https://depp.brause.cc/{egg-name}/releases/{egg-name}-{egg-release}.tar.gz")
-(release "0.1")

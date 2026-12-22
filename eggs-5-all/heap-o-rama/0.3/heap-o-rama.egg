@@ -1,7 +1,0 @@
-((synopsis "...")
- (category misc) ;*
- (license "BSD")
- (author "felix")
- (components
-   (extension heap-o-rama
-     (source-dependencies "low-level-stuff.c"))))

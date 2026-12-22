@@ -1,9 +1,0 @@
-;;; z3.egg -*- Scheme -*-
-
-((synopsis "A gzip (RFC1952) compression and decompression library")
- (category data)
- (license "BSD")
- (dependencies bind)
- (test-dependencies test)
- (author "Oskar Schirmer and felix winkelmann")
- (components (extension z3)))

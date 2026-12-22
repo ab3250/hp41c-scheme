@@ -1,7 +1,0 @@
-((egg "web-colors.egg")
- (synopsis "Parse and write HTML/CSS color strings")
- (category parsing)
- (author "John Croisant")
- (license "BSD")
- (depends srfi-13)
- (test-depends test))

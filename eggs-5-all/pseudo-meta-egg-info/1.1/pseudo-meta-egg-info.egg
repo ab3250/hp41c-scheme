@@ -1,8 +1,0 @@
-;;;; pseudo-meta-egg-info.meta -*- Scheme -*-
-
-((synopsis "Provide automatically generated release-info and a pseudo-\"meta\"-file for eggs in svn")
- (category egg-tools)
- (author "Peter Bex")
- (dependencies spiffy uri-common svn-client)
- (license "Public Domain")
- (components (extension pseudo-meta-egg-info)))

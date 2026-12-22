@@ -1,9 +1,0 @@
-;;;; -*- Hen -*-
-
-((synopsis "Compact integer sets.")
- (license "LGPL-3")
- (category data)
- (test-dependencies test)
- (author "Ivan Raikov")
- (components (extension cis))
- )

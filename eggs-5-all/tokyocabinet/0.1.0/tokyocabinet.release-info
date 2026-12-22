@@ -1,3 +1,0 @@
-(repo git "git://gitlab.com/svenha/tokyocabinet-tch.git")
-(uri targz "https://gitlab.com/svenha/tokyocabinet-tch/-/archive/{egg-release}/tokyocabinet-tch-{egg-release}.tar.gz")
-(release "0.1.0")

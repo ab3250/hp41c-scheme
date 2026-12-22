@@ -1,9 +1,0 @@
-((synopsis "Clojure-like lazy sequences")
- (author "Moritz Heidkamp")
- (category data)
- (license "BSD")
- (dependencies srfi-1)
- (test-dependencies test srfi-1)
- (components
-   (extension lazy-seq
-              (csc-options "-d0" "-O3"))))

@@ -1,2 +1,0 @@
-read !printf "λ\nfoo\nbar\nbaz\nλ\n"
-f

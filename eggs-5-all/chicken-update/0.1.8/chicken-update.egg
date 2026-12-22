@@ -1,6 +1,0 @@
-((synopsis "Update installed eggs")
- (category tools)
- (author "Diego A. Mundo")
- (license "public domain")
- (dependencies srfi-1 http-client uri-common getopt-long)
- (components (program chicken-update)))

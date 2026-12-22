@@ -1,6 +1,0 @@
-((synopsis "SRFI 145: Assumptions")
- (author "Vasilij Schneidermann")
- (license "MIT")
- (category lang-exts)
- (test-dependencies test)
- (components (extension srfi-145)))

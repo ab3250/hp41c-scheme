@@ -1,6 +1,0 @@
-((synopsis "Gemtext to SXML")
- (author "Idiomdrottning")
- (category web)
- (license "BSD 1-clause")
- (dependencies clojurian anaphora strse match-generics brev-separate srfi-1)
- (components (extension geminih)))

@@ -1,6 +1,0 @@
-;; -*- scheme -*-
-((author "Kristian Lein-Mathisen")
- (license public-domain)
- (synopsis "write png/jpg/tga/bmp images")
- (category graphics)
- (test-depends test)) ;; srfi-1 in core

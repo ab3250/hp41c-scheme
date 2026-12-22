@@ -1,6 +1,0 @@
-<!DOCTYPE whatever [
-<!ENTITY testentity SYSTEM "test.ent">
-]>
-<whatever>
-&testentity;
-</whatever>

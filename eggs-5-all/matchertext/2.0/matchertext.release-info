@@ -1,4 +1,0 @@
-(repo git "https://git.sr.ht/~nagbu/{egg-name}")
-(uri targz "https://git.sr.ht/~nagbu/{egg-name}/archive/{egg-release}.tar.gz")
-(release "1.0")
-(release "2.0")

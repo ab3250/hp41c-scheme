@@ -1,3 +1,0 @@
-(repo git "https://gitea.lyrion.ch/zilti/srfi-180.git")
-(uri targz "https://gitea.lyrion.ch/zilti/srfi-180/archive/{egg-release}.tar.gz")
-(release "1.0.0")

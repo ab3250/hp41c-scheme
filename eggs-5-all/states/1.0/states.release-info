@@ -1,4 +1,0 @@
-(repo git "https://codeberg.org/Bowuigi/States")
-(uri targz "https://codeberg.org/Bowuigi/States/archive/v{egg-release}.tar.gz")
-(release "1.0")
-

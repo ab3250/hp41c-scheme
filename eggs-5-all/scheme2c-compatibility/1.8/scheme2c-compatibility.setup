@@ -1,9 +1,0 @@
-;;;  -*- Hen -*-
-
-(use setup-helper-mod)
-
-(verify-extension-name "scheme2c-compatibility")
-
-(setup-shared-extension-module 'scheme2c-compatibility (extension-version "1.7")
-  #:inline? #t #:types? #t
-  #:compile-options '(-d2 -lX11))

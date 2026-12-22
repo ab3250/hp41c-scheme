@@ -1,9 +1,0 @@
-;;; spiffy-cookies.meta -*- scheme -*-
-
-((egg "spiffy-cookies.egg")
- (synopsis "Procedures for managing cookies")
- (author "<a href=\"http://wiki.call-cc.org/users/mario-domenech-goulart\">Mario Domenech Goulart</a>")
- (license "BSD")
- (category web)
- (depends spiffy intarweb)
- (files "spiffy-cookies.meta" "spiffy-cookies.setup" "spiffy-cookies.scm" "spiffy-cookies.release-info"))

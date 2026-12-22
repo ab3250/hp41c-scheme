@@ -1,5 +1,0 @@
-;; -*- scheme -*-
-(repo git "https://code.call-cc.org/{egg-name}")
-(uri targz "https://code.call-cc.org/egg-releases/{egg-name}/{egg-name}-{egg-release}.tar.gz")
-
-(release "0.0.1")

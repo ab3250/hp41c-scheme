@@ -1,5 +1,0 @@
-((author "Diego A. Mundo")
- (synopsis "Syntax for in-source documentation")
- (category doc-tools)
- (license "BSD")
- (components (extension chalk)))

@@ -1,7 +1,0 @@
-((author "W-D. Busch, N. Holm, K. Dickey")
- (maintainer "Peter Lane")
- (synopsis "PS/Tk: Portable Scheme interface to Tk")
- (license "Public Domain")
- (doc-from-wiki)
- (category ui)
- (files "pstk.setup" "pstk.meta" "pstk.scm"))

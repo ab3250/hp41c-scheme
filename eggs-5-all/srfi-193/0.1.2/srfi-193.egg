@@ -1,8 +1,0 @@
-;; -*- scheme -*-
-((synopsis "SRFI 193: Command line")
- (category os)
- (version "0.1.2")
- (license "ISC")
- (author "Lassi Kortela")
- (test-dependencies test)
- (components (extension srfi-193)))

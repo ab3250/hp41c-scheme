@@ -1,6 +1,0 @@
-((synopsis "A simple parser")
- (author "Idiomdrottning")
- (category parsing)
- (license "BSD 1-clause")
- (dependencies match-generics srfi-1 brev-separate)
- (components (extension acetone)))

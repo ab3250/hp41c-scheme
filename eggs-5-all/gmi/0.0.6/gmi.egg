@@ -1,7 +1,0 @@
-; vim: ft=scheme
-((author "siiky")
- (license "unlicense")
- (synopsis "Gemtext reader and writer")
- (version "0.0.6")
- (category parsing)
- (components (extension gmi (modules gmi) (source gmi.scm))))

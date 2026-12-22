@@ -1,9 +1,0 @@
-;;;; henrietta.meta -*- Scheme -*-
-
-((synopsis "Serve extensions over HTTP")
- (category egg-tools)
- (author "felix winkelmann")
- (dependencies regex srfi-1)
- (license "BSD")
- (components (program henrietta
-                      (csc-options "-O3" "-d0"))))

@@ -1,6 +1,0 @@
-((synopsis "Visualize sexps as trees via Graphviz")
- (category parsing)
- (license "BSD 1-clause")
- (author "Idiomdrottning")
- (dependencies brev-separate srfi-1 define-options match-generics)
- (components (program cst)))

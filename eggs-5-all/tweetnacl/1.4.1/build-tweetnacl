@@ -1,2 +1,0 @@
-#!/bin/sh -e
-"$CHICKEN_CSC" -O2 -d1 -C "$CFLAGS" -L "$LDFLAGS" tweetnacl.impl.c "$@"

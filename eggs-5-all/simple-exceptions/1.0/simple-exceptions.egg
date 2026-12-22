@@ -1,7 +1,0 @@
-((synopsis "Some user-friendly exception routines")
- (category lang-exts)
- (license "BSD")
- (test-dependencies simple-tests)
- (author "Juergen Lorenz")
- (version "1.0")
- (components (extension simple-exceptions)))

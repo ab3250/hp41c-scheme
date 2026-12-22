@@ -1,9 +1,0 @@
-(repo git "https://git.sr.ht/~dieggsy/srfi-143")
-
-(uri targz "https://git.sr.ht/~dieggsy/{egg-name}/archive/{egg-release}.tar.gz")
-(release "1.0.0")
-(release "0.4.1")
-(release "0.4")
-(release "0.3")
-(release "0.2")
-(release "0.1")

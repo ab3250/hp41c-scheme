@@ -1,2 +1,0 @@
-=Hahn= provides in-source documentation for Chicken scheme; see the
-[[http://api.call-cc.org/doc/hahn][documentation]] for details.

@@ -1,4 +1,0 @@
-(repo git "https://codeberg.org/phm/phosphate")
-
-(uri targz "https://florida.moe/phosphate/phosphate-{egg-release}-{chicken-release}.tgz")
-(release "0.1.0")

@@ -1,9 +1,0 @@
-((synopsis "SRFI-69-like library for alists")
- (author "Peter Danenberg")
- (category data)
- (license "BSD")
- (depends debug
-          matchable
-          setup-helper)
- (test-depends test)
- (foreign-depends))

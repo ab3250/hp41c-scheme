@@ -1,9 +1,0 @@
-;;;; iterators.egg -*- Scheme -*-
-
-((synopsis "Iterators and coroutines")
- (category lang-exts)
- (version "0.1")
- (license "BSD")
- (test-dependencies simple-tests)
- (author "Juergen Lorenz")
- (components (extension iterators)))

@@ -1,4 +1,0 @@
-((license "BSD")
- (category os)
- (author "The CHICKEN team")
- (components (extension pathname-expand)))

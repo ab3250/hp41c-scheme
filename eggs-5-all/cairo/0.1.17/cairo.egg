@@ -1,7 +1,0 @@
-;;; cairo.meta -*- Scheme -*-
-
-((synopsis "Chicken bindings for Cairo, a vector graphics library")
- (category graphics)
- (license "LGPL-2.1")
- (author "Michael Bridgen and Tony Garnock-Jones")
- (components (extension cairo (link-options "-L" "-lcairo"))))

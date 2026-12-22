@@ -1,9 +1,0 @@
-;;; ncurses.egg -*- Scheme -*-
-
-((synopsis "An interface to the UNIX ncurses package")
- (category ui)
- (license "BSD")
- (build-dependencies bind)
- (author "felix winkelmann")
- (maintainer "The CHICKEN Team")
- (components (extension ncurses (link-options -L -lncurses))))

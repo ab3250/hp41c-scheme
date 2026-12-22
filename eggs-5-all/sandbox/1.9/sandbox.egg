@@ -1,9 +1,0 @@
-;;; sandbox.egg -*- Scheme -*-
-
-((category lang-exts)
- (synopsis "A safe evaluation environment")
- (license "BSD")
- (dependencies matchable defstruct)
- (author "felix winkelmann")
- (components (extension sandbox
-               (csc-options "-O3" "-d1"))))

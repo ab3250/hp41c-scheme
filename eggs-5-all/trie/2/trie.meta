@@ -1,5 +1,0 @@
-((synopsis "A trie (prefix tree) implementation")
- (author "Moritz Heidkamp")
- (category data)
- (license "BSD")
- (test-depends test))

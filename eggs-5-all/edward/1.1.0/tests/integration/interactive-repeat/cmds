@@ -1,4 +1,0 @@
-G/^f/
-s/foo/test/
-&
-w

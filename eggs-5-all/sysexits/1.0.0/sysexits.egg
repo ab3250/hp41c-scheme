@@ -1,5 +1,0 @@
-((synopsis "Exit status codes for system programs")
- (author "Evan Hanson")
- (license "Public Domain")
- (category os)
- (components (extension sysexits (csc-options "-O3" "-d0"))))

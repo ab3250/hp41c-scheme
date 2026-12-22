@@ -1,5 +1,0 @@
-;; -*- Scheme -*-
-(repo git "https://gitea.lyrion.ch/zilti/toml.git")
-(uri targz "https://gitea.lyrion.ch/zilti/toml/archive/{egg-release}.tar.gz")
-(release "0.7")
-(release "0.6")

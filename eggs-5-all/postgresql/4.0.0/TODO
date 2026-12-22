@@ -1,6 +1,0 @@
-- Add Batch (pipeline) API support (http://blog.2ndquadrant.com/postgresql-latency-pipelining-batching/)
-- Add LISTEN/NOTIFY support
-- Add support for range types
-- Add large object support
-- Add namespace support for types?
-

@@ -1,8 +1,0 @@
-((author "John Cowan & Marc Nieper-Wißkirchen")
- (maintainer "Wolfgang Corcoran-Mathe")
- (synopsis "SRFI-137: Minimal Unique Types")
- (version "0.3")
- (category data)
- (test-dependencies test)
- (license "MIT")
- (components (extension srfi-137)))

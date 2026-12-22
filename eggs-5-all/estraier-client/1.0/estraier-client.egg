@@ -1,9 +1,0 @@
-;; -*- Scheme -*-
-
-((synopsis "A pure Scheme Hyper Estraier client library")
- (author "Peter Bex")
- (category db)
- (license "BSD")
- (dependencies http-client uri-common intarweb)
- (test-dependencies test)
- (components (extension estraier-client)))

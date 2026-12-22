@@ -1,5 +1,0 @@
-(repo git "git://github.com/retroj/srfi-64-chicken.git")
-(uri targz "https://github.com/retroj/srfi-64-chicken/tarball/{egg-release}")
-(release "1.0.0")
-(release "1.0.1")
-(release "1.0.2")

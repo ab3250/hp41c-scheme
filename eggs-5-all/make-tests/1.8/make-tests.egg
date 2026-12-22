@@ -1,7 +1,0 @@
-((synopsis "Create unit tests from a file of expressions")
- (author "Idiomdrottning")
- (license "Public Domain")
- (category tools)
- (dependencies brev-separate srfi-1 uri-common)
- (components
-  (program make-tests)))

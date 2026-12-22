@@ -1,7 +1,0 @@
-((synopsis "Unix filter that turns XML into JSON")
- (author "Idiomdrottning")
- (category xml)
- (license "BSD 3-clause")
- (dependencies fmt html-parser srfi-1 utf8)
- (test-dependencies scsh-process)
- (components (program xj)))

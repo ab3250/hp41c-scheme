@@ -1,8 +1,0 @@
-;; -*- scheme -*-
-((synopsis "A more convenient form of define-record")
- (author "Dorai Sitaram")
- (category data)
- (license "BSD")
- (test-dependencies test)
- (dependencies srfi-1)
- (components (extension defstruct)))

@@ -1,9 +1,0 @@
-;; -*- mode: scheme -*-
-(repo git "https://git.sr.ht/~dieggsy/chicken-{egg-name}")
-(uri targz "https://git.sr.ht/~dieggsy/chicken-{egg-name}/archive/{egg-release}.tar.gz")
-(release "0.2.3")
-(release "0.2.2")
-(release "0.2.1")
-(release "0.2.0")
-(release "0.1.0")
-

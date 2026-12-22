@@ -1,7 +1,0 @@
-(compile -s -O3 -d1 gnuplot-pipe.scm -j gnuplot-pipe)
-(compile -s -O3 -d0 gnuplot-pipe.import.scm)
-
-(install-extension
- 'gnuplot-pipe
- '("gnuplot-pipe.so" "gnuplot-pipe.import.so")
- '((version "0.3")))

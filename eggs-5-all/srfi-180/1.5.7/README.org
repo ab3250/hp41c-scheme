@@ -1,5 +1,0 @@
-# Created 2024-09-14 Sat 14:52
-#+title: SRFI-180
-#+author: Daniel Ziltener
-
-This is a port of SRFI-180 to Chicken Scheme. For documentation, see [[https://wiki.call-cc.org/eggref/5/srfi-180][the Chicken wiki]].

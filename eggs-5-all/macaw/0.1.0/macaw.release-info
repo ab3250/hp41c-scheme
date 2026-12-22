@@ -1,3 +1,0 @@
-(repo git "https://gitlab.com/jcroisant/macaw.git")
-(uri targz "https://gitlab.com/jcroisant/macaw/repository/archive.tar.gz?ref={egg-release}")
-(release "0.1.0")

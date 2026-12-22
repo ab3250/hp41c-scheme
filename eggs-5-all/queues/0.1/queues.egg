@@ -1,6 +1,0 @@
-;;; queues.egg -*- Scheme -*- vim: ft=scheme:
-((synopsis "A queue data structure")
- (category data)
- (license "Public Domain")
- (author "Andrew Wilcox, ported to CHICKEN by felix")
- (components (extension queues (types-file (predefined)))))

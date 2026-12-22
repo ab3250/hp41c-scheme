@@ -1,5 +1,0 @@
-(repo git "https://codeberg.org/Corbas/{egg-name}.git")
-
-(uri zip "https://codeberg.org/Corbas/{egg-name}/archive/{egg-release}.zip")
-
-(release "1.0.2")

@@ -1,3 +1,0 @@
-(repo git "git://upyum.com/glfw3-chicken")
-(uri targz "https://www.upyum.com/cgit.cgi/chicken-glfw3/snapshot/chicken-glfw3-{egg-release}.tar.gz")
-(release "0.7.0")

@@ -1,8 +1,0 @@
-;;;; x11-colors.meta -*- Scheme -*-
-
-((synopsis "named standard colors as available in X11")
- (files "x11-colors.scm" "x11-colors.release-info" "x11-colors.meta" "x11-colors.setup")
- (license "BSD")
- (category graphics)
- (depends matchable)
- (author "felix winkelmann"))

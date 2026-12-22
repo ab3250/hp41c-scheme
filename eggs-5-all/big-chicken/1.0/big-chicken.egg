@@ -1,5 +1,0 @@
-((synopsis "Wrapper module for all core modules")
- (category misc)
- (license "BSD")
- (author "[[felix winkelmann]]")
- (components (extension big-chicken)))

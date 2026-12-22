@@ -1,4 +1,0 @@
-(repo git "https://software.mcgoron.com/srfi-225-egg")
-
-(uri targz "https://files.mcgoron.com/chicken/srfi-225-egg/{egg-release}-{chicken-release}.tar.gz")
-(release "1.0.0")

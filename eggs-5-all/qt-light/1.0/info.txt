@@ -1,1 +1,0 @@
-libqt5designer5 qttools5-dev qtmultimedia5-dev

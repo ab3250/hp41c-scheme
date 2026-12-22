@@ -1,9 +1,0 @@
-;; -*- Scheme -*-
-((license "BSD")
- (category web)
- (dependencies matchable srfi-1 srfi-13 srfi-14)
- (test-dependencies test)
- (author "Ivan Raikov, Peter Bex, Seth Alves")
- (synopsis "URI generic syntax (RFC 3986) parsing and manipulation.")
- (components (extension uri-generic)))
-

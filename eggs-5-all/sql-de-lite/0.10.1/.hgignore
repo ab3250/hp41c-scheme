@@ -1,8 +1,0 @@
-syntax: glob
-
-*.so
-*~
-*.swp
-*.import.scm
-.svn
-sqlite-amalgamation*

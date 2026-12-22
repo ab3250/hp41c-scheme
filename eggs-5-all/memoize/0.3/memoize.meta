@@ -1,7 +1,0 @@
-;; -*- Scheme -*-
-
-((synopsis "Procedures memoization") 
- (author "Arthur Maciel")
- (category misc)
- (license "BSD")
- (test-depends test))

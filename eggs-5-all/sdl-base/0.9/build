@@ -1,5 +1,0 @@
-# -*- sh -*-
-CFLAGS="`sdl-config --cflags`"
-LDFLAGS="`sdl-config --libs`"
-
-"$CHICKEN_CSC" -C "$CFLAGS" -L "$LDFLAGS" "$@"

@@ -1,9 +1,0 @@
-((synopsis "a uniform interface to lists and lazy-lists")
- (category data)
- (license "BSD")
- (test-dependencies simple-tests)
- (author "Juergen Lorenz")
- (version "0.4.1")
- (components (extension biglists (csc-options "-d0" "-O3"))))
-
-

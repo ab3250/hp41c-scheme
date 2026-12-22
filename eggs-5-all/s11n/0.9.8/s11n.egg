@@ -1,8 +1,0 @@
-((synopsis "Serialization of arbitrary data.")
- (category parsing)
- (license "BSD")
- (author "felix")
- (dependencies miscmacros matchable srfi-69)
- (components (extension s11n
-               (source-dependencies "constants.scm" "s11n-c.c"))
-             (program chicken-dump (component-dependencies s11n))))

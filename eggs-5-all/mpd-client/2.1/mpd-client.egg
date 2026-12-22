@@ -1,9 +1,0 @@
-;;; mpd-client.egg -*- Scheme -*-
-
-((synopsis "Interface to Music Player Daemon")
- (category sound)
- (license "BSD")
- (author "Hans Bulfone")
- (maintainer "Vasilij Schneidermann")
- (dependencies regex srfi-1)
- (components (extension mpd-client (csc-options "-O2" "-d0"))))

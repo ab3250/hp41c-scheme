@@ -1,3 +1,4 @@
 *.so
 *.o
 *.import.scm
+eggs-5-all/

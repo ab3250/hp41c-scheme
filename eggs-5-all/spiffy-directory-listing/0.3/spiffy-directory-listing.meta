@@ -1,8 +1,0 @@
-;;; spiffy-directory-listing.meta -*- scheme -*-
-
-((egg "spiffy-directory-listing.egg")
- (synopsis "Flexible directory listing for Spiffy")
- (author "Mario Domenech Goulart")
- (license "BSD")
- (category web)
- (depends spiffy sxml-transforms))

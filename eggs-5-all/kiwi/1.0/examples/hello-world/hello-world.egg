@@ -1,7 +1,0 @@
-((synopsis "hello world example")
- (author "Vasilij Schneidermann")
- (license "zlib")
- (category ui)
- (dependencies kiwi sdl2)
- (components (program hello-world
-                      (csc-options "-m" "example"))))

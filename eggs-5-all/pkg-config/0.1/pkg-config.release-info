@@ -1,3 +1,0 @@
-(repo git "https://the-brannons.com/git/chicken-{egg-name}")
-(uri targz "https://the-brannons.com/cgit/cgit.cgi/chicken-{egg-name}/snapshot/chicken-{egg-name}-{egg-release}.tar.gz")
-(release "0.1")

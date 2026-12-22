@@ -1,5 +1,0 @@
-;;;; -*- Scheme -*-
-
-(standard-extension
- 'ck-macros "0.2.0"
- info: '((syntax) (import-only)))

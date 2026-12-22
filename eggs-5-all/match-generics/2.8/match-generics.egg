@@ -1,6 +1,0 @@
-((synopsis "matchable generics")
- (author "Idiomdrottning")
- (category lang-exts)
- (license "BSD 1-clause")
- (dependencies brev-separate matchable quasiwalk srfi-1)
- (components (extension match-generics)))

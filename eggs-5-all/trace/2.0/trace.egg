@@ -1,8 +1,0 @@
-;;;; trace.egg -*- Scheme -*-
-
-((category tools)
- (synopsis "tracing and breakpoints")
- (author "felix winkelmann")
- (license "public domain")
- (dependencies srfi-1 advice miscmacros)
- (components (extension trace)))

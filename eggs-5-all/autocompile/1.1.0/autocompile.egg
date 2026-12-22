@@ -1,6 +1,0 @@
-((synopsis "Automatically compile Scheme scripts on demand")
- (category tools)
- (author "felix winkelmann")
- (license "public domain")
- (dependencies matchable)
- (components (program chicken-scheme (csc-options "-O3" "-d0" "-b"))))

@@ -1,3 +1,0 @@
-(repo fossil "https://code.ptrcrt.ch/chicken-{egg-name}")
-(uri targz "https://code.ptrcrt.ch/chicken-{egg-name}/tarball/chicken-{egg-name}.tar.gz?uuid=v{egg-release}")
-(release "0.1.0")

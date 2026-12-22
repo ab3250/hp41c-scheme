@@ -1,3 +1,0 @@
-#!/bin/sh
-csi -s scheme-indent.scm <tests/test.in >tests/test1.expected
-csi -s scheme-indent.scm -l -d -I module -1 <tests/test.in >tests/test2.expected

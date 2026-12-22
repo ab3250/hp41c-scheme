@@ -1,9 +1,0 @@
-((synopsis "A trie (prefix tree) implementation")
- (author "Moritz Heidkamp")
- (category data)
- (license "BSD")
- (dependencies srfi-1)
- (test-dependencies test)
- (components
-   (extension trie
-              (csc-options "-d0" "-O3"))))

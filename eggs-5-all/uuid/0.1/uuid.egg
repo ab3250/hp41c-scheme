@@ -1,6 +1,0 @@
-((synopsis "native chicken uuid library")
- (license "BSD")
- (category crypt)
- (maintainer "alice maz")
- (author "alice maz")
- (components (extension uuid (source "uuid.scm"))))

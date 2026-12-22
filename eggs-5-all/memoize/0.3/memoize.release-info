@@ -1,3 +1,0 @@
-(repo git "git://github.com/arthurmaciel/memoize.git")
-(uri targz "https://codeload.github.com/arthurmaciel/{egg-name}/tar.gz/{egg-release}")
-(release "0.1")

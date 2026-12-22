@@ -1,9 +1,0 @@
-((synopsis "a uniform interface to lists and lazy-lists")
- (category lang-exts)
- (license "BSD")
- (test-dependencies simple-tests)
- (author "Juergen Lorenz")
- (version "0.4")
- (components (extension biglists)))
-
-

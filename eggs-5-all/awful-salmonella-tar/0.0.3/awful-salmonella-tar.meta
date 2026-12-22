@@ -1,6 +1,0 @@
-;; -*- scheme -*-
-((synopsis "Serve salmonella report files out of tar archives")
- (author "Mario Domenech Goulart")
- (category web)
- (license "BSD")
- (depends (awful "1.0.0")))

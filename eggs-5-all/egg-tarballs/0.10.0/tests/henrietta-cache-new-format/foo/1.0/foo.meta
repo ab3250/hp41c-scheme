@@ -1,3 +1,0 @@
-;; -*- scheme -*-
-((depends bar)
- (test-depends baz))

@@ -1,1 +1,0 @@
-# SRFI-194 for CHICKEN

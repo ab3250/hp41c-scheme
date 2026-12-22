@@ -1,8 +1,0 @@
-;;;; henrietta-cache.egg -*- Scheme -*-
-
-((synopsis "Fetch and cache extensions from various sources for Henrietta to consume")
- (category egg-tools)
- (author "Peter Bex")
- (dependencies http-client matchable srfi-1)
- (license "BSD")
- (components (program henrietta-cache)))

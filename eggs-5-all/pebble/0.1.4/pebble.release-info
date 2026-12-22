@@ -1,6 +1,0 @@
-(uri targz "https://git.sr.ht/~dieggsy/{egg-name}/archive/{egg-release}.tar.gz")
-(release "0.1.4") ; Add quiet flag
-(release "0.1.3") ; Reduce overeager republishing
-(release "0.1.2") ; Properly support static builds
-(release "0.1.1") ; Support both C5 and C6
-(release "0.1.0") ; Initial release

@@ -1,4 +1,0 @@
-repo: eb994cedcf6a2af79d4ca6626e349af7cfc5c189
-node: 4530cd746a24dec4e17df1b271c82e70699785c6
-branch: default
-tag: 0.2

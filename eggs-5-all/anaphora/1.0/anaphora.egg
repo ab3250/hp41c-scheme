@@ -1,9 +1,0 @@
-;;;; anaphora.egg -*- Scheme -*-
-
-((synopsis "Some anaphoric and named macros")
- (category lang-exts)
- (version "1.0")
- (license "BSD")
- (test-dependencies simple-tests)
- (author "Juergen Lorenz")
- (components (extension anaphora)))

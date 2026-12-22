@@ -1,7 +1,0 @@
-;;;; srfi-29 -*- scheme -*-
-
-;;; Test bundle
-
-(
-  (srfi-29 . "SRFI 29")
-)

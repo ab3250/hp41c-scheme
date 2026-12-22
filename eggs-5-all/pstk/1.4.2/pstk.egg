@@ -1,6 +1,0 @@
-((author "W-D. Busch, N. Holm, K. Dickey")
- (synopsis "PS/Tk: Portable Scheme interface to Tk")
- (license "BSD")
- (dependencies srfi-1 srfi-13)
- (category ui)
- (components (extension pstk)))

@@ -1,8 +1,0 @@
-((synopsis "Trivial macro to define records and appropriate printers")
- (author "Peter Danenberg")
- (category lang-exts)
- (license "BSD")
- (depends matchable
-          setup-helper)
- (test-depends debug test)
- (foreign-depends))

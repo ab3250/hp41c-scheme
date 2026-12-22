@@ -1,3 +1,0 @@
-#!/bin/sh
-
-"$CHICKEN_CSC" $@ -C "`pkg-config --cflags freetype2`" -L "`pkg-config --libs freetype2`"

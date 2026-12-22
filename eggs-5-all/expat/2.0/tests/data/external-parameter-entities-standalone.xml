@@ -1,8 +1,0 @@
-<?xml version="1.0" standalone="yes"?>
-<!DOCTYPE whatever [
-<!ENTITY % testparamentity SYSTEM "test.ent">
-%testparamentity;
-]>
-<whatever>
-My name is &name;.
-</whatever>

@@ -1,7 +1,0 @@
-(compile -d0 -O3 -J -s lazy-seq.scm)
-(compile -d0 -O2 -s lazy-seq.import.scm)
-
-(install-extension
- 'lazy-seq
- '("lazy-seq.so" "lazy-seq.import.so")
- '((version "0.0.2")))

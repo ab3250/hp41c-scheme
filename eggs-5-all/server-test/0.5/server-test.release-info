@@ -1,7 +1,0 @@
-;; -*- scheme -*-
-(repo git "git://github.com/mario-goulart/{egg-name}.git")
-(uri targz "https://github.com/mario-goulart/{egg-name}/tarball/{egg-release}")
-(release "0.2")
-(release "0.3")
-(release "0.4")
-(release "0.5")

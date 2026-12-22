@@ -1,8 +1,0 @@
-((synopsis "A command-line-based password manager")
- (author "Alaric Snell-Pym")
- (maintainer "Alaric Snell-Pym")
- (category crypt)
- (license "BSD")
- (dependencies stty tweetnacl args srfi-1 srfi-13 srfi-69 matchable)
- (version "1.4")
- (components (program pwdb)))

@@ -1,6 +1,0 @@
-((synopsis "cond generics")
- (author "Idiomdrottning")
- (category lang-exts)
- (license "BSD 1-clause")
- (dependencies brev-separate)
- (components (extension call-table-generics)))
