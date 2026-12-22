@@ -1,5 +1,5 @@
 ;;;; tests/run.scm -- tests for (hp41 number)
-;;;; hp41c-scheme v0.1.1 -- made by Claude AI
+;;;; hp41c-scheme v0.2.0 -- made by Claude AI
 
 (import (scheme base)
         (test)                  ; the CHICKEN test egg
@@ -37,7 +37,10 @@
   (test "1 / 3 * 3 is not 1" "9.999999999e-1"
         (hp->string (hp* (hp/ (string->hp "1") (string->hp "3")) (string->hp "3"))))
   (test "tiny addend is lost" "1.000000000e10" (calc hp+ "1e10" "1"))
-  (test "5 - 8" "-3.000000000e0" (calc hp- "5" "8")))
+  (test "5 - 8" "-3.000000000e0" (calc hp- "5" "8"))
+  (test "negate" "-4.200000000e1" (hp->string (hp-negate (string->hp "42"))))
+  (test "negate a negative" "4.200000000e1" (hp->string (hp-negate (string->hp "-42"))))
+  (test "negate zero" 0 (hp-mantissa (hp-negate (string->hp "0")))))
 
 (test-group "limits"
   (test "largest number" "9.999999999e99" (hp->string (string->hp "9.999999999e99")))
