@@ -1,0 +1,12 @@
+(define-ir-syntax*
+  ((fix-me-now lis) lis)
+  ((fix-me-now lis . (? (o even? length) ops))
+   `(strse* ,lis ,@ops))
+  ((fix-me-now lis bindings)
+   `(pre-post-order-splice*
+     ,lis
+     (append ,bindings
+	     (list (cons '*default* cons)
+		   (cons '*text* (lambda (tag body) body))))))
+  ((fix-me-now lis . ops)
+   `(fix-me-now (fix-me-now ,lis ,@(butlast ops)) ,(last ops))))

@@ -1,0 +1,13 @@
+;;;; color.meta -*- Scheme -*-
+; vim:set filetype=scheme:
+
+((synopsis "The SLIB color library")
+ (version "1.2")
+ (license "BSD")
+ (category graphics)
+ (dependencies fmt records srfi-13)
+ (components (extension color))
+ (component-options
+   (csc-options "-O3" "-d1"))
+ (author "Aubrey Jaffer")
+ (maintainer "Erik Falor"))

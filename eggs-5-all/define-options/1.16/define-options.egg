@@ -1,0 +1,6 @@
+((synopsis "Conveniently bind to getopt-long options")
+ (author "Idiomdrottning and Chris Brannon")
+ (category misc)
+ (license "LGPL")
+ (dependencies brev-separate getopt-long matchable srfi-1)
+ (components (extension define-options)))

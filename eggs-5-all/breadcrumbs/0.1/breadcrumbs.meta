@@ -1,0 +1,8 @@
+;;; breadcrumbs.meta -*- scheme -*-
+
+((egg "breadcrumbs.egg")
+ (synopsis "Breadcrumbs for web pages")
+ (author "<a href=\"http://chicken.wiki.br/users/mario-domenech-goulart\">Mario Domenech Goulart</a>")
+ (license "BSD")
+ (category web)
+ (files "test.scm" "breadcrumbs.scm" "breadcrumbs.setup" "breadcrumbs.meta"))

@@ -1,0 +1,20 @@
+((category crypt)
+ (synopsis "TweetNaCl cryptographic library")
+ (author "Thomas Chust")
+ (license "BSD")
+ (version "1.4.2")
+ (test-dependencies test)
+ (components
+   (extension tweetnacl
+     (source-dependencies "tweetnacl.h")
+     (objects tweetnacl-impl)
+     (cond-expand
+       [windows (csc-options -L -ladvapi32)]
+       [else]))
+   (c-object tweetnacl-impl
+     (source-dependencies "tweetnacl.h")
+     (cond-expand
+       [unix (csc-options -C -fPIC)]
+       [else]))))
+
+;; vim: set ai et ts=4 sts=2 sw=2 ft=scheme: ;;

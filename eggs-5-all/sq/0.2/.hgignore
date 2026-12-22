@@ -1,0 +1,9 @@
+syntax: glob
+*.build.sh
+*.import.scm
+*.install.sh
+*.link
+*.o
+*.so
+./chicken/
+./sq

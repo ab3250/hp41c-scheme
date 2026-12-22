@@ -1,0 +1,11 @@
+; vim: set ft=scheme ts=2 sw=2:
+
+((synopsis "Interface to POSIX nanosleep")
+ (author "Pietro Cerutti")
+ (license "BSD")
+ (version "0.1.0")
+ (category os)
+ (platform (or linux unix))
+ (component-options (csc-options "-O3" "-d0"))
+ (components (extension nanosleep)))
+

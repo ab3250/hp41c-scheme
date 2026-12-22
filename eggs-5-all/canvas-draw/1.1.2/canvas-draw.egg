@@ -1,0 +1,45 @@
+((category graphics)
+ (synopsis "Bindings to the CD graphics library")
+ (author "Thomas Chust")
+ (license "BSD")
+ (version "1.1.2")
+ (dependencies
+   srfi-1 srfi-13
+   miscmacros)
+ (foreign-dependencies
+   "cd" "iupcd" "cdgl" "cdcontextplus" "cdpdf")
+ (components
+   (extension canvas-draw
+     (modules
+       canvas-draw
+       canvas-draw-base canvas-draw-primitives canvas-draw-play
+       canvas-draw-picture canvas-draw-client
+       canvas-draw-ps canvas-draw-svg canvas-draw-metafile
+       canvas-draw-cgm canvas-draw-dgn canvas-draw-dxf
+       canvas-draw-emf canvas-draw-wmf
+       canvas-draw-iup
+       canvas-draw-gl
+       canvas-draw-native canvas-draw-server
+       canvas-draw-clipboard canvas-draw-printer
+       canvas-draw-pdf)
+     (source-dependencies
+       "canvas-draw-types.scm"
+       "canvas-draw-base.scm" "canvas-draw-primitives.scm" "canvas-draw-play.scm"
+       "canvas-draw-picture.scm" "canvas-draw-client.scm"
+       "canvas-draw-ps.scm" "canvas-draw-svg.scm" "canvas-draw-metafile.scm"
+       "canvas-draw-cgm.scm" "canvas-draw-dgn.scm" "canvas-draw-dxf.scm"
+       "canvas-draw-emf.scm" "canvas-draw-wmf.scm"
+       "canvas-draw-iup.scm"
+       "canvas-draw-gl.scm"
+       "canvas-draw-native.scm" "canvas-draw-server.scm"
+       "canvas-draw-clipboard.scm" "canvas-draw-printer.scm"
+       "canvas-draw-pdf.scm"
+       "canvas-draw-debug.scm")
+     (link-options
+       "-L" "-lcd"
+       "-L" "-liupcd"
+       "-L" "-lcdgl"
+       "-L" "-lcdcontextplus"
+       "-L" "-lcdpdf"))))
+
+;; vim: set ai et ts=2 sts=2 sw=2 ft=scheme: ;;

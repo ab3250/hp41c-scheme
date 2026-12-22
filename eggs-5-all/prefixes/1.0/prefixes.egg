@@ -1,0 +1,13 @@
+;;;; prefixes.egg -*- Scheme -*-
+
+((synopsis "prefixing in er-macro-transformers made easy")
+ (category lang-exts)
+ (version "1.0")
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (dependencies tree-walkers)
+ (author "Juergen Lorenz")
+ (component-options
+   (csc-options "-d0" "-O3"))
+ (components (extension prefixes))
+)

@@ -1,0 +1,2 @@
+(uri targz "https://forgejo.rolando.cl/cpm/llm-egg/archive/v{egg-release}.tar.gz")
+(release "0.0.3")

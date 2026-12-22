@@ -1,0 +1,7 @@
+((synopsis "Unix filter that turns sexps into C syntax")
+ (category code-generation)
+ (license "BSD 1-clause")
+ (author "Idiomdrottning")
+ (dependencies tree fmt)
+ (platform unix)
+ (components (program sexpc)))

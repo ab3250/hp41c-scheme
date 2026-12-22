@@ -1,0 +1,352 @@
+[ Proposal homepage: http://www.akkadia.org/drepper/sha-crypt.html ]
+
+Unix crypt using SHA-256 and SHA-512
+------------------------------------
+
+Author: Ulrich Drepper <drepper@redhat.com>
+Version: 0.4 2008-4-3
+
+Discussion Group:
+
+Josh Bressers, Red Hat
+Mark Brown, IBM
+David Clissold, IBM
+Don Cragun, Sun
+Casper Dik, Sun
+Ulrich Drepper, Red Hat
+Larry Dwyer, HP
+Steve Grubb, Red Hat
+Ravi A Shankar, IBM
+Borislav Simov, HP
+
+
+Various Unix crypt implementations have been MD5 as an alternative
+method to the traditional DES encryption for the one-way conversion
+needed.  Both DES and MD5 are deemed insecure for their primary
+purpose and by association their use in password encryption is put
+into question.  In addition, the produced output for both DES and MD5
+has a short length which makes it possible to construct rainbow tables.
+
+Requests for a better solution to the problem have been heard for some
+time.  Security departments in companies are trying to phase out all
+uses of MD5.  They demand a method which is officially sanctioned.
+For US-based users this means tested by the NIST.
+
+This rules out the use of another already implemented method with
+limited spread: the use of the Blowfish encryption method.  The choice
+comes down to tested encryption (3DES, AES) or hash sums (the SHA
+family).
+
+Encryption-based solution do not seem to provide better security (no
+proof to the contrary) and the higher CPU requirements can be
+compensated for by adding more complexity to a hash sum-based
+solution.  This is why the decision has been made by a group of Unix
+and Linux vendors to persue this route.
+
+The SHA hash sum functions are well tested.  By choosing the SHA-256
+and SHA-512 algorithms the produced output is 32 or 64 bytes
+respectively in size.  This fulfills the requirement for a large
+output set which makes rainbow tables less useful to impossible, at
+least for the next years.
+
+The algorithm used by the MD5-based password hashing is generally
+deemed safe as well so there is no big problem with using a similar
+algorithm for the SHA-based password hashing solutions.  Parts of the
+algorithm have been changed and in one instance what is thought to be
+a mistake in the MD5-based implementation has been fixed.
+
+The integration into existing systems is easy if those systems already
+support the MD5-based solution.  Ever since the introduction of the
+MD5-based method an extended password format is in used:
+
+   $<ID>$<SALT>$<PWD>
+
+If the password is not of this form it is an old-style DES-encrypted
+password.  If the password has this form the ID identifies the method
+used and this then determines how the rest of the password string is
+interpreted.  So far the following ID values are in use:
+
+
+     ID       |    Method
+  -------------------------------
+     1        |  MD5 (Linux, BSD)
+     2a       |  Blowfish (OpenBSD)
+     md5      |  Sun MD5
+
+
+For the new SHA-256 and SHA-512 methods the following values are
+selected:
+
+
+     ID       |    Method
+  -------------------------------
+     5        |  SHA-256
+     6        |  SHA-512
+
+
+For the SHA-based methods the SALT string can be a simple string of
+which up to 16 characters are used.  The MD5-based implementation used
+up to eight characters..  It was decided to allow one extension which
+follows an invention Sun implemented in their pluggable crypt
+implementation.  If the SALT strings starts with
+
+   rounds=<N>$
+
+where N is an unsigned decimal number the numeric value of N is used
+to modify the algorithm used.  As will be explained later, the
+SHA-based algorithm contains a loop which can be run an arbitrary
+number of times.  The more rounds are performed the higher the CPU
+requirements are.  This is a safety mechanism which might help
+countering brute-force attacks in the face of increasing computing
+power.
+
+The default number of rounds for both algorithms is 5000.  To ensure
+minimal security and stability on the other hand minimum and maximum
+values for N are enforced:
+
+   minimum for N = 1,000
+   maximum for N = 999,999,999
+
+Any selection of N below the minimum will cause the use of 1,000
+rounds and a value of 1 billion and higher will cause 999,999,999
+rounds to be used.  In these cases the output string produced by the
+crypt function will not have the same salt as the input salt string
+since the correct, limited rounds value is used in the output.
+
+The PWD part of the password string is the actual computed password.
+The size of this string is fixed:
+
+      SHA-256    43 characters
+      SHA-512    86 characters
+
+The output consists of the base64-encoded digest.  The maximum length
+of a password string is therefore (excluding final NUL byte in the C
+representation):
+
+     SHA-256     80 characters
+     SHA-512     123 characters
+
+The input string used for the salt parameter of the crypt function can
+potentially be much longer.  But since the salt string is truncated to
+at most 16 characters the size of the output string is limited.
+
+The algorithm used for the password hashing follows the one used in
+the Linux/BSD MD5 implementation.  The following is a description of
+the algorithm where the differences are explicitly pointed out.  Both,
+the SHA-256 and the SHA-512 method, use the same algorithm.  The only
+difference, which is also a difference to the MD5 version, are all the
+cases where an existing digest is used as input for another digest
+computation.  In this case the input size (i.e., the digest size)
+varies.  For MD5 the digest is 16 bytes, for SHA-256 it is 32 bytes,
+and for SHA-512 it is 64 bytes.  The following description will not
+mention this difference further.
+
+The algorithm using three primitives for creating a hash digest:
+
+- start a digest.  This sets up the data structures and initial state
+  as required for the hash function
+
+- add bytes to a digest.  This can happen multiple times.  Only when
+  the required number of bytes for a round of the hash function is
+  added will anything happen.  If the required number of bytes is not
+  yet reached the bytes will simply be queued up.  For SHA-256 and
+  SHA-512 the respective sizes are 64 and 128 bytes.
+
+- finish the context.  This operation causes the currently queued
+  bytes to be padded according to the hash function specification and
+  the result is processed.  The final digest is computed and made
+  available to the use.
+
+When the algorithm talks about adding the salt string this really
+means adding the salt string truncated to 16 characters.
+
+When the algorithm talks about adding a string the terminating NUL
+byte of the C presentation of the string in NOT added.
+
+
+Algorithm for crypt using SHA-256/SHA-512:
+
+1.  start digest A
+
+2.  the password string is added to digest A
+
+3.  the salt string is added to digest A.  This is just the salt string
+    itself without the enclosing '$', without the magic prefix $5$ and
+    $6$ respectively and without the rounds=<N> specification.
+
+    NB: the MD5 algorithm did add the $1$ prefix.  This is not deemed
+    necessary since it is a constant string and does not add security
+    and /possibly/ allows a plain text attack.  Since the rounds=<N>
+    specification should never be added this would also create an
+    inconsistency.
+
+4.  start digest B
+
+5.  add the password to digest B
+
+6.  add the salt string to digest B
+
+7.  add the password again to digest B
+
+8.  finish digest B
+
+9.  For each block of 32 or 64 bytes in the password string (excluding
+    the terminating NUL in the C representation), add digest B to digest A
+
+10. For the remaining N bytes of the password string add the first
+    N bytes of digest B to digest A
+
+11. For each bit of the binary representation of the length of the
+    password string up to and including the highest 1-digit, starting
+    from to lowest bit position (numeric value 1):
+
+    a) for a 1-digit add digest B to digest A
+
+    b) for a 0-digit add the password string
+
+    NB: this step differs significantly from the MD5 algorithm.  It
+    adds more randomness.
+
+12. finish digest A
+
+13. start digest DP
+
+14. for every byte in the password (excluding the terminating NUL byte
+    in the C representation of the string)
+
+      add the password to digest DP
+
+15. finish digest DP
+
+16. produce byte sequence P of the same length as the password where
+
+    a) for each block of 32 or 64 bytes of length of the password string
+       the entire digest DP is used
+
+    b) for the remaining N (up to  31 or 63) bytes use the first N
+       bytes of digest DP
+
+17. start digest DS
+
+18. repeast the following 16+A[0] times, where A[0] represents the first
+    byte in digest A interpreted as an 8-bit unsigned value
+
+      add the salt to digest DS
+
+19. finish digest DS
+
+20. produce byte sequence S of the same length as the salt string where
+
+    a) for each block of 32 or 64 bytes of length of the salt string
+       the entire digest DS is used
+
+    b) for the remaining N (up to  31 or 63) bytes use the first N
+       bytes of digest DS
+
+21. repeat a loop according to the number specified in the rounds=<N>
+    specification in the salt (or the default value if none is
+    present).  Each round is numbered, starting with 0 and up to N-1.
+
+    The loop uses a digest as input.  In the first round it is the
+    digest produced in step 12.  In the latter steps it is the digest
+    produced in step 21.h.  The following text uses the notation
+    "digest A/C" to desribe this behavior.
+
+
+    a) start digest C
+
+    b) for odd round numbers add the byte sequense P to digest C
+
+    c) for even round numbers add digest A/C
+
+    d) for all round numbers not divisible by 3 add the byte sequence S
+
+    e) for all round numbers not divisible by 7 add the byte sequence P
+
+    f) for odd round numbers add digest A/C
+
+    g) for even round numbers add the byte sequence P
+
+    h) finish digest C.
+
+22. Produce the output string.  This is an ASCII string of the maximum
+    size specified above, consisting of multiple pieces:
+
+    a) the salt prefix, $5$ or $6$ respectively
+
+    b) the rounds=<N> specification, if one was present in the input
+       salt string.  A trailing '$' is added in this case to separate
+       the rounds specification from the following text.
+
+    c) the salt string truncated to 16 characters
+
+    d) a '$' character
+
+    e) the base-64 encoded final C digest.  The encoding used is as
+       follows:
+
+                 111111111122222222223333333333444444444455555555556666
+       0123456789012345678901234567890123456789012345678901234567890123
+       ----------------------------------------------------------------
+       ./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+
+       Each group of three bytes from the digest produces four
+       characters as output:
+
+         1. character: the six low bits of the first byte
+         2. character: the two high bits of the first byte and the
+                       four low bytes from the second byte
+	 3. character: the four high butes from the second byte and
+                       the two low bits from the third byte
+         4. character: the six high bits from the third byte
+
+       The groups of three bytes are as follows (in this sequence).
+       These are the indices into the byte array containing the
+       digest, starting with index 0.  For the last group there are
+       not enough bytes left in the digest and the value zero is used
+       in its place.  This group also produces only three or two
+       characters as output for SHA-256 and SHA-512 respecitevely.
+
+       For SHA-256:
+
+         #3   #2   #1   <-- byte number in group
+
+          0 - 10 - 20
+         21 -  1 - 11
+         12 - 22 -  2
+          3 - 13 - 23
+         24 -  4 - 14
+         15 - 25 -  5
+          6 - 16 - 26
+         27 -  7 - 17
+         18 - 28 -  8
+          9 - 19 - 29
+          * - 31 - 30
+
+
+       For SHA-512:
+
+         #3   #2   #1   <-- byte number in group
+
+          0 - 21 - 42
+         22 - 43 -  1
+         44 -  2 - 23
+          3 - 24 - 45
+         25 - 46 -  4
+         47 -  5 - 26
+          6 - 27 - 48
+         28 - 49 -  7
+         50 -  8 - 29
+          9 - 30 - 51
+         31 - 52 - 10
+         53 - 11 - 32
+         12 - 33 - 54
+         34 - 55 - 13
+         56 - 14 - 35
+         15 - 36 - 57
+         37 - 58 - 16
+         59 - 17 - 38
+         18 - 39 - 60
+         40 - 61 - 19
+         62 - 20 - 41
+          * -  * - 63

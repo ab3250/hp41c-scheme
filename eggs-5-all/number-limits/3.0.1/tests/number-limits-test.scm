@@ -1,0 +1,58 @@
+;;;; number-limits-test.scm  -*- Scheme -*-
+;;;; Kon Lovett, Mar '20
+;;;; Kon Lovett, Jul '18
+
+(import test)
+
+(include "test-gloss.incl")
+
+;;
+
+(test-begin "Number Limits")
+
+(import number-limits)
+
+;;;
+
+(import (chicken fixnum) (chicken flonum))
+
+(gloss "** long long " (if (positive? long-long-size) "supported" "unsupported") " **")
+(gloss "** unsigned long long " (if (positive? unsigned-long-long-size) "supported" "unsupported") " **")
+
+#;(gloss "** long double " (if (fp= maximum-long-double maximum-long-double) "supported" "unsupported") " **")
+
+(test-assert (fx= float-radix flonum-radix))
+(test-assert (fp= maximum-double maximum-flonum))
+(test-assert (fp= minimum-double minimum-flonum))
+
+(gloss "            machine-word-bits: " machine-word-bits)
+(gloss "       machine-word-precision: " machine-word-precision)
+(gloss "maximum-unsigned-machine-word: " maximum-unsigned-machine-word)
+(gloss "   most-negative-machine-word: " most-negative-machine-word)
+(gloss "   most-positive-machine-word: " most-positive-machine-word)
+
+(gloss "      unsigned-integer32-size: " unsigned-integer32-size)
+(gloss "   maximum-unsigned-integer32: " maximum-unsigned-integer32)
+(gloss "      most-negative-integer32: " most-negative-integer32)
+(gloss "      most-positive-integer32: " most-positive-integer32)
+
+(gloss "      unsigned-integer64-size: " unsigned-integer64-size)
+(gloss "   maximum-unsigned-integer64: " maximum-unsigned-integer64)
+(gloss "      most-negative-integer64: " most-negative-integer64)
+(gloss "      most-positive-integer64: " most-positive-integer64)
+
+(gloss "                    char-size: " char-size)
+(gloss "           unsigned-char-size: " unsigned-char-size)
+(gloss "                   short-size: " short-size)
+(gloss "          unsigned-short-size: " unsigned-short-size)
+
+(gloss "                    long-size: " long-size)
+(gloss "           unsigned-long-size: " unsigned-long-size)
+(gloss "               long-long-size: " long-long-size)
+(gloss "      unsigned-long-long-size: " unsigned-long-long-size)
+
+;;;
+
+(test-end "Number Limits")
+
+(test-exit)

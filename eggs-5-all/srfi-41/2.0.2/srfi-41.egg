@@ -1,0 +1,41 @@
+;;;; srfi-41.egg  -*- Scheme -*-
+;;;; Kon Lovett, Apr '20
+;;;; Kon Lovett, Feb '19
+
+((synopsis "SRFI 41 (Streams)")
+ ;(date "2009-04-02")
+ (version "2.0.2")
+ (category dat0)
+ (author "Philip L. Bewig, for CHICKEN by [[kon lovett]]")
+ (license "BSD")
+ (dependencies
+	(check-errors "3.1.0")
+	(record-variants "1.0"))
+ (test-dependencies check-errors)
+ (components
+  (extension streams-primitive
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks" "-no-bound-checks"))
+  (extension streams-derived
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks" "-no-bound-checks"))
+  (extension streams
+    (types-file)
+    (component-dependencies srfi-41)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings"))
+  (extension srfi-41
+    (types-file)
+    (component-dependencies streams-primitive streams-derived)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings"))
+  (extension streams-utils
+    (types-file)
+    (component-dependencies streams)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings"))
+  (extension streams-math
+    (types-file)
+    (component-dependencies streams-utils)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings"))
+  (extension streams-queue
+    (types-file)
+    (component-dependencies streams)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings")) ) )

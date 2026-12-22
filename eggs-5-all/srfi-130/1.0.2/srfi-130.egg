@@ -1,0 +1,12 @@
+((author "William D. Clinger")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (synopsis "SRFI-130: Cursor-based string library")
+ (category data)
+ (version "1.0.2")
+ (dependencies srfi-1 utf8 srfi-141)
+ (test-dependencies test r7rs)
+ (license "MIT")
+ (components
+  (extension
+   srfi-130
+   (types-file))))

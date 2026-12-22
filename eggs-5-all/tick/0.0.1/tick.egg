@@ -1,0 +1,57 @@
+;;; -*- scheme -*-
+((synopsis "")
+ (author "Mario Domenech Goulart")
+ (license "BSD")
+ (category tools)
+ (dependencies commands
+               optimism
+               simple-logger
+               simple-sha1
+               srfi-1
+               srfi-13
+               xdg-basedir)
+ (test-dependencies test)
+ (cond-expand
+  (debug-build
+   (component-options
+    (csc-options "-O0" "-d3")))
+  (else
+   (component-options
+    (csc-options "-O3" "-d1"))))
+ (components
+  (extension tick-params)
+  (extension tick (component-dependencies tick-params))
+  (c-object tick-attach   (source "commands/attach.scm")   (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-comment  (source "commands/comment.scm")  (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-create   (source "commands/check-db.scm") (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-check-db (source "commands/create.scm")   (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-edit     (source "commands/edit.scm")     (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-info     (source "commands/info.scm")     (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-init     (source "commands/init.scm")     (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-list     (source "commands/list.scm")     (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-pull     (source "commands/pull.scm")     (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-query    (source "commands/query.scm")    (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-set      (source "commands/set.scm")      (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-get      (source "commands/get.scm")      (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-push     (source "commands/push.scm")     (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (c-object tick-show     (source "commands/show.scm")     (component-dependencies tick tick-params) (csc-options -setup-mode))
+  (program tick-cmd
+           (install-name tick)
+           (component-dependencies tick
+                                   tick-params)
+           (source-dependencies "version.scm")
+           (objects tick-attach
+                    tick-comment
+                    tick-check-db
+                    tick-create
+                    tick-edit
+                    tick-info
+                    tick-init
+                    tick-list
+                    tick-pull
+                    tick-query
+                    tick-set
+                    tick-get
+                    tick-push
+                    tick-show
+                    ))))

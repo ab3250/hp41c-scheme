@@ -1,0 +1,6 @@
+((synopsis "A minimal, zero-config, BSD licensed, readline replacement.")
+ (author "Salvatore Sanfilippo")
+ (maintainer "Christian Kellermann")
+ (category io)
+ (license "BSD")
+ (components (extension linenoise))) 

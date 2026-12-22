@@ -1,0 +1,13 @@
+((synopsis "SRFI 135: Immutable Texts")
+ (version "0.2")
+ (category data)
+ (author "William D. Clinger")
+ (license "MIT")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (dependencies r7rs utf8 srfi-141 typed-records)
+ (test-dependencies r7rs)
+ (components
+  (extension
+   srfi-135
+   (types-file)
+   (csc-options "-O3" "-d2"))))

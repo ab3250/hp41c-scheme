@@ -1,0 +1,67 @@
+;;;; srfi-19.egg  -*- Scheme -*-
+
+((synopsis "Time Data Types and Procedures")
+ (version "4.3.1")
+ (category data)
+ (author "Will Fitzgerald (for Chicken by [[/users/kon-lovett]])")
+ (license "BSD")
+ (dependencies
+  (srfi-1 "0.5.1")
+  (srfi-13 "0.3")
+  (srfi-18 "0.1.5")
+  (srfi-69 "0.4.1")
+  (miscmacros "1.0")
+  (locale "0.8.1")
+  (srfi-29 "3.0.0")
+  (record-variants "1.1")
+  (check-errors "3.1.1"))
+  (test-dependencies test format)
+ (components
+  (data srfi-29-bundles
+    (files "srfi-29-bundles/en/srfi-19" "srfi-29-bundles/de/srfi-19"
+      "srfi-29-bundles/es/srfi-19" "srfi-29-bundles/it/srfi-19"
+      "srfi-29-bundles/nl/srfi-19" "srfi-29-bundles/pt/br/srfi-19"))
+  (extension srfi-19-timezone
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks"))
+  (extension srfi-19-tm
+    #;(inline-file)
+    (types-file)
+    (component-dependencies srfi-19-timezone)
+    (csc-options "-O4" "-d1" "-local" "-no-procedure-checks" "-no-bound-checks" "-no-argc-checks"))
+  (extension srfi-19-support
+    #;(inline-file)
+    (types-file)
+    (component-dependencies srfi-19-timezone srfi-19-tm)
+    (csc-options "-O4" "-d1" "-local" "-no-procedure-checks" "-no-bound-checks" "-no-argc-checks"))
+  (extension srfi-19-time
+    #;(inline-file)
+    (types-file)
+    (component-dependencies srfi-19-support srfi-19-tm)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks"))
+  (extension srfi-19-date
+    #;(inline-file)
+    (types-file)
+    (component-dependencies srfi-19-support srfi-19-tm srfi-19-timezone)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks"))
+  (extension srfi-19-io
+    #;(inline-file)
+    (types-file)
+    (component-dependencies srfi-19-support srfi-19-tm srfi-19-timezone)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks"))
+  (extension srfi-19-period
+    #;(inline-file)
+    (types-file)
+    (component-dependencies srfi-19-tm srfi-19-core)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks"))
+  (extension srfi-19-core
+    #;(inline-file)
+    (types-file)
+    (component-dependencies srfi-19-timezone srfi-19-support srfi-19-time srfi-19-date)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks"))
+  (extension srfi-19
+    #;(inline-file)
+    (types-file)
+    (component-dependencies srfi-19-core srfi-19-io)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks"))))

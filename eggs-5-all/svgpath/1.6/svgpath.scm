@@ -1,0 +1,16 @@
+(module svgpath
+(path->string ->apath ->rpath ->mpath add-coords add-distances)
+
+(import
+ scheme
+ brev-separate
+ (chicken base)
+ (chicken string)
+ (clojurian syntax)
+ (rename match-generics (define-dx define))
+ miscmacros
+ srfi-1
+ srfi-69
+ strse)
+
+(include "svgpath.brev"))

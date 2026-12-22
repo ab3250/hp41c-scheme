@@ -1,0 +1,8 @@
+((synopsis "Pattern matching with destructuring bindings")
+ (category lang-exts)
+ (license "BSD")
+ (test-dependencies simple-tests biglists)
+ (author "Juergen Lorenz")
+ (version "3.2")
+ (components (extension bindings
+                        (csc-options "-O3" "-d0"))))

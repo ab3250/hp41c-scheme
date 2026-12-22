@@ -1,0 +1,17 @@
+((synopsis "Bindings to Simple DirectMedia Layer 2 (SDL2)")
+ (author "John Croisant")
+ (category graphics)
+ (license "BSD")
+ (dependencies miscmacros srfi-1 srfi-18 srfi-69)
+ (test-dependencies test)
+ (foreign-dependencies "SDL >= 2.0.0")
+ (components
+  (extension sdl2-features
+    (custom-build "custom-build.sh"))
+  (extension sdl2-internals
+    (component-dependencies sdl2-features)
+    (custom-build "custom-build.sh")
+    (types-file))
+  (extension sdl2
+    (component-dependencies sdl2-internals)
+    (types-file))))

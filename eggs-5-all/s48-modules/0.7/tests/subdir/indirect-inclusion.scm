@@ -1,0 +1,1 @@
+(include-relative "subsubdir/direct-inclusion.scm")

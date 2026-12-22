@@ -1,0 +1,8 @@
+((synopsis "A chicken wrapper for cmark with markdown to sxml capabilities")
+ (author "Harley Swick")
+ (license "MIT")
+ (category parsing)
+ (components (extension cmark  (csc-options "-C" "-lcmark" "-L" "-lcmark")))
+ (test-dependencies test lowdown)
+ (foreign-dependencies cmark)
+ )

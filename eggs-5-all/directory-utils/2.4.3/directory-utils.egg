@@ -1,0 +1,46 @@
+;;;; directory-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Mar '24
+;;;; Kon Lovett, Jul '18
+
+;; Issues
+;;
+;; - MUST keep Omnibus types file up-to date; "directory-utils.types"
+;;
+;;   cp empty.directory-utils.types trunk/directory-utils.types
+;;   egg try -t -c
+;;   C5_REPO=$(csi -nq -R '(chicken platform)' -p '(car (repository-path))')
+;;   cat $C5_REPO/directory-utils.*.types >trunk/directory-utils.types
+;;   egg try -t -c
+
+((synopsis "directory-utils")
+ (version "2.4.3")
+ (category os)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-1 utf8 miscmacros stack (check-errors "3.5.0"))
+ (test-dependencies test test-utils)
+ (component-options
+  (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks"))
+ (components
+  (scheme-include types.incl
+    (files "directory-utils.types.scm") )
+  #;
+  (extension directory-utils.draw-tree
+    (component-dependencies directory-utils.operations)
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types"
+                 "-no-procedure-checks-for-usual-bindings"
+                 "-no-procedure-checks-for-toplevel-bindings") )
+  (extension directory-utils
+    (component-dependencies directory-utils.checks directory-utils.stack directory-utils.operations)
+    (types-file (predefined "directory-utils")) )
+  (extension directory-utils.operations
+    (component-dependencies directory-utils.checks directory-utils.dotted)
+    (types-file) )
+  (extension directory-utils.stack
+    (component-dependencies directory-utils.checks directory-utils.dotted)
+    (types-file) )
+  (extension directory-utils.checks
+    (types-file) )
+  (extension directory-utils.dotted
+    (types-file) ) ) )

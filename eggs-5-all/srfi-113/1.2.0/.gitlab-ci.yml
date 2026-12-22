@@ -1,0 +1,21 @@
+# SRFI-113 - sets and bags
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_REF_PROTECTED != "true"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_REF_PROTECTED
+
+default:
+  image: "registry.gitlab.com/thatgeoguy/srfi-113:latest"
+stages:
+  - test
+
+test:
+  stage: "test"
+  script:
+    - csc -version
+    - chicken-clean
+    - chicken-install -test
+    - chicken-lint -I "$PWD" -X r7rs -R r7rs $(find src/ -type f | egrep "\.(scm|sld)$")

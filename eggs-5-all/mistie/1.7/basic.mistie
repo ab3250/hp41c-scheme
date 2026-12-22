@@ -1,0 +1,6 @@
+(mistie-load "plain.mistie")
+(mistie-load "scmhilit.mistie")
+(mistie-load "multipage.mistie")
+(mistie-load "footnote.mistie")
+(mistie-load "timestamp.mistie")
+(mistie-load "xref.mistie")

@@ -1,0 +1,36 @@
+AC_INIT([guile-json-rpc], [0.2.5])
+AC_CONFIG_SRCDIR([json-rpc.sld])
+AC_CONFIG_AUX_DIR([build-aux])
+AC_CONFIG_MACRO_DIR([m4])
+AM_INIT_AUTOMAKE([-Wall -Werror foreign])
+
+GUILE_PKG([3.0])
+GUILE_PROGS
+if test "x$GUILD" = "x"; then
+   AC_MSG_ERROR(['guild' binary not found; please check your guile-3.x installation.])
+fi
+
+AC_CONFIG_FILES([Makefile])
+
+AC_CONFIG_LINKS([json-rpc/private.scm:../private.scm
+                 json-rpc/private.sld:json-rpc/private.sld
+                 json-rpc/lolevel.sld:json-rpc/lolevel.sld
+                 json-rpc/lolevel.scm:../lolevel.scm
+                 json-rpc/json-rpc.scm:../json-rpc.scm
+                 srfi/srfi-145.sld:../srfi/srfi-145.sld
+                 srfi/180/body.scm:../srfi/180/body.scm
+                 README.md:../README.md])
+
+AC_OUTPUT
+
+echo
+echo "*** $PACKAGE $VERSION has been successfully configured ***"
+echo
+echo "$PACKAGE is using:"
+echo
+echo "    --prefix=$prefix --libdir=$LIBDIR"
+echo
+echo "If you want to install in Guile system's directory re-run with:"
+echo
+echo "    --prefix=$GUILE_PREFIX --libdir=$GUILE_LIBDIR"
+echo

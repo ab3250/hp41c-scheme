@@ -1,0 +1,9 @@
+;;; awful-ssl.meta -*- scheme -*-
+
+((egg "awful-ssl.egg")
+ (synopsis "SSL support for awful")
+ (author "Mario Domenech Goulart")
+ (license "BSD")
+ (category web)
+ (depends (awful "0.28") (openssl "1.6.1") (spiffy "4.14"))
+ (files "awful-ssl.release-info" "awful-ssl.meta" "awful-ssl.scm" "awful-ssl.setup"))

@@ -1,0 +1,11 @@
+;;; states.egg -*- Scheme -*- ;; vim:ft=scheme
+
+((version "1.0")
+ (synopsis "Simple Finite State Machine library")
+ (author "Bowuigi")
+ (category misc)
+ (license "Public Domain")
+ (dependencies advice)
+ (test-dependencies test)
+ (components (extension states)))
+

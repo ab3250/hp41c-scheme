@@ -1,0 +1,11 @@
+;; -*- scheme -*-
+(
+(synopsis "Foreign feature testing")
+(author "Jim Ursetto")
+(dependencies)                  ;; I have no needs
+(license "BSD")
+(category lang-exts)
+(version "0.2.0")
+(component-options (csc-options "-O2" "-d0"))
+(components (extension feature-test)
+            (extension feature-test-syntax)))

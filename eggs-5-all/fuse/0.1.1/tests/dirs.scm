@@ -1,0 +1,71 @@
+(import (chicken bitwise)
+        (chicken file)
+        (chicken file posix)
+        (chicken port)
+        (chicken process)
+        (chicken process signal)
+        (chicken process-context posix)
+        (chicken time)
+        (fuse)
+        (test)
+        (srfi 1))
+
+(define u+rwx/reg (bitwise-ior file/reg perm/irusr perm/iwusr perm/ixusr))
+(define u+rwx/dir (bitwise-ior file/dir perm/irusr perm/iwusr perm/ixusr))
+
+(define (open-pipe)
+  (receive (i o) (create-pipe)
+    (make-bidirectional-port (open-input-file* i) (open-output-file* o))))
+
+(define (process-terminate! pid)
+  (process-signal pid signal/term)
+  (process-wait pid))
+
+(define (test-directories path)
+  (define fs
+    (let ((lst '()))
+      (make-filesystem
+       getattr: (lambda (path)
+                  (and (or (string=? path "/")
+                           (member (substring path 1) lst))
+                       (vector u+rwx/dir
+                               2
+                               (current-user-id)
+                               (current-group-id)
+                               0
+                               (current-seconds)
+                               (current-seconds)
+                               (current-seconds))))
+       readdir: (lambda (path)
+                  (and (string=? path "/")
+                       (append '("." "..") lst)))
+       mkdir:   (lambda (path mode)
+                  (set! lst (cons (substring path 1) lst))))))
+  (define pipe
+    (open-pipe))
+  (define pid
+    (process-fork
+     (lambda ()
+       (set-signal-handler! signal/term (lambda (_) (filesystem-stop! path fs)))
+       (filesystem-start! path fs)
+       (write (filesystem-wait! path fs 'started) pipe)
+       (close-input-port pipe)
+       (close-output-port pipe)
+       (filesystem-wait! path fs 'stopped))))
+  (close-output-port pipe)
+  (let ((mounted (read pipe)))
+    (close-input-port pipe)
+    (test-assert (equal? mounted #t))
+    (unless (not mounted)
+      (let ((num 1000))
+        (test-assert (equal? (directory path) '()))
+        (list-tabulate num (lambda (n)
+                             (create-directory (string-append path "/" (number->string n)))))
+        (test-assert (equal? (length (directory path)) num))
+        (process-terminate! pid)
+        (test-assert (equal? (directory path) '()))))))
+
+(let ((path (create-temporary-directory)))
+  (create-directory path #t)
+  (test-directories path)
+  (delete-directory path #t))

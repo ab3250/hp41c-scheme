@@ -1,0 +1,8 @@
+;; -*- mode: scheme -*-
+(uri targz "https://code.dieggsy.com/chicken-{egg-name}/snapshot/chicken-{egg-name}-{egg-release}.tar.gz")
+(release "0.3.3")
+(release "0.3.2")
+(release "0.3.1")
+(release "0.3.0")
+(release "0.2.0")
+(release "0.1.0")

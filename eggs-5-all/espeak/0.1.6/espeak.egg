@@ -1,0 +1,8 @@
+((author "Diego A. Mundo")
+ (synopsis "Chicken bindings for espeak-ng's speak_lib.h")
+ (category sound)
+ (license "GPL-3.0")
+ (dependencies utf8 foreigners srfi-18)
+ (components
+  (extension espeak
+             (csc-options -O3 -L "`pkg-config --libs espeak-ng`"))))

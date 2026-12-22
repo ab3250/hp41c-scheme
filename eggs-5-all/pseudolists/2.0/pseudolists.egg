@@ -1,0 +1,11 @@
+((synopsis
+   "pseudolists as a generalisation of ordinary lists")
+ (category data)
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (author "Juergen Lorenz")
+ (version "2.0")
+ (components (extension pseudolists
+                        (csc-options "-d0" "-O3"))))
+
+

@@ -1,0 +1,23 @@
+;; -*- Scheme -*-
+
+((synopsis "qwiki - the quick wiki")
+ (dependencies intarweb uri-common spiffy
+               sxml-transforms svn-client estraier-client
+               sxpath simple-sha1 svnwiki-sxml
+               html-parser colorize srfi-1 srfi-13 srfi-14)
+ (test-dependencies test)
+ (author "Peter Bex")
+ (category web)
+ (license "BSD")
+ (components
+  (extension qwiki-sxml)
+  (extension qwiki-svn)
+  (extension qwiki (component-dependencies qwiki-sxml qwiki-svn))
+  (extension qwiki-install (component-dependencies qwiki qwiki-svn))
+  ;; Optional modules
+  (extension qwiki-search (component-dependencies
+                           qwiki-sxml qwiki qwiki-install))
+  (extension qwiki-menu (component-dependencies qwiki qwiki-sxml))
+  (extension qwiki-post-commit-hook (component-dependencies
+                                     qwiki qwiki-svn qwiki-sxml))
+  (extension qwiki-nowiki (component-dependencies qwiki qwiki-sxml))))

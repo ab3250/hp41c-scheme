@@ -1,0 +1,12 @@
+;;;; -*- Scheme -*-
+
+((components (extension sdl-base
+                        (custom-build "build")))
+ (synopsis "Basic SDL support")
+ (category graphics)
+ (maintainer "megane")
+ (license "LGPL-2.1")
+ (foreign-dependencies libsdl1.2-dev)
+ (dependencies srfi-1 srfi-13)
+ (version "0.9")
+ (platform linux))

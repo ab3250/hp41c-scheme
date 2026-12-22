@@ -1,0 +1,13 @@
+(define-module (json-rpc private)
+
+#:export (json-rpc-log-level
+          write-log)
+
+#:use-module (scheme base)
+#:use-module (scheme write)
+#:use-module (srfi srfi-13)
+#:use-module (srfi srfi-28)
+
+#:declarative? #f)
+
+(include "private.scm")

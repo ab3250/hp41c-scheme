@@ -1,0 +1,30 @@
+;;;; blob-utils.meta  -*- Hen -*-
+
+((synopsis "Blob Utilities")
+ (category data)
+ (author "[[kon lovett]]")
+ (license "BSD")
+ (version "2.0.0")
+ (dependencies
+	(string-utils "2.0.5")  ;to-hex
+	(check-errors "3.1.0"))
+ (test-dependencies test)
+ (components
+  (extension blob-set-int
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-no-procedure-checks" "-no-argc-checks" "-no-bound-checks") )
+  (extension pack-integer
+    #;(inline-file)
+    (types-file)
+    (component-dependencies blob-set-int)
+    (csc-options "-O3" "-d1" "-no-procedure-checks") )
+  (extension blob-hexadecimal
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-no-procedure-checks") )
+  (extension blob-utils
+    #;(inline-file)
+    (types-file)
+    (component-dependencies blob-hexadecimal blob-set-int)
+    (csc-options "-O3" "-d1" "-no-procedure-checks") ) ) )

@@ -1,0 +1,9 @@
+;;; xml-rpc.egg -*- Scheme -*-
+
+((synopsis "XML-RPC client/server")
+ (category web)
+ (dependencies base64 http-client intarweb ssax sxpath srfi-13)
+ (test-dependencies test) ; numbers
+ (license "BSD")
+ (author "Peter Bex, ported to Chicken 5 and maintained by Chris Brannon")
+ (components (extension xml-rpc-client) (extension xml-rpc-server) (extension xml-rpc-lolevel)))

@@ -1,0 +1,13 @@
+;;;; unitex-named-chars.egg  -*- Scheme -*-
+;;;; Kon Lovett, Sep '20
+
+((synopsis "Unicode & LaTeX Named Chars")
+ (version "0.0.1")
+ (category misc)
+ (author "[[kon lovett]]")
+ (license "BSD")
+ (dependencies)
+ (test-dependencies test)
+ (components
+  (extension unitex-named-chars
+    (csc-options "-O5" "-d0" "-strict-types" "-no-procedure-checks" "-no-argc-checks" "-no-bound-checks") ) ) )

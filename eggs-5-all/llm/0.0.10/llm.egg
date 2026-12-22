@@ -1,0 +1,28 @@
+;;; llm.egg - Provider-agnostic LLM client for CHICKEN Scheme
+;;;
+;;; BSD-3-Clause License
+;;; Copyright (c) 2025, Rolando Abarca
+
+((synopsis "Provider-agnostic LLM chat API client with tool calling support")
+ (author "Rolando Abarca")
+ (version "0.0.10")
+ (license "BSD-3-Clause")
+ (category net)
+ (dependencies medea
+               base64
+               uri-common
+               http-client
+               intarweb
+               openssl
+               srfi-1
+               srfi-13
+               logger)
+ (components
+  (extension llm-provider)
+  (extension llm-common)
+  (extension llm-openai
+             (component-dependencies llm-provider llm-common))
+  (extension llm-anthropic
+             (component-dependencies llm-provider llm-common))
+  (extension llm
+             (component-dependencies llm-provider llm-common llm-openai llm-anthropic))))

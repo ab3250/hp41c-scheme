@@ -1,0 +1,3 @@
+(repo hg "https://hg.sr.ht/~evhan/{egg-name}")
+(uri targz "https://hg.sr.ht/~evhan/{egg-name}/archive/{egg-release}.tar.gz")
+(release "0.1")

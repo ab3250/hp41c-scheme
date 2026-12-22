@@ -1,0 +1,16 @@
+;;;; error-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Error Utilities")
+ (version "2.1.2")
+ (category misc)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-1)
+ (test-dependencies test test-utils)
+ (components
+  (extension error-utils
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types"
+                 "-no-procedure-checks-for-toplevel-bindings"
+                 "-no-procedure-checks-for-usual-bindings")) ) )

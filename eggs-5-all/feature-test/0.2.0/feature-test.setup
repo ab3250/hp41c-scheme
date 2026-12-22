@@ -1,0 +1,24 @@
+;; -*- scheme -*-
+
+(compile -s -O2 -d0 feature-test.scm -j feature-test)
+(compile -s -O2 -d0 feature-test.import.scm)
+
+(install-extension
+ 'feature-test
+ '("feature-test.so" "feature-test.import.so")
+ '((version "0.2.0")
+   (syntax)
+   (require-at-runtime feature-test)
+ ))
+
+(compile -s -O2 -d0 feature-test-syntax.scm -J)
+(compile -s -O2 -d0 feature-test-syntax.import.scm)
+
+;; deliberately skip compilation of feature-test-syntax
+
+(install-extension
+ 'feature-test-syntax
+ '("feature-test-syntax.so" "feature-test-syntax.import.so")
+ '((version "0.2.0")
+   (syntax)
+ ))

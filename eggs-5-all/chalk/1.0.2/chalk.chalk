@@ -1,0 +1,19 @@
+  @("The chalk module defines a special syntax meant to be used for
+in-source documentation of scheme code."
+
+    "The chalk program from the
+[[http://wiki.call-cc.org/eggref/6/chalk-bin|chalk-bin egg]] provides the
+actual implementation of documentation generation, and specifies an internal
+syntax described on that page.")
+
+  @(read (@sig "@(...)"))
+  @(read (@sig "@\"...\""))
+
+  @("A read-syntax starting with {{@}} and ''directly'' followed by a
+list or string expression (meaning, no whitespace in between) that is completely ignored
+by the interpreter and compiler. The internal syntax of the list expression is not
+specified by this module.")
+
+  @(script
+    (@pre "Usage:")
+    "csc my-code.scm -X chalk")

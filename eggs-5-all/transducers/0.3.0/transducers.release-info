@@ -1,0 +1,8 @@
+;; -*- Scheme -*-
+
+(repo git "https://gitlab.com/ThatGeoGuy/chicken-transducers.git")
+(uri targz "https://gitlab.com/ThatGeoGuy/chicken-transducers/-/archive/{egg-release}/chicken-transducers-{egg-release}.tar.gz")
+
+(release "0.3.0")
+(release "0.2.0")
+(release "0.1.0")

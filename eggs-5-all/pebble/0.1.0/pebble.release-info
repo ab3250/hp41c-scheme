@@ -1,0 +1,2 @@
+(uri targz "https://git.sr.ht/~dieggsy/{egg-name}/archive/{egg-release}.tar.gz")
+(release "0.1.0") ; Fix dependencies

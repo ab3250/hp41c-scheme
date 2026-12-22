@@ -1,0 +1,28 @@
+;;;; box.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Boxing")
+ (version "3.2.3")
+ (category data)
+ (license "BSD")
+ (author "[[kon lovett]]")
+ (dependencies (check-errors "3.1.0"))
+ (test-dependencies test)
+(components
+  (scheme-include types.incl
+   (files "box.types.scm"))
+  (extension box-core
+    (types-file)
+    ;no -strict-types ; has generic returns; ex: make-box
+    (csc-options
+      "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension box
+    (types-file)
+    (component-dependencies box-core srfi-111)
+    (csc-options
+      "-O3" "-d1" "-local" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension srfi-111
+    (types-file)
+    (component-dependencies box-core)
+    (csc-options
+      "-O3" "-d1" "-local" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") ) ) )

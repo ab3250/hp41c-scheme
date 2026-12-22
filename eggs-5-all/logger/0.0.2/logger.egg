@@ -1,0 +1,13 @@
+;;; logger.egg - Simple logging module for CHICKEN Scheme
+
+((synopsis "Simple structured logging with per-module level control")
+ (author "Rolando")
+ (category misc)
+ (license "BSD-3-Clause")
+ (version "1.0.0")
+ (dependencies srfi-1 medea)
+ (test-dependencies)
+ (components
+  (extension logger
+    (source "logger.scm")
+    (csc-options "-O2" "-d1"))))

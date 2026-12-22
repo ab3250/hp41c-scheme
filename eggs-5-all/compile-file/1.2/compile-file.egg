@@ -1,0 +1,7 @@
+;;; compile-file.egg -*- Scheme -*- vim: ft=scheme:
+
+((synopsis "Programmatic compiler invocation")
+ (author "The CHICKEN Team")
+ (license "BSD")
+ (category misc)
+ (components (extension compile-file (types-file (predefined)))))

@@ -1,0 +1,6 @@
+((synopsis "Tokyo Cabinet hash database interface")
+ (category db)
+ (license "BSD")
+ (author "Sven Hartrumpf")
+ (components
+  (extension tokyocabinet (csc-options -L -ltokyocabinet))))

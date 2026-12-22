@@ -1,0 +1,29 @@
+;;;; amb.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "The non-deterministic backtracking ambivalence operator")
+ (version "3.0.0")
+ (category data)
+ (author "[[thomas chust]]")
+ (maintainer "[[kon lovett]]")
+ (license "BSD")
+ (dependencies
+	(check-errors "3.1.0")
+	(condition-utils "2.1.0"))
+ (test-dependencies test)
+ (components
+  (data amb-dwelling.scm)
+  (data amb-kalotan.scm)
+  (data amb-money.scm)
+  (data amb-pythagorean.scm)
+  (data amb-pl-solver.scm)
+  (data amb-sat-solve.scm)
+  (extension amb
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks") )
+  (extension amb-extras
+    #;(inline-file)
+    (types-file)
+    (component-dependencies amb)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks") ) ) )

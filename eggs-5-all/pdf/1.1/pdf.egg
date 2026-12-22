@@ -1,0 +1,13 @@
+;;;; -*- Hen -*-
+
+(
+ (synopsis "A library for PDF generation.")
+ (license "BSD")
+ (category graphics)
+ (author "Marc Battyani and Bruce Butterfield")
+ (maintainer "Ivan Raikov")
+ (components (extension pdf))
+ (dependencies srfi-1 regex format)
+ )
+
+

@@ -1,0 +1,18 @@
+;; -*- Hen -*- vim: ft=scheme
+
+((synopsis "SRFI 253: Data (Type-)Checking")
+ (version "0.1.0")
+ (license "MIT")
+ (category misc)
+ (dependencies r7rs)
+ (test-dependencies srfi-64)
+ (author "Artyom Bologov")
+ (maintainer "Jeremy Steward")
+ (components
+   (extension
+     srfi-253
+     (source "src/srfi.253.sld")
+     (source-dependencies "src/srfi.253.impl.scm")
+     (types-file)
+     (inline-file)
+     (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d2"))))

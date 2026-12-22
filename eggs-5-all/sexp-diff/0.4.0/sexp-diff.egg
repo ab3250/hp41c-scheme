@@ -1,0 +1,13 @@
+;;;; sexp-diff.egg -*- Scheme -*-
+
+((synopsis "S-Expression diff algorithm")
+ (version "0.4.0")
+ (author "Michael Weber and Vincent St-Amour")
+ (maintainer "Kon Lovett")
+ (dependencies srfi-1)
+ (test-dependencies test)
+ (license "LGPL")
+ (category data)
+ (components
+  (extension sexp-diff
+    (csc-options "-O3" "-d1") ) ) )

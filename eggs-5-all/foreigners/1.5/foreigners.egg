@@ -1,0 +1,8 @@
+((synopsis "Foreign helper macros")
+ (author "Jim Ursetto")
+ (license "BSD")
+ (category lang-exts)
+ (dependencies matchable)
+ (test-dependencies test)
+ (components (extension foreigners)))
+

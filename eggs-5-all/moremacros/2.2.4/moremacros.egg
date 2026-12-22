@@ -1,0 +1,30 @@
+;;;; moremacros.egg  -*- scheme -*-
+;;;; Kon Lovett, Apr '20
+
+((synopsis "More miscellaneous macros")
+ (version "2.2.4")
+ (category lang-exts)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-69 miscmacros check-errors)
+ (test-dependencies test)
+ (components
+  (extension cpp-macros
+    (types-file)
+    (csc-options "-O3" "-d1"
+			"-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings"))
+  (extension moremacros
+    (types-file)
+    (component-dependencies cpp-macros)
+    (csc-options "-O3" "-d1"
+			"-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings"))
+  (extension hash-let
+    (types-file)
+    (component-dependencies moremacros)
+    (csc-options "-O3" "-d1"
+			"-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings"))
+  (extension numeric-macros
+    (types-file)
+    (component-dependencies moremacros)
+    (csc-options "-O3" "-d1"
+			"-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings")) ) )

@@ -1,0 +1,46 @@
+;;;; locale.egg  -*- Scheme -*-
+;;;; Kon Lovett, Mar '19
+
+((synopsis "Provides locale operations")
+ (version "0.9.4")
+ (category os)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-1 utf8 check-errors)
+ (test-dependencies test test-utils)
+ (components
+  (extension locale-components
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension locale-categories
+    (types-file)
+    (component-dependencies locale-components)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension locale-posix
+    (types-file)
+    (component-dependencies locale-categories locale-components)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension locale-timezone
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension locale-builtin
+    (types-file)
+    (component-dependencies
+      locale-posix
+      locale-categories locale-components
+      locale-timezone)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension locale-current
+    (types-file)
+    (component-dependencies
+      locale-builtin locale-posix
+      locale-categories locale-components)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension locale
+    (types-file)
+    (component-dependencies
+      locale-builtin locale-posix
+      locale-categories locale-components
+      locale-timezone
+      locale-current)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") ) ) )

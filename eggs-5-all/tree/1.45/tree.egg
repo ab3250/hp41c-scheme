@@ -1,0 +1,10 @@
+((synopsis "A tree utility library")
+ (author "Idiomdrottning & John Cowan")
+ (category data)
+ (license "MIT")
+ (dependencies
+  srfi-1 srfi-42 srfi-69 srfi-71)
+ (test-dependencies miscmacros)
+ (components
+  (extension tree
+	     (source "tree-chicken.scm"))))

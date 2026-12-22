@@ -1,0 +1,1465 @@
+[[tags: egg]]
+
+== opengl
+
+[[toc:]]
+
+=== Description
+
+Bindings for the OpenGL API.
+
+=== Author
+
+[[/users/felix winkelmann|felix winkelmann]]
+
+=== Requirements
+
+* [[silex]]
+* [[easyffi]]
+
+=== Download
+
+[[http://www.call-with-current-continuation.org/eggs/opengl.egg|opengl.egg]]
+
+=== Documentation
+
+To use the GL and GLU extensions, load them:
+
+  (require-extension gl)
+  (require-extension glu)
+
+==== gl
+
+<constant>gl:FALSE</constant>
+<constant>gl:TRUE</constant>
+<constant>gl:BYTE</constant>
+<constant>gl:UNSIGNED_BYTE</constant>
+<constant>gl:SHORT</constant>
+<constant>gl:UNSIGNED_SHORT</constant>
+<constant>gl:INT</constant>
+<constant>gl:UNSIGNED_INT</constant>
+<constant>gl:FLOAT</constant>
+<constant>gl:DOUBLE</constant>
+<constant>gl:2_BYTES</constant>
+<constant>gl:3_BYTES</constant>
+<constant>gl:4_BYTES</constant>
+<constant>gl:POINTS</constant>
+<constant>gl:LINES</constant>
+<constant>gl:LINE_LOOP</constant>
+<constant>gl:LINE_STRIP</constant>
+<constant>gl:TRIANGLES</constant>
+<constant>gl:TRIANGLE_STRIP</constant>
+<constant>gl:TRIANGLE_FAN</constant>
+<constant>gl:QUADS</constant>
+<constant>gl:QUAD_STRIP</constant>
+<constant>gl:POLYGON</constant>
+<constant>gl:VERTEX_ARRAY</constant>
+<constant>gl:NORMAL_ARRAY</constant>
+<constant>gl:COLOR_ARRAY</constant>
+<constant>gl:INDEX_ARRAY</constant>
+<constant>gl:TEXTURE_COORD_ARRAY</constant>
+<constant>gl:EDGE_FLAG_ARRAY</constant>
+<constant>gl:VERTEX_ARRAY_SIZE</constant>
+<constant>gl:VERTEX_ARRAY_TYPE</constant>
+<constant>gl:VERTEX_ARRAY_STRIDE</constant>
+<constant>gl:NORMAL_ARRAY_TYPE</constant>
+<constant>gl:NORMAL_ARRAY_STRIDE</constant>
+<constant>gl:COLOR_ARRAY_SIZE</constant>
+<constant>gl:COLOR_ARRAY_TYPE</constant>
+<constant>gl:COLOR_ARRAY_STRIDE</constant>
+<constant>gl:INDEX_ARRAY_TYPE</constant>
+<constant>gl:INDEX_ARRAY_STRIDE</constant>
+<constant>gl:TEXTURE_COORD_ARRAY_SIZE</constant>
+<constant>gl:TEXTURE_COORD_ARRAY_TYPE</constant>
+<constant>gl:TEXTURE_COORD_ARRAY_STRIDE</constant>
+<constant>gl:EDGE_FLAG_ARRAY_STRIDE</constant>
+<constant>gl:VERTEX_ARRAY_POINTER</constant>
+<constant>gl:NORMAL_ARRAY_POINTER</constant>
+<constant>gl:COLOR_ARRAY_POINTER</constant>
+<constant>gl:INDEX_ARRAY_POINTER</constant>
+<constant>gl:TEXTURE_COORD_ARRAY_POINTER</constant>
+<constant>gl:EDGE_FLAG_ARRAY_POINTER</constant>
+<constant>gl:V2F</constant>
+<constant>gl:V3F</constant>
+<constant>gl:C4UB_V2F</constant>
+<constant>gl:C4UB_V3F</constant>
+<constant>gl:C3F_V3F</constant>
+<constant>gl:N3F_V3F</constant>
+<constant>gl:C4F_N3F_V3F</constant>
+<constant>gl:T2F_V3F</constant>
+<constant>gl:T4F_V4F</constant>
+<constant>gl:T2F_C4UB_V3F</constant>
+<constant>gl:T2F_C3F_V3F</constant>
+<constant>gl:T2F_N3F_V3F</constant>
+<constant>gl:T2F_C4F_N3F_V3F</constant>
+<constant>gl:T4F_C4F_N3F_V4F</constant>
+<constant>gl:MATRIX_MODE</constant>
+<constant>gl:MODELVIEW</constant>
+<constant>gl:PROJECTION</constant>
+<constant>gl:TEXTURE</constant>
+<constant>gl:POINT_SMOOTH</constant>
+<constant>gl:POINT_SIZE</constant>
+<constant>gl:POINT_SIZE_GRANULARITY</constant>
+<constant>gl:POINT_SIZE_RANGE</constant>
+<constant>gl:LINE_SMOOTH</constant>
+<constant>gl:LINE_STIPPLE</constant>
+<constant>gl:LINE_STIPPLE_PATTERN</constant>
+<constant>gl:LINE_STIPPLE_REPEAT</constant>
+<constant>gl:LINE_WIDTH</constant>
+<constant>gl:LINE_WIDTH_GRANULARITY</constant>
+<constant>gl:LINE_WIDTH_RANGE</constant>
+<constant>gl:POINT</constant>
+<constant>gl:LINE</constant>
+<constant>gl:FILL</constant>
+<constant>gl:CW</constant>
+<constant>gl:CCW</constant>
+<constant>gl:FRONT</constant>
+<constant>gl:BACK</constant>
+<constant>gl:POLYGON_MODE</constant>
+<constant>gl:POLYGON_SMOOTH</constant>
+<constant>gl:POLYGON_STIPPLE</constant>
+<constant>gl:EDGE_FLAG</constant>
+<constant>gl:CULL_FACE</constant>
+<constant>gl:CULL_FACE_MODE</constant>
+<constant>gl:FRONT_FACE</constant>
+<constant>gl:POLYGON_OFFSET_FACTOR</constant>
+<constant>gl:POLYGON_OFFSET_UNITS</constant>
+<constant>gl:POLYGON_OFFSET_POINT</constant>
+<constant>gl:POLYGON_OFFSET_LINE</constant>
+<constant>gl:POLYGON_OFFSET_FILL</constant>
+<constant>gl:COMPILE</constant>
+<constant>gl:COMPILE_AND_EXECUTE</constant>
+<constant>gl:LIST_BASE</constant>
+<constant>gl:LIST_INDEX</constant>
+<constant>gl:LIST_MODE</constant>
+<constant>gl:NEVER</constant>
+<constant>gl:LESS</constant>
+<constant>gl:EQUAL</constant>
+<constant>gl:LEQUAL</constant>
+<constant>gl:GREATER</constant>
+<constant>gl:NOTEQUAL</constant>
+<constant>gl:GEQUAL</constant>
+<constant>gl:ALWAYS</constant>
+<constant>gl:DEPTH_TEST</constant>
+<constant>gl:DEPTH_BITS</constant>
+<constant>gl:DEPTH_CLEAR_VALUE</constant>
+<constant>gl:DEPTH_FUNC</constant>
+<constant>gl:DEPTH_RANGE</constant>
+<constant>gl:DEPTH_WRITEMASK</constant>
+<constant>gl:DEPTH_COMPONENT</constant>
+<constant>gl:LIGHTING</constant>
+<constant>gl:LIGHT0</constant>
+<constant>gl:LIGHT1</constant>
+<constant>gl:LIGHT2</constant>
+<constant>gl:LIGHT3</constant>
+<constant>gl:LIGHT4</constant>
+<constant>gl:LIGHT5</constant>
+<constant>gl:LIGHT6</constant>
+<constant>gl:LIGHT7</constant>
+<constant>gl:SPOT_EXPONENT</constant>
+<constant>gl:SPOT_CUTOFF</constant>
+<constant>gl:CONSTANT_ATTENUATION</constant>
+<constant>gl:LINEAR_ATTENUATION</constant>
+<constant>gl:QUADRATIC_ATTENUATION</constant>
+<constant>gl:AMBIENT</constant>
+<constant>gl:DIFFUSE</constant>
+<constant>gl:SPECULAR</constant>
+<constant>gl:SHININESS</constant>
+<constant>gl:EMISSION</constant>
+<constant>gl:POSITION</constant>
+<constant>gl:SPOT_DIRECTION</constant>
+<constant>gl:AMBIENT_AND_DIFFUSE</constant>
+<constant>gl:COLOR_INDEXES</constant>
+<constant>gl:LIGHT_MODEL_TWO_SIDE</constant>
+<constant>gl:LIGHT_MODEL_LOCAL_VIEWER</constant>
+<constant>gl:LIGHT_MODEL_AMBIENT</constant>
+<constant>gl:FRONT_AND_BACK</constant>
+<constant>gl:SHADE_MODEL</constant>
+<constant>gl:FLAT</constant>
+<constant>gl:SMOOTH</constant>
+<constant>gl:COLOR_MATERIAL</constant>
+<constant>gl:COLOR_MATERIAL_FACE</constant>
+<constant>gl:COLOR_MATERIAL_PARAMETER</constant>
+<constant>gl:NORMALIZE</constant>
+<constant>gl:CLIP_PLANE0</constant>
+<constant>gl:CLIP_PLANE1</constant>
+<constant>gl:CLIP_PLANE2</constant>
+<constant>gl:CLIP_PLANE3</constant>
+<constant>gl:CLIP_PLANE4</constant>
+<constant>gl:CLIP_PLANE5</constant>
+<constant>gl:ACCUM_RED_BITS</constant>
+<constant>gl:ACCUM_GREEN_BITS</constant>
+<constant>gl:ACCUM_BLUE_BITS</constant>
+<constant>gl:ACCUM_ALPHA_BITS</constant>
+<constant>gl:ACCUM_CLEAR_VALUE</constant>
+<constant>gl:ACCUM</constant>
+<constant>gl:ADD</constant>
+<constant>gl:LOAD</constant>
+<constant>gl:MULT</constant>
+<constant>gl:RETURN</constant>
+<constant>gl:ALPHA_TEST</constant>
+<constant>gl:ALPHA_TEST_REF</constant>
+<constant>gl:ALPHA_TEST_FUNC</constant>
+<constant>gl:BLEND</constant>
+<constant>gl:BLEND_SRC</constant>
+<constant>gl:BLEND_DST</constant>
+<constant>gl:ZERO</constant>
+<constant>gl:ONE</constant>
+<constant>gl:SRC_COLOR</constant>
+<constant>gl:ONE_MINUS_SRC_COLOR</constant>
+<constant>gl:SRC_ALPHA</constant>
+<constant>gl:ONE_MINUS_SRC_ALPHA</constant>
+<constant>gl:DST_ALPHA</constant>
+<constant>gl:ONE_MINUS_DST_ALPHA</constant>
+<constant>gl:DST_COLOR</constant>
+<constant>gl:ONE_MINUS_DST_COLOR</constant>
+<constant>gl:SRC_ALPHA_SATURATE</constant>
+<constant>gl:CONSTANT_COLOR</constant>
+<constant>gl:ONE_MINUS_CONSTANT_COLOR</constant>
+<constant>gl:CONSTANT_ALPHA</constant>
+<constant>gl:ONE_MINUS_CONSTANT_ALPHA</constant>
+<constant>gl:FEEDBACK</constant>
+<constant>gl:RENDER</constant>
+<constant>gl:SELECT</constant>
+<constant>gl:2D</constant>
+<constant>gl:3D</constant>
+<constant>gl:3D_COLOR</constant>
+<constant>gl:3D_COLOR_TEXTURE</constant>
+<constant>gl:4D_COLOR_TEXTURE</constant>
+<constant>gl:POINT_TOKEN</constant>
+<constant>gl:LINE_TOKEN</constant>
+<constant>gl:LINE_RESET_TOKEN</constant>
+<constant>gl:POLYGON_TOKEN</constant>
+<constant>gl:BITMAP_TOKEN</constant>
+<constant>gl:DRAW_PIXEL_TOKEN</constant>
+<constant>gl:COPY_PIXEL_TOKEN</constant>
+<constant>gl:PASS_THROUGH_TOKEN</constant>
+<constant>gl:FEEDBACK_BUFFER_POINTER</constant>
+<constant>gl:FEEDBACK_BUFFER_SIZE</constant>
+<constant>gl:FEEDBACK_BUFFER_TYPE</constant>
+<constant>gl:SELECTION_BUFFER_POINTER</constant>
+<constant>gl:SELECTION_BUFFER_SIZE</constant>
+<constant>gl:FOG</constant>
+<constant>gl:FOG_MODE</constant>
+<constant>gl:FOG_DENSITY</constant>
+<constant>gl:FOG_COLOR</constant>
+<constant>gl:FOG_INDEX</constant>
+<constant>gl:FOG_START</constant>
+<constant>gl:FOG_END</constant>
+<constant>gl:LINEAR</constant>
+<constant>gl:EXP</constant>
+<constant>gl:EXP2</constant>
+<constant>gl:LOGIC_OP</constant>
+<constant>gl:INDEX_LOGIC_OP</constant>
+<constant>gl:COLOR_LOGIC_OP</constant>
+<constant>gl:LOGIC_OP_MODE</constant>
+<constant>gl:CLEAR</constant>
+<constant>gl:SET</constant>
+<constant>gl:COPY</constant>
+<constant>gl:COPY_INVERTED</constant>
+<constant>gl:NOOP</constant>
+<constant>gl:INVERT</constant>
+<constant>gl:AND</constant>
+<constant>gl:NAND</constant>
+<constant>gl:OR</constant>
+<constant>gl:NOR</constant>
+<constant>gl:XOR</constant>
+<constant>gl:EQUIV</constant>
+<constant>gl:AND_REVERSE</constant>
+<constant>gl:AND_INVERTED</constant>
+<constant>gl:OR_REVERSE</constant>
+<constant>gl:OR_INVERTED</constant>
+<constant>gl:STENCIL_TEST</constant>
+<constant>gl:STENCIL_WRITEMASK</constant>
+<constant>gl:STENCIL_BITS</constant>
+<constant>gl:STENCIL_FUNC</constant>
+<constant>gl:STENCIL_VALUE_MASK</constant>
+<constant>gl:STENCIL_REF</constant>
+<constant>gl:STENCIL_FAIL</constant>
+<constant>gl:STENCIL_PASS_DEPTH_PASS</constant>
+<constant>gl:STENCIL_PASS_DEPTH_FAIL</constant>
+<constant>gl:STENCIL_CLEAR_VALUE</constant>
+<constant>gl:STENCIL_INDEX</constant>
+<constant>gl:KEEP</constant>
+<constant>gl:REPLACE</constant>
+<constant>gl:INCR</constant>
+<constant>gl:DECR</constant>
+<constant>gl:NONE</constant>
+<constant>gl:LEFT</constant>
+<constant>gl:RIGHT</constant>
+<constant>gl:FRONT_LEFT</constant>
+<constant>gl:FRONT_RIGHT</constant>
+<constant>gl:BACK_LEFT</constant>
+<constant>gl:BACK_RIGHT</constant>
+<constant>gl:AUX0</constant>
+<constant>gl:AUX1</constant>
+<constant>gl:AUX2</constant>
+<constant>gl:AUX3</constant>
+<constant>gl:COLOR_INDEX</constant>
+<constant>gl:RED</constant>
+<constant>gl:GREEN</constant>
+<constant>gl:BLUE</constant>
+<constant>gl:ALPHA</constant>
+<constant>gl:LUMINANCE</constant>
+<constant>gl:LUMINANCE_ALPHA</constant>
+<constant>gl:ALPHA_BITS</constant>
+<constant>gl:RED_BITS</constant>
+<constant>gl:GREEN_BITS</constant>
+<constant>gl:BLUE_BITS</constant>
+<constant>gl:INDEX_BITS</constant>
+<constant>gl:SUBPIXEL_BITS</constant>
+<constant>gl:AUX_BUFFERS</constant>
+<constant>gl:READ_BUFFER</constant>
+<constant>gl:DRAW_BUFFER</constant>
+<constant>gl:DOUBLEBUFFER</constant>
+<constant>gl:STEREO</constant>
+<constant>gl:BITMAP</constant>
+<constant>gl:COLOR</constant>
+<constant>gl:DEPTH</constant>
+<constant>gl:STENCIL</constant>
+<constant>gl:DITHER</constant>
+<constant>gl:RGB</constant>
+<constant>gl:RGBA</constant>
+<constant>gl:MAX_LIST_NESTING</constant>
+<constant>gl:MAX_ATTRIB_STACK_DEPTH</constant>
+<constant>gl:MAX_MODELVIEW_STACK_DEPTH</constant>
+<constant>gl:MAX_NAME_STACK_DEPTH</constant>
+<constant>gl:MAX_PROJECTION_STACK_DEPTH</constant>
+<constant>gl:MAX_TEXTURE_STACK_DEPTH</constant>
+<constant>gl:MAX_EVAL_ORDER</constant>
+<constant>gl:MAX_LIGHTS</constant>
+<constant>gl:MAX_CLIP_PLANES</constant>
+<constant>gl:MAX_TEXTURE_SIZE</constant>
+<constant>gl:MAX_PIXEL_MAP_TABLE</constant>
+<constant>gl:MAX_VIEWPORT_DIMS</constant>
+<constant>gl:MAX_CLIENT_ATTRIB_STACK_DEPTH</constant>
+<constant>gl:ATTRIB_STACK_DEPTH</constant>
+<constant>gl:CLIENT_ATTRIB_STACK_DEPTH</constant>
+<constant>gl:COLOR_CLEAR_VALUE</constant>
+<constant>gl:COLOR_WRITEMASK</constant>
+<constant>gl:CURRENT_INDEX</constant>
+<constant>gl:CURRENT_COLOR</constant>
+<constant>gl:CURRENT_NORMAL</constant>
+<constant>gl:CURRENT_RASTER_COLOR</constant>
+<constant>gl:CURRENT_RASTER_DISTANCE</constant>
+<constant>gl:CURRENT_RASTER_INDEX</constant>
+<constant>gl:CURRENT_RASTER_POSITION</constant>
+<constant>gl:CURRENT_RASTER_TEXTURE_COORDS</constant>
+<constant>gl:CURRENT_RASTER_POSITION_VALID</constant>
+<constant>gl:CURRENT_TEXTURE_COORDS</constant>
+<constant>gl:INDEX_CLEAR_VALUE</constant>
+<constant>gl:INDEX_MODE</constant>
+<constant>gl:INDEX_WRITEMASK</constant>
+<constant>gl:MODELVIEW_MATRIX</constant>
+<constant>gl:MODELVIEW_STACK_DEPTH</constant>
+<constant>gl:NAME_STACK_DEPTH</constant>
+<constant>gl:PROJECTION_MATRIX</constant>
+<constant>gl:PROJECTION_STACK_DEPTH</constant>
+<constant>gl:RENDER_MODE</constant>
+<constant>gl:RGBA_MODE</constant>
+<constant>gl:TEXTURE_MATRIX</constant>
+<constant>gl:TEXTURE_STACK_DEPTH</constant>
+<constant>gl:VIEWPORT</constant>
+<constant>gl:AUTO_NORMAL</constant>
+<constant>gl:MAP1_COLOR_4</constant>
+<constant>gl:MAP1_GRID_DOMAIN</constant>
+<constant>gl:MAP1_GRID_SEGMENTS</constant>
+<constant>gl:MAP1_INDEX</constant>
+<constant>gl:MAP1_NORMAL</constant>
+<constant>gl:MAP1_TEXTURE_COORD_1</constant>
+<constant>gl:MAP1_TEXTURE_COORD_2</constant>
+<constant>gl:MAP1_TEXTURE_COORD_3</constant>
+<constant>gl:MAP1_TEXTURE_COORD_4</constant>
+<constant>gl:MAP1_VERTEX_3</constant>
+<constant>gl:MAP1_VERTEX_4</constant>
+<constant>gl:MAP2_COLOR_4</constant>
+<constant>gl:MAP2_GRID_DOMAIN</constant>
+<constant>gl:MAP2_GRID_SEGMENTS</constant>
+<constant>gl:MAP2_INDEX</constant>
+<constant>gl:MAP2_NORMAL</constant>
+<constant>gl:MAP2_TEXTURE_COORD_1</constant>
+<constant>gl:MAP2_TEXTURE_COORD_2</constant>
+<constant>gl:MAP2_TEXTURE_COORD_3</constant>
+<constant>gl:MAP2_TEXTURE_COORD_4</constant>
+<constant>gl:MAP2_VERTEX_3</constant>
+<constant>gl:MAP2_VERTEX_4</constant>
+<constant>gl:COEFF</constant>
+<constant>gl:DOMAIN</constant>
+<constant>gl:ORDER</constant>
+<constant>gl:FOG_HINT</constant>
+<constant>gl:LINE_SMOOTH_HINT</constant>
+<constant>gl:PERSPECTIVE_CORRECTION_HINT</constant>
+<constant>gl:POINT_SMOOTH_HINT</constant>
+<constant>gl:POLYGON_SMOOTH_HINT</constant>
+<constant>gl:DONT_CARE</constant>
+<constant>gl:FASTEST</constant>
+<constant>gl:NICEST</constant>
+<constant>gl:SCISSOR_TEST</constant>
+<constant>gl:SCISSOR_BOX</constant>
+<constant>gl:MAP_COLOR</constant>
+<constant>gl:MAP_STENCIL</constant>
+<constant>gl:INDEX_SHIFT</constant>
+<constant>gl:INDEX_OFFSET</constant>
+<constant>gl:RED_SCALE</constant>
+<constant>gl:RED_BIAS</constant>
+<constant>gl:GREEN_SCALE</constant>
+<constant>gl:GREEN_BIAS</constant>
+<constant>gl:BLUE_SCALE</constant>
+<constant>gl:BLUE_BIAS</constant>
+<constant>gl:ALPHA_SCALE</constant>
+<constant>gl:ALPHA_BIAS</constant>
+<constant>gl:DEPTH_SCALE</constant>
+<constant>gl:DEPTH_BIAS</constant>
+<constant>gl:PIXEL_MAP_S_TO_S_SIZE</constant>
+<constant>gl:PIXEL_MAP_I_TO_I_SIZE</constant>
+<constant>gl:PIXEL_MAP_I_TO_R_SIZE</constant>
+<constant>gl:PIXEL_MAP_I_TO_G_SIZE</constant>
+<constant>gl:PIXEL_MAP_I_TO_B_SIZE</constant>
+<constant>gl:PIXEL_MAP_I_TO_A_SIZE</constant>
+<constant>gl:PIXEL_MAP_R_TO_R_SIZE</constant>
+<constant>gl:PIXEL_MAP_G_TO_G_SIZE</constant>
+<constant>gl:PIXEL_MAP_B_TO_B_SIZE</constant>
+<constant>gl:PIXEL_MAP_A_TO_A_SIZE</constant>
+<constant>gl:PIXEL_MAP_S_TO_S</constant>
+<constant>gl:PIXEL_MAP_I_TO_I</constant>
+<constant>gl:PIXEL_MAP_I_TO_R</constant>
+<constant>gl:PIXEL_MAP_I_TO_G</constant>
+<constant>gl:PIXEL_MAP_I_TO_B</constant>
+<constant>gl:PIXEL_MAP_I_TO_A</constant>
+<constant>gl:PIXEL_MAP_R_TO_R</constant>
+<constant>gl:PIXEL_MAP_G_TO_G</constant>
+<constant>gl:PIXEL_MAP_B_TO_B</constant>
+<constant>gl:PIXEL_MAP_A_TO_A</constant>
+<constant>gl:PACK_ALIGNMENT</constant>
+<constant>gl:PACK_LSB_FIRST</constant>
+<constant>gl:PACK_ROW_LENGTH</constant>
+<constant>gl:PACK_SKIP_PIXELS</constant>
+<constant>gl:PACK_SKIP_ROWS</constant>
+<constant>gl:PACK_SWAP_BYTES</constant>
+<constant>gl:UNPACK_ALIGNMENT</constant>
+<constant>gl:UNPACK_LSB_FIRST</constant>
+<constant>gl:UNPACK_ROW_LENGTH</constant>
+<constant>gl:UNPACK_SKIP_PIXELS</constant>
+<constant>gl:UNPACK_SKIP_ROWS</constant>
+<constant>gl:UNPACK_SWAP_BYTES</constant>
+<constant>gl:ZOOM_X</constant>
+<constant>gl:ZOOM_Y</constant>
+<constant>gl:TEXTURE_ENV</constant>
+<constant>gl:TEXTURE_ENV_MODE</constant>
+<constant>gl:TEXTURE_1D</constant>
+<constant>gl:TEXTURE_2D</constant>
+<constant>gl:TEXTURE_WRAP_S</constant>
+<constant>gl:TEXTURE_WRAP_T</constant>
+<constant>gl:TEXTURE_MAG_FILTER</constant>
+<constant>gl:TEXTURE_MIN_FILTER</constant>
+<constant>gl:TEXTURE_ENV_COLOR</constant>
+<constant>gl:TEXTURE_GEN_S</constant>
+<constant>gl:TEXTURE_GEN_T</constant>
+<constant>gl:TEXTURE_GEN_MODE</constant>
+<constant>gl:TEXTURE_BORDER_COLOR</constant>
+<constant>gl:TEXTURE_WIDTH</constant>
+<constant>gl:TEXTURE_HEIGHT</constant>
+<constant>gl:TEXTURE_BORDER</constant>
+<constant>gl:TEXTURE_COMPONENTS</constant>
+<constant>gl:TEXTURE_RED_SIZE</constant>
+<constant>gl:TEXTURE_GREEN_SIZE</constant>
+<constant>gl:TEXTURE_BLUE_SIZE</constant>
+<constant>gl:TEXTURE_ALPHA_SIZE</constant>
+<constant>gl:TEXTURE_LUMINANCE_SIZE</constant>
+<constant>gl:TEXTURE_INTENSITY_SIZE</constant>
+<constant>gl:NEAREST_MIPMAP_NEAREST</constant>
+<constant>gl:NEAREST_MIPMAP_LINEAR</constant>
+<constant>gl:LINEAR_MIPMAP_NEAREST</constant>
+<constant>gl:LINEAR_MIPMAP_LINEAR</constant>
+<constant>gl:OBJECT_LINEAR</constant>
+<constant>gl:OBJECT_PLANE</constant>
+<constant>gl:EYE_LINEAR</constant>
+<constant>gl:EYE_PLANE</constant>
+<constant>gl:SPHERE_MAP</constant>
+<constant>gl:DECAL</constant>
+<constant>gl:MODULATE</constant>
+<constant>gl:NEAREST</constant>
+<constant>gl:REPEAT</constant>
+<constant>gl:CLAMP</constant>
+<constant>gl:S</constant>
+<constant>gl:T</constant>
+<constant>gl:R</constant>
+<constant>gl:Q</constant>
+<constant>gl:TEXTURE_GEN_R</constant>
+<constant>gl:TEXTURE_GEN_Q</constant>
+<constant>gl:VENDOR</constant>
+<constant>gl:RENDERER</constant>
+<constant>gl:VERSION</constant>
+<constant>gl:EXTENSIONS</constant>
+<constant>gl:NO_ERROR</constant>
+<constant>gl:INVALID_VALUE</constant>
+<constant>gl:INVALID_ENUM</constant>
+<constant>gl:INVALID_OPERATION</constant>
+<constant>gl:STACK_OVERFLOW</constant>
+<constant>gl:STACK_UNDERFLOW</constant>
+<constant>gl:OUT_OF_MEMORY</constant>
+<constant>gl:CURRENT_BIT</constant>
+<constant>gl:POINT_BIT</constant>
+<constant>gl:LINE_BIT</constant>
+<constant>gl:POLYGON_BIT</constant>
+<constant>gl:POLYGON_STIPPLE_BIT</constant>
+<constant>gl:PIXEL_MODE_BIT</constant>
+<constant>gl:LIGHTING_BIT</constant>
+<constant>gl:FOG_BIT</constant>
+<constant>gl:DEPTH_BUFFER_BIT</constant>
+<constant>gl:ACCUM_BUFFER_BIT</constant>
+<constant>gl:STENCIL_BUFFER_BIT</constant>
+<constant>gl:VIEWPORT_BIT</constant>
+<constant>gl:TRANSFORM_BIT</constant>
+<constant>gl:ENABLE_BIT</constant>
+<constant>gl:COLOR_BUFFER_BIT</constant>
+<constant>gl:HINT_BIT</constant>
+<constant>gl:EVAL_BIT</constant>
+<constant>gl:LIST_BIT</constant>
+<constant>gl:TEXTURE_BIT</constant>
+<constant>gl:SCISSOR_BIT</constant>
+<constant>gl:ALL_ATTRIB_BITS</constant>
+<constant>gl:PROXY_TEXTURE_1D</constant>
+<constant>gl:PROXY_TEXTURE_2D</constant>
+<constant>gl:TEXTURE_PRIORITY</constant>
+<constant>gl:TEXTURE_RESIDENT</constant>
+<constant>gl:TEXTURE_BINDING_1D</constant>
+<constant>gl:TEXTURE_BINDING_2D</constant>
+<constant>gl:TEXTURE_INTERNAL_FORMAT</constant>
+<constant>gl:ALPHA4</constant>
+<constant>gl:ALPHA8</constant>
+<constant>gl:ALPHA12</constant>
+<constant>gl:ALPHA16</constant>
+<constant>gl:LUMINANCE4</constant>
+<constant>gl:LUMINANCE8</constant>
+<constant>gl:LUMINANCE12</constant>
+<constant>gl:LUMINANCE16</constant>
+<constant>gl:LUMINANCE4_ALPHA4</constant>
+<constant>gl:LUMINANCE6_ALPHA2</constant>
+<constant>gl:LUMINANCE8_ALPHA8</constant>
+<constant>gl:LUMINANCE12_ALPHA4</constant>
+<constant>gl:LUMINANCE12_ALPHA12</constant>
+<constant>gl:LUMINANCE16_ALPHA16</constant>
+<constant>gl:INTENSITY</constant>
+<constant>gl:INTENSITY4</constant>
+<constant>gl:INTENSITY8</constant>
+<constant>gl:INTENSITY12</constant>
+<constant>gl:INTENSITY16</constant>
+<constant>gl:R3_G3_B2</constant>
+<constant>gl:RGB4</constant>
+<constant>gl:RGB5</constant>
+<constant>gl:RGB8</constant>
+<constant>gl:RGB10</constant>
+<constant>gl:RGB12</constant>
+<constant>gl:RGB16</constant>
+<constant>gl:RGBA2</constant>
+<constant>gl:RGBA4</constant>
+<constant>gl:RGB5_A1</constant>
+<constant>gl:RGBA8</constant>
+<constant>gl:RGB10_A2</constant>
+<constant>gl:RGBA12</constant>
+<constant>gl:RGBA16</constant>
+<constant>gl:CLIENT_PIXEL_STORE_BIT</constant>
+<constant>gl:CLIENT_VERTEX_ARRAY_BIT</constant>
+<constant>gl:ALL_CLIENT_ATTRIB_BITS</constant>
+<constant>gl:CLIENT_ALL_ATTRIB_BITS</constant>
+<constant>gl:RESCALE_NORMAL</constant>
+<constant>gl:CLAMP_TO_EDGE</constant>
+<constant>gl:MAX_ELEMENTS_VERTICES</constant>
+<constant>gl:MAX_ELEMENTS_INDICES</constant>
+<constant>gl:BGR</constant>
+<constant>gl:BGRA</constant>
+<constant>gl:UNSIGNED_BYTE_3_3_2</constant>
+<constant>gl:UNSIGNED_BYTE_2_3_3_REV</constant>
+<constant>gl:UNSIGNED_SHORT_5_6_5</constant>
+<constant>gl:UNSIGNED_SHORT_5_6_5_REV</constant>
+<constant>gl:UNSIGNED_SHORT_4_4_4_4</constant>
+<constant>gl:UNSIGNED_SHORT_4_4_4_4_REV</constant>
+<constant>gl:UNSIGNED_SHORT_5_5_5_1</constant>
+<constant>gl:UNSIGNED_SHORT_1_5_5_5_REV</constant>
+<constant>gl:UNSIGNED_INT_8_8_8_8</constant>
+<constant>gl:UNSIGNED_INT_8_8_8_8_REV</constant>
+<constant>gl:UNSIGNED_INT_10_10_10_2</constant>
+<constant>gl:UNSIGNED_INT_2_10_10_10_REV</constant>
+<constant>gl:LIGHT_MODEL_COLOR_CONTROL</constant>
+<constant>gl:SINGLE_COLOR</constant>
+<constant>gl:SEPARATE_SPECULAR_COLOR</constant>
+<constant>gl:TEXTURE_MIN_LOD</constant>
+<constant>gl:TEXTURE_MAX_LOD</constant>
+<constant>gl:TEXTURE_BASE_LEVEL</constant>
+<constant>gl:TEXTURE_MAX_LEVEL</constant>
+<constant>gl:SMOOTH_POINT_SIZE_RANGE</constant>
+<constant>gl:SMOOTH_POINT_SIZE_GRANULARITY</constant>
+<constant>gl:SMOOTH_LINE_WIDTH_RANGE</constant>
+<constant>gl:SMOOTH_LINE_WIDTH_GRANULARITY</constant>
+<constant>gl:ALIASED_POINT_SIZE_RANGE</constant>
+<constant>gl:ALIASED_LINE_WIDTH_RANGE</constant>
+<constant>gl:PACK_SKIP_IMAGES</constant>
+<constant>gl:PACK_IMAGE_HEIGHT</constant>
+<constant>gl:UNPACK_SKIP_IMAGES</constant>
+<constant>gl:UNPACK_IMAGE_HEIGHT</constant>
+<constant>gl:TEXTURE_3D</constant>
+<constant>gl:PROXY_TEXTURE_3D</constant>
+<constant>gl:TEXTURE_DEPTH</constant>
+<constant>gl:TEXTURE_WRAP_R</constant>
+<constant>gl:MAX_3D_TEXTURE_SIZE</constant>
+<constant>gl:TEXTURE_BINDING_3D</constant>
+<constant>gl:COLOR_TABLE</constant>
+<constant>gl:POST_CONVOLUTION_COLOR_TABLE</constant>
+<constant>gl:POST_COLOR_MATRIX_COLOR_TABLE</constant>
+<constant>gl:PROXY_COLOR_TABLE</constant>
+<constant>gl:PROXY_POST_CONVOLUTION_COLOR_TABLE</constant>
+<constant>gl:PROXY_POST_COLOR_MATRIX_COLOR_TABLE</constant>
+<constant>gl:COLOR_TABLE_SCALE</constant>
+<constant>gl:COLOR_TABLE_BIAS</constant>
+<constant>gl:COLOR_TABLE_FORMAT</constant>
+<constant>gl:COLOR_TABLE_WIDTH</constant>
+<constant>gl:COLOR_TABLE_RED_SIZE</constant>
+<constant>gl:COLOR_TABLE_GREEN_SIZE</constant>
+<constant>gl:COLOR_TABLE_BLUE_SIZE</constant>
+<constant>gl:COLOR_TABLE_ALPHA_SIZE</constant>
+<constant>gl:COLOR_TABLE_LUMINANCE_SIZE</constant>
+<constant>gl:COLOR_TABLE_INTENSITY_SIZE</constant>
+<constant>gl:CONVOLUTION_1D</constant>
+<constant>gl:CONVOLUTION_2D</constant>
+<constant>gl:SEPARABLE_2D</constant>
+<constant>gl:CONVOLUTION_BORDER_MODE</constant>
+<constant>gl:CONVOLUTION_FILTER_SCALE</constant>
+<constant>gl:CONVOLUTION_FILTER_BIAS</constant>
+<constant>gl:REDUCE</constant>
+<constant>gl:CONVOLUTION_FORMAT</constant>
+<constant>gl:CONVOLUTION_WIDTH</constant>
+<constant>gl:CONVOLUTION_HEIGHT</constant>
+<constant>gl:MAX_CONVOLUTION_WIDTH</constant>
+<constant>gl:MAX_CONVOLUTION_HEIGHT</constant>
+<constant>gl:POST_CONVOLUTION_RED_SCALE</constant>
+<constant>gl:POST_CONVOLUTION_GREEN_SCALE</constant>
+<constant>gl:POST_CONVOLUTION_BLUE_SCALE</constant>
+<constant>gl:POST_CONVOLUTION_ALPHA_SCALE</constant>
+<constant>gl:POST_CONVOLUTION_RED_BIAS</constant>
+<constant>gl:POST_CONVOLUTION_GREEN_BIAS</constant>
+<constant>gl:POST_CONVOLUTION_BLUE_BIAS</constant>
+<constant>gl:POST_CONVOLUTION_ALPHA_BIAS</constant>
+<constant>gl:CONSTANT_BORDER</constant>
+<constant>gl:REPLICATE_BORDER</constant>
+<constant>gl:CONVOLUTION_BORDER_COLOR</constant>
+<constant>gl:COLOR_MATRIX</constant>
+<constant>gl:COLOR_MATRIX_STACK_DEPTH</constant>
+<constant>gl:MAX_COLOR_MATRIX_STACK_DEPTH</constant>
+<constant>gl:POST_COLOR_MATRIX_RED_SCALE</constant>
+<constant>gl:POST_COLOR_MATRIX_GREEN_SCALE</constant>
+<constant>gl:POST_COLOR_MATRIX_BLUE_SCALE</constant>
+<constant>gl:POST_COLOR_MATRIX_ALPHA_SCALE</constant>
+<constant>gl:POST_COLOR_MATRIX_RED_BIAS</constant>
+<constant>gl:POST_COLOR_MATRIX_GREEN_BIAS</constant>
+<constant>gl:POST_COLOR_MATRIX_BLUE_BIAS</constant>
+<constant>gl:POST_COLOR_MATRIX_ALPHA_BIAS</constant>
+<constant>gl:HISTOGRAM</constant>
+<constant>gl:PROXY_HISTOGRAM</constant>
+<constant>gl:HISTOGRAM_WIDTH</constant>
+<constant>gl:HISTOGRAM_FORMAT</constant>
+<constant>gl:HISTOGRAM_RED_SIZE</constant>
+<constant>gl:HISTOGRAM_GREEN_SIZE</constant>
+<constant>gl:HISTOGRAM_BLUE_SIZE</constant>
+<constant>gl:HISTOGRAM_ALPHA_SIZE</constant>
+<constant>gl:HISTOGRAM_LUMINANCE_SIZE</constant>
+<constant>gl:HISTOGRAM_SINK</constant>
+<constant>gl:MINMAX</constant>
+<constant>gl:MINMAX_FORMAT</constant>
+<constant>gl:MINMAX_SINK</constant>
+<constant>gl:TABLE_TOO_LARGE</constant>
+<constant>gl:BLEND_EQUATION</constant>
+<constant>gl:MIN</constant>
+<constant>gl:MAX</constant>
+<constant>gl:FUNC_ADD</constant>
+<constant>gl:FUNC_SUBTRACT</constant>
+<constant>gl:FUNC_REVERSE_SUBTRACT</constant>
+<constant>gl:BLEND_COLOR</constant>
+<constant>gl:TEXTURE0</constant>
+<constant>gl:TEXTURE1</constant>
+<constant>gl:TEXTURE2</constant>
+<constant>gl:TEXTURE3</constant>
+<constant>gl:TEXTURE4</constant>
+<constant>gl:TEXTURE5</constant>
+<constant>gl:TEXTURE6</constant>
+<constant>gl:TEXTURE7</constant>
+<constant>gl:TEXTURE8</constant>
+<constant>gl:TEXTURE9</constant>
+<constant>gl:TEXTURE10</constant>
+<constant>gl:TEXTURE11</constant>
+<constant>gl:TEXTURE12</constant>
+<constant>gl:TEXTURE13</constant>
+<constant>gl:TEXTURE14</constant>
+<constant>gl:TEXTURE15</constant>
+<constant>gl:TEXTURE16</constant>
+<constant>gl:TEXTURE17</constant>
+<constant>gl:TEXTURE18</constant>
+<constant>gl:TEXTURE19</constant>
+<constant>gl:TEXTURE20</constant>
+<constant>gl:TEXTURE21</constant>
+<constant>gl:TEXTURE22</constant>
+<constant>gl:TEXTURE23</constant>
+<constant>gl:TEXTURE24</constant>
+<constant>gl:TEXTURE25</constant>
+<constant>gl:TEXTURE26</constant>
+<constant>gl:TEXTURE27</constant>
+<constant>gl:TEXTURE28</constant>
+<constant>gl:TEXTURE29</constant>
+<constant>gl:TEXTURE30</constant>
+<constant>gl:TEXTURE31</constant>
+<constant>gl:ACTIVE_TEXTURE</constant>
+<constant>gl:CLIENT_ACTIVE_TEXTURE</constant>
+<constant>gl:MAX_TEXTURE_UNITS</constant>
+<constant>gl:NORMAL_MAP</constant>
+<constant>gl:REFLECTION_MAP</constant>
+<constant>gl:TEXTURE_CUBE_MAP</constant>
+<constant>gl:TEXTURE_BINDING_CUBE_MAP</constant>
+<constant>gl:TEXTURE_CUBE_MAP_POSITIVE_X</constant>
+<constant>gl:TEXTURE_CUBE_MAP_NEGATIVE_X</constant>
+<constant>gl:TEXTURE_CUBE_MAP_POSITIVE_Y</constant>
+<constant>gl:TEXTURE_CUBE_MAP_NEGATIVE_Y</constant>
+<constant>gl:TEXTURE_CUBE_MAP_POSITIVE_Z</constant>
+<constant>gl:TEXTURE_CUBE_MAP_NEGATIVE_Z</constant>
+<constant>gl:PROXY_TEXTURE_CUBE_MAP</constant>
+<constant>gl:MAX_CUBE_MAP_TEXTURE_SIZE</constant>
+<constant>gl:COMPRESSED_ALPHA</constant>
+<constant>gl:COMPRESSED_LUMINANCE</constant>
+<constant>gl:COMPRESSED_LUMINANCE_ALPHA</constant>
+<constant>gl:COMPRESSED_INTENSITY</constant>
+<constant>gl:COMPRESSED_RGB</constant>
+<constant>gl:COMPRESSED_RGBA</constant>
+<constant>gl:TEXTURE_COMPRESSION_HINT</constant>
+<constant>gl:TEXTURE_COMPRESSED_IMAGE_SIZE</constant>
+<constant>gl:TEXTURE_COMPRESSED</constant>
+<constant>gl:NUM_COMPRESSED_TEXTURE_FORMATS</constant>
+<constant>gl:COMPRESSED_TEXTURE_FORMATS</constant>
+<constant>gl:MULTISAMPLE</constant>
+<constant>gl:SAMPLE_ALPHA_TO_COVERAGE</constant>
+<constant>gl:SAMPLE_ALPHA_TO_ONE</constant>
+<constant>gl:SAMPLE_COVERAGE</constant>
+<constant>gl:SAMPLE_BUFFERS</constant>
+<constant>gl:SAMPLES</constant>
+<constant>gl:SAMPLE_COVERAGE_VALUE</constant>
+<constant>gl:SAMPLE_COVERAGE_INVERT</constant>
+<constant>gl:MULTISAMPLE_BIT</constant>
+<constant>gl:TRANSPOSE_MODELVIEW_MATRIX</constant>
+<constant>gl:TRANSPOSE_PROJECTION_MATRIX</constant>
+<constant>gl:TRANSPOSE_TEXTURE_MATRIX</constant>
+<constant>gl:TRANSPOSE_COLOR_MATRIX</constant>
+<constant>gl:COMBINE</constant>
+<constant>gl:COMBINE_RGB</constant>
+<constant>gl:COMBINE_ALPHA</constant>
+<constant>gl:SOURCE0_RGB</constant>
+<constant>gl:SOURCE1_RGB</constant>
+<constant>gl:SOURCE2_RGB</constant>
+<constant>gl:SOURCE0_ALPHA</constant>
+<constant>gl:SOURCE1_ALPHA</constant>
+<constant>gl:SOURCE2_ALPHA</constant>
+<constant>gl:OPERAND0_RGB</constant>
+<constant>gl:OPERAND1_RGB</constant>
+<constant>gl:OPERAND2_RGB</constant>
+<constant>gl:OPERAND0_ALPHA</constant>
+<constant>gl:OPERAND1_ALPHA</constant>
+<constant>gl:OPERAND2_ALPHA</constant>
+<constant>gl:RGB_SCALE</constant>
+<constant>gl:ADD_SIGNED</constant>
+<constant>gl:INTERPOLATE</constant>
+<constant>gl:SUBTRACT</constant>
+<constant>gl:CONSTANT</constant>
+<constant>gl:PRIMARY_COLOR</constant>
+<constant>gl:PREVIOUS</constant>
+<constant>gl:DOT3_RGB</constant>
+<constant>gl:DOT3_RGBA</constant>
+<constant>gl:CLAMP_TO_BORDER</constant>
+
+<procedure>(gl:ClearIndex FLOAT)</procedure>
+<procedure>(gl:ClearColor FLOAT FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:Clear UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:IndexMask UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:ColorMask UNSIGNED-CHAR UNSIGNED-CHAR UNSIGNED-CHAR UNSIGNED-CHAR)</procedure>
+<procedure>(gl:AlphaFunc UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:BlendFunc UNSIGNED-INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:LogicOp UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:CullFace UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:FrontFace UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:PointSize FLOAT)</procedure>
+<procedure>(gl:LineWidth FLOAT)</procedure>
+<procedure>(gl:LineStipple INTEGER UNSIGNED-SHORT)</procedure>
+<procedure>(gl:PolygonMode UNSIGNED-INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:PolygonOffset FLOAT FLOAT)</procedure>
+<procedure>(gl:PolygonStipple U8VECTOR)</procedure>
+<procedure>(gl:GetPolygonStipple U8VECTOR)</procedure>
+<procedure>(gl:EdgeFlag UNSIGNED-CHAR)</procedure>
+<procedure>(gl:EdgeFlagv U8VECTOR)</procedure>
+<procedure>(gl:Scissor INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:ClipPlane UNSIGNED-INTEGER F64VECTOR)</procedure>
+<procedure>(gl:GetClipPlane UNSIGNED-INTEGER F64VECTOR)</procedure>
+<procedure>(gl:DrawBuffer UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:ReadBuffer UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:Enable UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:Disable UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:IsEnabled UNSIGNED-INTEGER) -> UNSIGNED-CHAR</procedure>
+<procedure>(gl:EnableClientState UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:DisableClientState UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:GetBooleanv UNSIGNED-INTEGER U8VECTOR)</procedure>
+<procedure>(gl:GetDoublev UNSIGNED-INTEGER F64VECTOR)</procedure>
+<procedure>(gl:GetFloatv UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetIntegerv UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:PushAttrib UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:PopAttrib)</procedure>
+<procedure>(gl:PushClientAttrib UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:PopClientAttrib)</procedure>
+<procedure>(gl:RenderMode UNSIGNED-INTEGER) -> INTEGER</procedure>
+<procedure>(gl:GetError) -> UNSIGNED-INTEGER</procedure>
+<procedure>(gl:GetString UNSIGNED-INTEGER) -> C-STRING</procedure>
+<procedure>(gl:Finish)</procedure>
+<procedure>(gl:Flush)</procedure>
+<procedure>(gl:Hint UNSIGNED-INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:ClearDepth DOUBLE)</procedure>
+<procedure>(gl:DepthFunc UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:DepthMask UNSIGNED-CHAR)</procedure>
+<procedure>(gl:DepthRange DOUBLE DOUBLE)</procedure>
+<procedure>(gl:ClearAccum FLOAT FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:Accum UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:MatrixMode UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:Ortho DOUBLE DOUBLE DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Frustum DOUBLE DOUBLE DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Viewport INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:PushMatrix)</procedure>
+<procedure>(gl:PopMatrix)</procedure>
+<procedure>(gl:LoadIdentity)</procedure>
+<procedure>(gl:LoadMatrixd F64VECTOR)</procedure>
+<procedure>(gl:LoadMatrixf F32VECTOR)</procedure>
+<procedure>(gl:MultMatrixd F64VECTOR)</procedure>
+<procedure>(gl:MultMatrixf F32VECTOR)</procedure>
+<procedure>(gl:Rotated DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Rotatef FLOAT FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:Scaled DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Scalef FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:Translated DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Translatef FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:IsList UNSIGNED-INTEGER) -> UNSIGNED-CHAR</procedure>
+<procedure>(gl:DeleteLists UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:GenLists INTEGER) -> UNSIGNED-INTEGER</procedure>
+<procedure>(gl:NewList UNSIGNED-INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:EndList)</procedure>
+<procedure>(gl:CallList UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:CallLists INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:ListBase UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:Begin UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:End)</procedure>
+<procedure>(gl:Vertex2d DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Vertex2f FLOAT FLOAT)</procedure>
+<procedure>(gl:Vertex2i INTEGER INTEGER)</procedure>
+<procedure>(gl:Vertex2s SHORT SHORT)</procedure>
+<procedure>(gl:Vertex3d DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Vertex3f FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:Vertex3i INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:Vertex3s SHORT SHORT SHORT)</procedure>
+<procedure>(gl:Vertex4d DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Vertex4f FLOAT FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:Vertex4i INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:Vertex4s SHORT SHORT SHORT SHORT)</procedure>
+<procedure>(gl:Vertex2dv F64VECTOR)</procedure>
+<procedure>(gl:Vertex2fv F32VECTOR)</procedure>
+<procedure>(gl:Vertex2iv S32VECTOR)</procedure>
+<procedure>(gl:Vertex2sv S16VECTOR)</procedure>
+<procedure>(gl:Vertex3dv F64VECTOR)</procedure>
+<procedure>(gl:Vertex3fv F32VECTOR)</procedure>
+<procedure>(gl:Vertex3iv S32VECTOR)</procedure>
+<procedure>(gl:Vertex3sv S16VECTOR)</procedure>
+<procedure>(gl:Vertex4dv F64VECTOR)</procedure>
+<procedure>(gl:Vertex4fv F32VECTOR)</procedure>
+<procedure>(gl:Vertex4iv S32VECTOR)</procedure>
+<procedure>(gl:Vertex4sv S16VECTOR)</procedure>
+<procedure>(gl:Normal3b BYTE BYTE BYTE)</procedure>
+<procedure>(gl:Normal3d DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Normal3f FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:Normal3i INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:Normal3s SHORT SHORT SHORT)</procedure>
+<procedure>(gl:Normal3bv S8VECTOR)</procedure>
+<procedure>(gl:Normal3dv F64VECTOR)</procedure>
+<procedure>(gl:Normal3fv F32VECTOR)</procedure>
+<procedure>(gl:Normal3iv S32VECTOR)</procedure>
+<procedure>(gl:Normal3sv S16VECTOR)</procedure>
+<procedure>(gl:Indexd DOUBLE)</procedure>
+<procedure>(gl:Indexf FLOAT)</procedure>
+<procedure>(gl:Indexi INTEGER)</procedure>
+<procedure>(gl:Indexs SHORT)</procedure>
+<procedure>(gl:Indexub U8VECTOR)</procedure>
+<procedure>(gl:Indexdv F64VECTOR)</procedure>
+<procedure>(gl:Indexfv F32VECTOR)</procedure>
+<procedure>(gl:Indexiv S32VECTOR)</procedure>
+<procedure>(gl:Indexsv S16VECTOR)</procedure>
+<procedure>(gl:Indexubv U8VECTOR)</procedure>
+<procedure>(gl:Color3b BYTE BYTE BYTE)</procedure>
+<procedure>(gl:Color3d DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Color3f FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:Color3i INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:Color3s SHORT SHORT SHORT)</procedure>
+<procedure>(gl:Color3ub UNSIGNED-BYTE UNSIGNED-BYTE UNSIGNED-BYTE)</procedure>
+<procedure>(gl:Color3ui UNSIGNED-INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:Color3us UNSIGNED-SHORT UNSIGNED-SHORT UNSIGNED-SHORT)</procedure>
+<procedure>(gl:Color4b BYTE BYTE BYTE BYTE)</procedure>
+<procedure>(gl:Color4d DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Color4f FLOAT FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:Color4i INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:Color4s SHORT SHORT SHORT SHORT)</procedure>
+<procedure>(gl:Color4ub UNSIGNED-BYTE UNSIGNED-BYTE UNSIGNED-BYTE UNSIGNED-BYTE)</procedure>
+<procedure>(gl:Color4ui UNSIGNED-INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:Color4us UNSIGNED-SHORT UNSIGNED-SHORT UNSIGNED-SHORT UNSIGNED-SHORT)</procedure>
+<procedure>(gl:Color3bv S8VECTOR)</procedure>
+<procedure>(gl:Color3dv F64VECTOR)</procedure>
+<procedure>(gl:Color3fv F32VECTOR)</procedure>
+<procedure>(gl:Color3iv S32VECTOR)</procedure>
+<procedure>(gl:Color3sv S16VECTOR)</procedure>
+<procedure>(gl:Color3ubv U8VECTOR)</procedure>
+<procedure>(gl:Color3uiv U32VECTOR)</procedure>
+<procedure>(gl:Color3usv U16VECTOR)</procedure>
+<procedure>(gl:Color4bv C-STRING)</procedure>
+<procedure>(gl:Color4dv F64VECTOR)</procedure>
+<procedure>(gl:Color4fv F32VECTOR)</procedure>
+<procedure>(gl:Color4iv S32VECTOR)</procedure>
+<procedure>(gl:Color4sv S16VECTOR)</procedure>
+<procedure>(gl:Color4ubv U8VECTOR)</procedure>
+<procedure>(gl:Color4uiv U32VECTOR)</procedure>
+<procedure>(gl:Color4usv U16VECTOR)</procedure>
+<procedure>(gl:TexCoord1d DOUBLE)</procedure>
+<procedure>(gl:TexCoord1f FLOAT)</procedure>
+<procedure>(gl:TexCoord1i INTEGER)</procedure>
+<procedure>(gl:TexCoord1s SHORT)</procedure>
+<procedure>(gl:TexCoord2d DOUBLE DOUBLE)</procedure>
+<procedure>(gl:TexCoord2f FLOAT FLOAT)</procedure>
+<procedure>(gl:TexCoord2i INTEGER INTEGER)</procedure>
+<procedure>(gl:TexCoord2s SHORT SHORT)</procedure>
+<procedure>(gl:TexCoord3d DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:TexCoord3f FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:TexCoord3i INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:TexCoord3s SHORT SHORT SHORT)</procedure>
+<procedure>(gl:TexCoord4d DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:TexCoord4f FLOAT FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:TexCoord4i INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:TexCoord4s SHORT SHORT SHORT SHORT)</procedure>
+<procedure>(gl:TexCoord1dv F64VECTOR)</procedure>
+<procedure>(gl:TexCoord1fv F32VECTOR)</procedure>
+<procedure>(gl:TexCoord1iv S32VECTOR)</procedure>
+<procedure>(gl:TexCoord1sv S16VECTOR)</procedure>
+<procedure>(gl:TexCoord2dv F64VECTOR)</procedure>
+<procedure>(gl:TexCoord2fv F32VECTOR)</procedure>
+<procedure>(gl:TexCoord2iv S32VECTOR)</procedure>
+<procedure>(gl:TexCoord2sv S16VECTOR)</procedure>
+<procedure>(gl:TexCoord3dv F64VECTOR)</procedure>
+<procedure>(gl:TexCoord3fv F32VECTOR)</procedure>
+<procedure>(gl:TexCoord3iv S32VECTOR)</procedure>
+<procedure>(gl:TexCoord3sv S16VECTOR)</procedure>
+<procedure>(gl:TexCoord4dv F64VECTOR)</procedure>
+<procedure>(gl:TexCoord4fv F32VECTOR)</procedure>
+<procedure>(gl:TexCoord4iv S32VECTOR)</procedure>
+<procedure>(gl:TexCoord4sv S16VECTOR)</procedure>
+<procedure>(gl:RasterPos2d DOUBLE DOUBLE)</procedure>
+<procedure>(gl:RasterPos2f FLOAT FLOAT)</procedure>
+<procedure>(gl:RasterPos2i INTEGER INTEGER)</procedure>
+<procedure>(gl:RasterPos2s SHORT SHORT)</procedure>
+<procedure>(gl:RasterPos3d DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:RasterPos3f FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:RasterPos3i INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:RasterPos3s SHORT SHORT SHORT)</procedure>
+<procedure>(gl:RasterPos4d DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:RasterPos4f FLOAT FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:RasterPos4i INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:RasterPos4s SHORT SHORT SHORT SHORT)</procedure>
+<procedure>(gl:RasterPos2dv F64VECTOR)</procedure>
+<procedure>(gl:RasterPos2fv F32VECTOR)</procedure>
+<procedure>(gl:RasterPos2iv S32VECTOR)</procedure>
+<procedure>(gl:RasterPos2sv S16VECTOR)</procedure>
+<procedure>(gl:RasterPos3dv F64VECTOR)</procedure>
+<procedure>(gl:RasterPos3fv F32VECTOR)</procedure>
+<procedure>(gl:RasterPos3iv S32VECTOR)</procedure>
+<procedure>(gl:RasterPos3sv S16VECTOR)</procedure>
+<procedure>(gl:RasterPos4dv F64VECTOR)</procedure>
+<procedure>(gl:RasterPos4fv F32VECTOR)</procedure>
+<procedure>(gl:RasterPos4iv S32VECTOR)</procedure>
+<procedure>(gl:RasterPos4sv S16VECTOR)</procedure>
+<procedure>(gl:Rectd DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:Rectf FLOAT FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:Recti INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:Rects SHORT SHORT SHORT SHORT)</procedure>
+<procedure>(gl:Rectdv F64VECTOR F64VECTOR)</procedure>
+<procedure>(gl:Rectfv F32VECTOR F32VECTOR)</procedure>
+<procedure>(gl:Rectiv S32VECTOR S32VECTOR)</procedure>
+<procedure>(gl:Rectsv S16VECTOR S16VECTOR)</procedure>
+<procedure>(gl:VertexPointer INTEGER UNSIGNED-INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:NormalPointer UNSIGNED-INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:ColorPointer INTEGER UNSIGNED-INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:IndexPointer UNSIGNED-INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:TexCoordPointer INTEGER UNSIGNED-INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:EdgeFlagPointer INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:GetPointerv UNSIGNED-INTEGER (POINTER (POINTER VOID)))</procedure>
+<procedure>(gl:ArrayElement INTEGER)</procedure>
+<procedure>(gl:DrawArrays UNSIGNED-INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:DrawElements UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:InterleavedArrays UNSIGNED-INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:ShadeModel UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:Lightf UNSIGNED-INTEGER UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:Lighti UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:Lightfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:Lightiv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:GetLightfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetLightiv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:LightModelf UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:LightModeli UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:LightModelfv UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:LightModeliv UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:Materialf UNSIGNED-INTEGER UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:Materiali UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:Materialfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:Materialiv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:GetMaterialfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetMaterialiv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:ColorMaterial UNSIGNED-INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:PixelZoom FLOAT FLOAT)</procedure>
+<procedure>(gl:PixelStoref UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:PixelStorei UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:PixelTransferf UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:PixelTransferi UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:PixelMapfv UNSIGNED-INTEGER INTEGER F32VECTOR)</procedure>
+<procedure>(gl:PixelMapuiv UNSIGNED-INTEGER INTEGER U32VECTOR)</procedure>
+<procedure>(gl:PixelMapusv UNSIGNED-INTEGER INTEGER U16VECTOR)</procedure>
+<procedure>(gl:GetPixelMapfv UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetPixelMapuiv UNSIGNED-INTEGER U32VECTOR)</procedure>
+<procedure>(gl:GetPixelMapusv UNSIGNED-INTEGER U16VECTOR)</procedure>
+<procedure>(gl:Bitmap INTEGER INTEGER FLOAT FLOAT FLOAT FLOAT U8VECTOR)</procedure>
+<procedure>(gl:ReadPixels INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:DrawPixels INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:CopyPixels INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:StencilFunc UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:StencilMask UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:StencilOp UNSIGNED-INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:ClearStencil INTEGER)</procedure>
+<procedure>(gl:TexGend UNSIGNED-INTEGER UNSIGNED-INTEGER DOUBLE)</procedure>
+<procedure>(gl:TexGenf UNSIGNED-INTEGER UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:TexGeni UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:TexGendv UNSIGNED-INTEGER UNSIGNED-INTEGER F64VECTOR)</procedure>
+<procedure>(gl:TexGenfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:TexGeniv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:GetTexGendv UNSIGNED-INTEGER UNSIGNED-INTEGER F64VECTOR)</procedure>
+<procedure>(gl:GetTexGenfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetTexGeniv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:TexEnvf UNSIGNED-INTEGER UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:TexEnvi UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:TexEnvfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:TexEnviv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:GetTexEnvfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetTexEnviv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:TexParameterf UNSIGNED-INTEGER UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:TexParameteri UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:TexParameterfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:TexParameteriv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:GetTexParameterfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetTexParameteriv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:GetTexLevelParameterfv UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetTexLevelParameteriv UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:TexImage1D UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:TexImage2D UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:GetTexImage UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:GenTextures INTEGER U32VECTOR)</procedure>
+<procedure>(gl:DeleteTextures INTEGER U32VECTOR)</procedure>
+<procedure>(gl:BindTexture UNSIGNED-INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:PrioritizeTextures INTEGER U32VECTOR F32VECTOR)</procedure>
+<procedure>(gl:AreTexturesResident INTEGER U32VECTOR U8VECTOR) -> UNSIGNED-CHAR</procedure>
+<procedure>(gl:IsTexture UNSIGNED-INTEGER) -> UNSIGNED-CHAR</procedure>
+<procedure>(gl:TexSubImage1D UNSIGNED-INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:TexSubImage2D UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:CopyTexImage1D UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:CopyTexImage2D UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:CopyTexSubImage1D UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:CopyTexSubImage2D UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:Map1d UNSIGNED-INTEGER DOUBLE DOUBLE INTEGER INTEGER F64VECTOR)</procedure>
+<procedure>(gl:Map1f UNSIGNED-INTEGER FLOAT FLOAT INTEGER INTEGER F32VECTOR)</procedure>
+<procedure>(gl:Map2d UNSIGNED-INTEGER DOUBLE DOUBLE INTEGER INTEGER DOUBLE DOUBLE INTEGER INTEGER F64VECTOR)</procedure>
+<procedure>(gl:Map2f UNSIGNED-INTEGER FLOAT FLOAT INTEGER INTEGER FLOAT FLOAT INTEGER INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetMapdv UNSIGNED-INTEGER UNSIGNED-INTEGER F64VECTOR)</procedure>
+<procedure>(gl:GetMapfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetMapiv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:EvalCoord1d DOUBLE)</procedure>
+<procedure>(gl:EvalCoord1f FLOAT)</procedure>
+<procedure>(gl:EvalCoord1dv F64VECTOR)</procedure>
+<procedure>(gl:EvalCoord1fv F32VECTOR)</procedure>
+<procedure>(gl:EvalCoord2d DOUBLE DOUBLE)</procedure>
+<procedure>(gl:EvalCoord2f FLOAT FLOAT)</procedure>
+<procedure>(gl:EvalCoord2dv F64VECTOR)</procedure>
+<procedure>(gl:EvalCoord2fv F32VECTOR)</procedure>
+<procedure>(gl:MapGrid1d INTEGER DOUBLE DOUBLE)</procedure>
+<procedure>(gl:MapGrid1f INTEGER FLOAT FLOAT)</procedure>
+<procedure>(gl:MapGrid2d INTEGER DOUBLE DOUBLE INTEGER DOUBLE DOUBLE)</procedure>
+<procedure>(gl:MapGrid2f INTEGER FLOAT FLOAT INTEGER FLOAT FLOAT)</procedure>
+<procedure>(gl:EvalPoint1 INTEGER)</procedure>
+<procedure>(gl:EvalPoint2 INTEGER INTEGER)</procedure>
+<procedure>(gl:EvalMesh1 UNSIGNED-INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:EvalMesh2 UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:Fogf UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:Fogi UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:Fogfv UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:Fogiv UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:FeedbackBuffer INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:PassThrough FLOAT)</procedure>
+<procedure>(gl:SelectBuffer INTEGER U32VECTOR)</procedure>
+<procedure>(gl:InitNames)</procedure>
+<procedure>(gl:LoadName UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:PushName UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:PopName)</procedure>
+<procedure>(gl:DrawRangeElements UNSIGNED-INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:TexImage3D UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:TexSubImage3D UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:CopyTexSubImage3D UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:ColorTable UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:ColorSubTable UNSIGNED-INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:ColorTableParameteriv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:ColorTableParameterfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:CopyColorSubTable UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:CopyColorTable UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:GetColorTable UNSIGNED-INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:GetColorTableParameterfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetColorTableParameteriv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:BlendEquation UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:BlendColor FLOAT FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:Histogram UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-CHAR)</procedure>
+<procedure>(gl:ResetHistogram UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:GetHistogram UNSIGNED-INTEGER UNSIGNED-CHAR UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:GetHistogramParameterfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetHistogramParameteriv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:Minmax UNSIGNED-INTEGER UNSIGNED-INTEGER UNSIGNED-CHAR)</procedure>
+<procedure>(gl:ResetMinmax UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:GetMinmax UNSIGNED-INTEGER UNSIGNED-CHAR UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:GetMinmaxParameterfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetMinmaxParameteriv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:ConvolutionFilter1D UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:ConvolutionFilter2D UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:ConvolutionParameterf UNSIGNED-INTEGER UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:ConvolutionParameterfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:ConvolutionParameteri UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:ConvolutionParameteriv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:CopyConvolutionFilter1D UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:CopyConvolutionFilter2D UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:GetConvolutionFilter UNSIGNED-INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:GetConvolutionParameterfv UNSIGNED-INTEGER UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:GetConvolutionParameteriv UNSIGNED-INTEGER UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:SeparableFilter2D UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID) (POINTER VOID))</procedure>
+<procedure>(gl:GetSeparableFilter UNSIGNED-INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID) (POINTER VOID) (POINTER VOID))</procedure>
+<procedure>(gl:ActiveTexture UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:ClientActiveTexture UNSIGNED-INTEGER)</procedure>
+<procedure>(gl:CompressedTexImage1D UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:CompressedTexImage2D UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:CompressedTexImage3D UNSIGNED-INTEGER INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:CompressedTexSubImage1D UNSIGNED-INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:CompressedTexSubImage2D UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:CompressedTexSubImage3D UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:GetCompressedTexImage UNSIGNED-INTEGER INTEGER (POINTER VOID))</procedure>
+<procedure>(gl:MultiTexCoord1d UNSIGNED-INTEGER DOUBLE)</procedure>
+<procedure>(gl:MultiTexCoord1dv UNSIGNED-INTEGER F64VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord1f UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(gl:MultiTexCoord1fv UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord1i UNSIGNED-INTEGER INTEGER)</procedure>
+<procedure>(gl:MultiTexCoord1iv UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord1s UNSIGNED-INTEGER SHORT)</procedure>
+<procedure>(gl:MultiTexCoord1sv UNSIGNED-INTEGER S16VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord2d UNSIGNED-INTEGER DOUBLE DOUBLE)</procedure>
+<procedure>(gl:MultiTexCoord2dv UNSIGNED-INTEGER F64VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord2f UNSIGNED-INTEGER FLOAT FLOAT)</procedure>
+<procedure>(gl:MultiTexCoord2fv UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord2i UNSIGNED-INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:MultiTexCoord2iv UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord2s UNSIGNED-INTEGER SHORT SHORT)</procedure>
+<procedure>(gl:MultiTexCoord2sv UNSIGNED-INTEGER S16VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord3d UNSIGNED-INTEGER DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:MultiTexCoord3dv UNSIGNED-INTEGER F64VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord3f UNSIGNED-INTEGER FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:MultiTexCoord3fv UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord3i UNSIGNED-INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:MultiTexCoord3iv UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord3s UNSIGNED-INTEGER SHORT SHORT SHORT)</procedure>
+<procedure>(gl:MultiTexCoord3sv UNSIGNED-INTEGER S16VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord4d UNSIGNED-INTEGER DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(gl:MultiTexCoord4dv UNSIGNED-INTEGER F64VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord4f UNSIGNED-INTEGER FLOAT FLOAT FLOAT FLOAT)</procedure>
+<procedure>(gl:MultiTexCoord4fv UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord4i UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER)</procedure>
+<procedure>(gl:MultiTexCoord4iv UNSIGNED-INTEGER S32VECTOR)</procedure>
+<procedure>(gl:MultiTexCoord4s UNSIGNED-INTEGER SHORT SHORT SHORT SHORT)</procedure>
+<procedure>(gl:MultiTexCoord4sv UNSIGNED-INTEGER S16VECTOR)</procedure>
+<procedure>(gl:LoadTransposeMatrixd F64VECTOR)</procedure>
+<procedure>(gl:LoadTransposeMatrixf F32VECTOR)</procedure>
+<procedure>(gl:MultTransposeMatrixd F64VECTOR)</procedure>
+<procedure>(gl:MultTransposeMatrixf F32VECTOR)</procedure>
+<procedure>(gl:SampleCoverage FLOAT UNSIGNED-CHAR)</procedure>
+
+Constants and procedures of the core OpenGL API.
+
+==== glu
+
+<constant>glu:FALSE</constant>
+<constant>glu:TRUE</constant>
+<constant>glu:VERSION</constant>
+<constant>glu:EXTENSIONS</constant>
+<constant>glu:INVALID_ENUM</constant>
+<constant>glu:INVALID_VALUE</constant>
+<constant>glu:OUT_OF_MEMORY</constant>
+<constant>glu:INVALID_OPERATION</constant>
+<constant>glu:OUTLINE_POLYGON</constant>
+<constant>glu:OUTLINE_PATCH</constant>
+<constant>glu:NURBS_ERROR</constant>
+<constant>glu:ERROR</constant>
+<constant>glu:NURBS_BEGIN</constant>
+<constant>glu:NURBS_BEGIN_EXT</constant>
+<constant>glu:NURBS_VERTEX</constant>
+<constant>glu:NURBS_VERTEX_EXT</constant>
+<constant>glu:NURBS_NORMAL</constant>
+<constant>glu:NURBS_NORMAL_EXT</constant>
+<constant>glu:NURBS_COLOR</constant>
+<constant>glu:NURBS_COLOR_EXT</constant>
+<constant>glu:NURBS_TEXTURE_COORD</constant>
+<constant>glu:NURBS_TEX_COORD_EXT</constant>
+<constant>glu:NURBS_END</constant>
+<constant>glu:NURBS_END_EXT</constant>
+<constant>glu:NURBS_BEGIN_DATA</constant>
+<constant>glu:NURBS_BEGIN_DATA_EXT</constant>
+<constant>glu:NURBS_VERTEX_DATA</constant>
+<constant>glu:NURBS_VERTEX_DATA_EXT</constant>
+<constant>glu:NURBS_NORMAL_DATA</constant>
+<constant>glu:NURBS_NORMAL_DATA_EXT</constant>
+<constant>glu:NURBS_COLOR_DATA</constant>
+<constant>glu:NURBS_COLOR_DATA_EXT</constant>
+<constant>glu:NURBS_TEXTURE_COORD_DATA</constant>
+<constant>glu:NURBS_TEX_COORD_DATA_EXT</constant>
+<constant>glu:NURBS_END_DATA</constant>
+<constant>glu:NURBS_END_DATA_EXT</constant>
+<constant>glu:NURBS_ERROR1</constant>
+<constant>glu:NURBS_ERROR2</constant>
+<constant>glu:NURBS_ERROR3</constant>
+<constant>glu:NURBS_ERROR4</constant>
+<constant>glu:NURBS_ERROR5</constant>
+<constant>glu:NURBS_ERROR6</constant>
+<constant>glu:NURBS_ERROR7</constant>
+<constant>glu:NURBS_ERROR8</constant>
+<constant>glu:NURBS_ERROR9</constant>
+<constant>glu:NURBS_ERROR10</constant>
+<constant>glu:NURBS_ERROR11</constant>
+<constant>glu:NURBS_ERROR12</constant>
+<constant>glu:NURBS_ERROR13</constant>
+<constant>glu:NURBS_ERROR14</constant>
+<constant>glu:NURBS_ERROR15</constant>
+<constant>glu:NURBS_ERROR16</constant>
+<constant>glu:NURBS_ERROR17</constant>
+<constant>glu:NURBS_ERROR18</constant>
+<constant>glu:NURBS_ERROR19</constant>
+<constant>glu:NURBS_ERROR20</constant>
+<constant>glu:NURBS_ERROR21</constant>
+<constant>glu:NURBS_ERROR22</constant>
+<constant>glu:NURBS_ERROR23</constant>
+<constant>glu:NURBS_ERROR24</constant>
+<constant>glu:NURBS_ERROR25</constant>
+<constant>glu:NURBS_ERROR26</constant>
+<constant>glu:NURBS_ERROR27</constant>
+<constant>glu:NURBS_ERROR28</constant>
+<constant>glu:NURBS_ERROR29</constant>
+<constant>glu:NURBS_ERROR30</constant>
+<constant>glu:NURBS_ERROR31</constant>
+<constant>glu:NURBS_ERROR32</constant>
+<constant>glu:NURBS_ERROR33</constant>
+<constant>glu:NURBS_ERROR34</constant>
+<constant>glu:NURBS_ERROR35</constant>
+<constant>glu:NURBS_ERROR36</constant>
+<constant>glu:NURBS_ERROR37</constant>
+<constant>glu:AUTO_LOAD_MATRIX</constant>
+<constant>glu:CULLING</constant>
+<constant>glu:SAMPLING_TOLERANCE</constant>
+<constant>glu:DISPLAY_MODE</constant>
+<constant>glu:PARAMETRIC_TOLERANCE</constant>
+<constant>glu:SAMPLING_METHOD</constant>
+<constant>glu:U_STEP</constant>
+<constant>glu:V_STEP</constant>
+<constant>glu:NURBS_MODE</constant>
+<constant>glu:NURBS_MODE_EXT</constant>
+<constant>glu:NURBS_TESSELLATOR</constant>
+<constant>glu:NURBS_TESSELLATOR_EXT</constant>
+<constant>glu:NURBS_RENDERER</constant>
+<constant>glu:NURBS_RENDERER_EXT</constant>
+<constant>glu:OBJECT_PARAMETRIC_ERROR</constant>
+<constant>glu:OBJECT_PARAMETRIC_ERROR_EXT</constant>
+<constant>glu:OBJECT_PATH_LENGTH</constant>
+<constant>glu:OBJECT_PATH_LENGTH_EXT</constant>
+<constant>glu:PATH_LENGTH</constant>
+<constant>glu:PARAMETRIC_ERROR</constant>
+<constant>glu:DOMAIN_DISTANCE</constant>
+<constant>glu:MAP1_TRIM_2</constant>
+<constant>glu:MAP1_TRIM_3</constant>
+<constant>glu:POINT</constant>
+<constant>glu:LINE</constant>
+<constant>glu:FILL</constant>
+<constant>glu:SILHOUETTE</constant>
+<constant>glu:SMOOTH</constant>
+<constant>glu:FLAT</constant>
+<constant>glu:NONE</constant>
+<constant>glu:OUTSIDE</constant>
+<constant>glu:INSIDE</constant>
+<constant>glu:TESS_BEGIN</constant>
+<constant>glu:BEGIN</constant>
+<constant>glu:TESS_VERTEX</constant>
+<constant>glu:VERTEX</constant>
+<constant>glu:TESS_END</constant>
+<constant>glu:END</constant>
+<constant>glu:TESS_ERROR</constant>
+<constant>glu:TESS_EDGE_FLAG</constant>
+<constant>glu:EDGE_FLAG</constant>
+<constant>glu:TESS_COMBINE</constant>
+<constant>glu:TESS_BEGIN_DATA</constant>
+<constant>glu:TESS_VERTEX_DATA</constant>
+<constant>glu:TESS_END_DATA</constant>
+<constant>glu:TESS_ERROR_DATA</constant>
+<constant>glu:TESS_EDGE_FLAG_DATA</constant>
+<constant>glu:TESS_COMBINE_DATA</constant>
+<constant>glu:CW</constant>
+<constant>glu:CCW</constant>
+<constant>glu:INTERIOR</constant>
+<constant>glu:EXTERIOR</constant>
+<constant>glu:UNKNOWN</constant>
+<constant>glu:TESS_WINDING_RULE</constant>
+<constant>glu:TESS_BOUNDARY_ONLY</constant>
+<constant>glu:TESS_TOLERANCE</constant>
+<constant>glu:TESS_ERROR1</constant>
+<constant>glu:TESS_ERROR2</constant>
+<constant>glu:TESS_ERROR3</constant>
+<constant>glu:TESS_ERROR4</constant>
+<constant>glu:TESS_ERROR5</constant>
+<constant>glu:TESS_ERROR6</constant>
+<constant>glu:TESS_ERROR7</constant>
+<constant>glu:TESS_ERROR8</constant>
+<constant>glu:TESS_MISSING_BEGIN_POLYGON</constant>
+<constant>glu:TESS_MISSING_BEGIN_CONTOUR</constant>
+<constant>glu:TESS_MISSING_END_POLYGON</constant>
+<constant>glu:TESS_MISSING_END_CONTOUR</constant>
+<constant>glu:TESS_COORD_TOO_LARGE</constant>
+<constant>glu:TESS_NEED_COMBINE_CALLBACK</constant>
+<constant>glu:TESS_WINDING_ODD</constant>
+<constant>glu:TESS_WINDING_NONZERO</constant>
+<constant>glu:TESS_WINDING_POSITIVE</constant>
+<constant>glu:TESS_WINDING_NEGATIVE</constant>
+<constant>glu:TESS_WINDING_ABS_GEQ_TWO</constant>
+
+<procedure>(glu:BeginCurve (POINTER GLUNURBS))</procedure>
+<procedure>(glu:BeginPolygon (POINTER GLUTESSELATOR))</procedure>
+<procedure>(glu:BeginSurface (POINTER GLUNURBS))</procedure>
+<procedure>(glu:BeginTrim (POINTER GLUNURBS))</procedure>
+<procedure>(glu:Build1DMipmapLevels UNSIGNED-INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER (POINTER VOID)) -> INTEGER</procedure>
+<procedure>(glu:Build1DMipmaps UNSIGNED-INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID)) -> INTEGER</procedure>
+<procedure>(glu:Build2DMipmapLevels UNSIGNED-INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER (POINTER VOID)) -> INTEGER</procedure>
+<procedure>(glu:Build2DMipmaps UNSIGNED-INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID)) -> INTEGER</procedure>
+<procedure>(glu:Build3DMipmapLevels UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER INTEGER INTEGER INTEGER (POINTER VOID)) -> INTEGER</procedure>
+<procedure>(glu:Build3DMipmaps UNSIGNED-INTEGER INTEGER INTEGER INTEGER INTEGER UNSIGNED-INTEGER UNSIGNED-INTEGER (POINTER VOID)) -> INTEGER</procedure>
+<procedure>(glu:CheckExtension STRING STRING) -> UNSIGNED-CHAR</procedure>
+<procedure>(glu:Cylinder (POINTER GLUQUADRIC) DOUBLE DOUBLE DOUBLE INTEGER INTEGER)</procedure>
+<procedure>(glu:DeleteNurbsRenderer (POINTER GLUNURBS))</procedure>
+<procedure>(glu:DeleteQuadric (POINTER GLUQUADRIC))</procedure>
+<procedure>(glu:DeleteTess (POINTER GLUTESSELATOR))</procedure>
+<procedure>(glu:Disk (POINTER GLUQUADRIC) DOUBLE DOUBLE INTEGER INTEGER)</procedure>
+<procedure>(glu:EndCurve (POINTER GLUNURBS))</procedure>
+<procedure>(glu:EndPolygon (POINTER GLUTESSELATOR))</procedure>
+<procedure>(glu:EndSurface (POINTER GLUNURBS))</procedure>
+<procedure>(glu:EndTrim (POINTER GLUNURBS))</procedure>
+<procedure>(glu:ErrorString UNSIGNED-INTEGER) -> C-STRING</procedure>
+<procedure>(glu:GetNurbsProperty (POINTER GLUNURBS) UNSIGNED-INTEGER F32VECTOR)</procedure>
+<procedure>(glu:GetString UNSIGNED-INTEGER) -> C-STRING</procedure>
+<procedure>(glu:GetTessProperty (POINTER GLUTESSELATOR) UNSIGNED-INTEGER F64VECTOR)</procedure>
+<procedure>(glu:LoadSamplingMatrices (POINTER GLUNURBS) F32VECTOR F32VECTOR S32VECTOR)</procedure>
+<procedure>(glu:LookAt DOUBLE DOUBLE DOUBLE DOUBLE DOUBLE DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(glu:NewNurbsRenderer) -> (POINTER GLUNURBS)</procedure>
+<procedure>(glu:NewQuadric) -> (POINTER GLUQUADRIC)</procedure>
+<procedure>(glu:NewTess) -> (POINTER GLUTESSELATOR)</procedure>
+<procedure>(glu:NextContour (POINTER GLUTESSELATOR) UNSIGNED-INTEGER)</procedure>
+<procedure>(glu:NurbsCallback (POINTER GLUNURBS) UNSIGNED-INTEGER PROCEDURE)</procedure>
+<procedure>(glu:NurbsCallbackData (POINTER GLUNURBS) (POINTER VOID))</procedure>
+<procedure>(glu:NurbsCallbackDataEXT (POINTER GLUNURBS) (POINTER VOID))</procedure>
+<procedure>(glu:NurbsCurve (POINTER GLUNURBS) INTEGER F32VECTOR INTEGER F32VECTOR INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(glu:NurbsProperty (POINTER GLUNURBS) UNSIGNED-INTEGER FLOAT)</procedure>
+<procedure>(glu:NurbsSurface (POINTER GLUNURBS) INTEGER F32VECTOR INTEGER F32VECTOR INTEGER INTEGER F32VECTOR INTEGER INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(glu:Ortho2D DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(glu:PartialDisk (POINTER GLUQUADRIC) DOUBLE DOUBLE INTEGER INTEGER DOUBLE DOUBLE)</procedure>
+<procedure>(glu:Perspective DOUBLE DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(glu:PickMatrix DOUBLE DOUBLE DOUBLE DOUBLE S32VECTOR)</procedure>
+<procedure>(glu:Project DOUBLE DOUBLE DOUBLE F64VECTOR F64VECTOR S32VECTOR F64VECTOR F64VECTOR F64VECTOR) -> INTEGER</procedure>
+<procedure>(glu:PwlCurve (POINTER GLUNURBS) INTEGER F32VECTOR INTEGER UNSIGNED-INTEGER)</procedure>
+<procedure>(glu:QuadricCallback (POINTER GLUQUADRIC) UNSIGNED-INTEGER PROCEDURE)</procedure>
+<procedure>(glu:QuadricDrawStyle (POINTER GLUQUADRIC) UNSIGNED-INTEGER)</procedure>
+<procedure>(glu:QuadricNormals (POINTER GLUQUADRIC) UNSIGNED-INTEGER)</procedure>
+<procedure>(glu:QuadricOrientation (POINTER GLUQUADRIC) UNSIGNED-INTEGER)</procedure>
+<procedure>(glu:QuadricTexture (POINTER GLUQUADRIC) UNSIGNED-CHAR)</procedure>
+<procedure>(glu:ScaleImage UNSIGNED-INTEGER INTEGER INTEGER UNSIGNED-INTEGER (POINTER VOID) INTEGER INTEGER UNSIGNED-INTEGER (POINTER VOID)) -> INTEGER</procedure>
+<procedure>(glu:Sphere (POINTER GLUQUADRIC) DOUBLE INTEGER INTEGER)</procedure>
+<procedure>(glu:TessBeginContour (POINTER GLUTESSELATOR))</procedure>
+<procedure>(glu:TessBeginPolygon (POINTER GLUTESSELATOR) (POINTER VOID))</procedure>
+<procedure>(glu:TessCallback (POINTER GLUTESSELATOR) UNSIGNED-INTEGER (FUNCTION VOID ()))</procedure>
+<procedure>(glu:TessEndContour (POINTER GLUTESSELATOR))</procedure>
+<procedure>(glu:TessEndPolygon (POINTER GLUTESSELATOR))</procedure>
+<procedure>(glu:TessNormal (POINTER GLUTESSELATOR) DOUBLE DOUBLE DOUBLE)</procedure>
+<procedure>(glu:TessProperty (POINTER GLUTESSELATOR) UNSIGNED-INTEGER DOUBLE)</procedure>
+<procedure>(glu:TessVertex (POINTER GLUTESSELATOR) F64VECTOR (POINTER VOID))</procedure>
+<procedure>(glu:UnProject DOUBLE DOUBLE DOUBLE F64VECTOR F64VECTOR S32VECTOR F64VECTOR F64VECTOR F64VECTOR) -> INTEGER</procedure>
+<procedure>(glu:UnProject4 DOUBLE DOUBLE DOUBLE DOUBLE F64VECTOR F64VECTOR S32VECTOR DOUBLE DOUBLE F64VECTOR F64VECTOR F64VECTOR F64VECTOR) -> INTEGER</procedure>
+
+Constants and procedure of the OpenGL utility library.
+
+'''Note:''' Some OpenGL functions accept pointers to buffers of
+various sizes (for example {{gl:CallLists}}). To convert a byte- or
+SRFI-4 number-vector to a pointer that can be passed to the function,
+use {{location}} or {{make-locative}}. See the Chicken manual for more
+information.
+
+=== Example
+
+An SDL based version of the well-known "gears" example can be found
+in the file {{sdl-gears.scm}} in the egg release.
+
+=== Changelog
+
+* 1.16 Removed use of {{___callback}}
+* 1.15 Removed .svn directory from wrapped egg [reported by Brandon Van Every]
+* 1.14 Fixed bug in .setup script [Thanks to Brandon van Every]
+* 1.13 Moved GLUT functionality into a separate egg ([[glut]])
+* 1.12 Adapted to externalized {{easyffi}} extension
+* 1.11 Added Cygwin specific patches by Dominique Boucher
+* 1.10 Should now properly build on Mac OS X
+* 1.9 Supports now OpenGL 1.2+ functions, ported to Windows [Thanks to Ashley Bone]
+* 1.8 Henrik Tramberend kindly added support for Mac OS X
+* 1.7 Fixed definition of {{GLU_TESS_MAX_COORD}}
+* 1.6 Adapted to new setup scheme.
+* 1.5 Peter Wang contributed several missing definitions.
+* 1.4 Added support for the new {{byte}} and {{unsigned-byte}} types.
+* 1.3 Added {{-lXmu}} to link-command for {{(opengl glut)}} extension [Thanks to Matthias Heiler]
+* 1.2 Added various missing definitions, character-drawing procedures accept chars instead of integers, callbacks work for multiple windows.
+* 1.1 Fixed bug in name-substitution declarations [Thanks to Daniel B. Faken]
+* 1.0 Initial release
+
+=== License
+
+  Copyright (c) 2004-2005, Felix L. Winkelmann
+  All rights reserved.
+  
+  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following
+  conditions are met:
+  
+    Redistributions of source code must retain the above copyright notice, this list of conditions and the following
+      disclaimer. 
+    Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following
+      disclaimer in the documentation and/or other materials provided with the distribution. 
+    Neither the name of the author nor the names of its contributors may be used to endorse or promote
+      products derived from this software without specific prior written permission. 
+  
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS
+  OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+  AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR
+  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+  SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.

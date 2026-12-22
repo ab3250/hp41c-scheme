@@ -1,0 +1,21 @@
+;;;; chui-sdl2.egg -*- Scheme -*-
+;
+; source: https://chiselapp.com/user/kiatoa/repository/mattsgui
+
+((version "0.1")
+ (author "Matt Welland")
+ (maintainer "Matt Welland")
+ (license "BSD")
+ (category ui)
+ (dependencies srfi-1 srfi-18 srfi-69 regex matchable typed-records sdl2 sdl2-ttf sdl2-image chui cairo)
+ ; (test-dependencies test)
+ (components
+   (extension chui-sdl2
+   (csc-options "-C" "-I/usr/include/cairo"
+                "-C" "-I/usr/include/pixman-1"
+                "-C" "-I/usr/include/freetype2"
+                "-C" "-I/usr/include/libpng16"
+                "-L" "-lcairo"))
+   (data documentation
+     (files "DejaVuSans.ttf"))
+))

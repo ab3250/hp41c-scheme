@@ -1,0 +1,40 @@
+;;; crypt.egg -*- Scheme -*-
+
+((synopsis "Secure password hashing through the Unix crypt() function")
+ (category crypt)
+ (author "Peter Bex, with code from many people")
+ (version 1.0)
+ (license "Public Domain")
+ (test-dependencies test)
+ (build-dependencies compile-file)
+ (components (extension crypt
+                        (custom-build "build-crypt.sh")
+                        (source-dependencies "crypt.scm"
+                                             "build-crypt.scm"
+                                             
+                                             "implementations/DES/crypt.scm"
+                                             "implementations/DES/crypt_des.c"
+                                             "implementations/DES/crypt-extended.scm"
+                                             "implementations/DES/gensalt.scm"
+                                             "implementations/DES/gensalt-extended.scm"
+                                             "implementations/DES/deskey.c"
+                                             "implementations/DES/dessp.c"
+
+                                             "implementations/MD5/crypt.scm"
+                                             "implementations/MD5/crypt_md5.c"
+                                             "implementations/MD5/gensalt.scm"
+
+                                             "implementations/SHA-2/crypt-sha256.scm"
+                                             "implementations/SHA-2/crypt-sha512.scm"
+                                             "implementations/SHA-2/gensalt-sha256.scm"
+                                             "implementations/SHA-2/gensalt-sha512.scm"
+                                             "implementations/SHA-2/sha256crypt.c"
+                                             "implementations/SHA-2/sha512crypt.c"
+
+                                             "implementations/blowfish/common_blowfish.c"
+                                             "implementations/blowfish/crypt.scm"
+                                             "implementations/blowfish/crypt_blowfish.c"
+                                             "implementations/blowfish/gensalt.scm"
+                                             "implementations/blowfish/gensalt_blowfish.c"
+
+                                             "implementations/native/crypt.scm"))))

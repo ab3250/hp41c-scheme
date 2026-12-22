@@ -1,0 +1,6 @@
+;; -*- scheme -*-
+((author "Kristian Lein-Mathisen")
+ (license "BSD")
+ (test-depends test base64)
+ (depends tweetnacl matchable gochan base64 message-digest sha2)
+ (category net))

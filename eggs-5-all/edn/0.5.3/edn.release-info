@@ -1,0 +1,4 @@
+(repo git "https:///gitea.lyrion.ch/zilti/edn.git")
+(uri targz "https://gitea.lyrion.ch/zilti/edn/archive/{egg-release}.tar.gz")
+(release "0.5.3") ;; Replaced Hahn with Chalk
+(release "0.5.2") ;; Update for Chicken 5

@@ -1,0 +1,13 @@
+;;; -*- scheme -*-
+
+((author "Daniel Ziltener")
+ (synopsis "EDN data reader/writer.")
+ (category parsing)
+ (license "BSD")
+ (version "1.0")
+ (dependencies r7rs srfi-69 srfi-1 chalk)
+ (test-dependencies r7rs srfi-64 chalk)
+ (components (extension edn
+			(modules edn)
+			(csc-options "-X" "r7rs" "-R" "r7rs" "-X" "chalk")
+			)))

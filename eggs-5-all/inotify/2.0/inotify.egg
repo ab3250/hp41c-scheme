@@ -1,0 +1,15 @@
+((synopsis "Bindings to inotify")
+ (author "Vasilij Schneidermann")
+ (license "MIT")
+ (category io)
+ (dependencies miscmacros queues srfi-18 srfi-69)
+ (test-dependencies test srfi-1)
+ (platform linux)
+ (component-options (csc-options "-O3" "-d1"))
+ (components (extension inotify-lolevel
+                        (source "inotify-lolevel-module.scm")
+                        (source-dependencies "inotify-lolevel.scm"))
+             (extension inotify
+                        (source "inotify-module.scm")
+                        (source-dependencies "inotify.scm")
+                        (component-dependencies inotify-lolevel))))

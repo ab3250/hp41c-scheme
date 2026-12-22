@@ -1,0 +1,16 @@
+;;; -*- scheme -*-
+
+((egg "chickadee.egg")
+ (synopsis "chicken-doc web server")
+ (author "Jim Ursetto")
+ (category doc-tools)
+ (license "BSD")
+ (doc-from-wiki)
+ (needs matchable uri-common intarweb
+        (uri-generic 2.46)
+        simple-sha1
+        (spiffy 4.8) spiffy-request-vars
+        sxml-transforms
+        (chicken-doc 0.6.0)
+        (chicken-doc-admin 0.5.0) 
+        (chicken-doc-html 0.3.0)))

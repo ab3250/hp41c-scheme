@@ -1,0 +1,13 @@
+((author "Daphne Preston-Kendal, John Cowan, & Wolfgang Corcoran-Mathe")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (synopsis "SRFI-207: String-notated bytevectors")
+ (version "1.0")
+ (category data)
+ (dependencies srfi-1 srfi-13 srfi-151 r7rs)
+ (test-dependencies srfi-1 test)
+ (license "MIT")
+ (components
+  (extension
+   srfi-207
+   (types-file)
+   (csc-options "-X" "srfi-207" "-O3" "-d1"))))

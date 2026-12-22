@@ -1,0 +1,2 @@
+@echo off
+"%CHICKEN_CSC%" -O2 -d0 -C -DX_DISPLAY_MISSING -C "%CFLAGS%" -L "%LDFLAGS%" %*

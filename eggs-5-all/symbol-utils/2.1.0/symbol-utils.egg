@@ -1,0 +1,26 @@
+;;;; symbol-utils.meta  -*- Scheme -*-
+;;;; Kon Lovett, Mar '20
+;;;; Kon Lovett, Jul '18
+
+((synopsis "symbol-utils")
+ (version "2.1.0")
+ (category data)
+ (author "[[kon lovett]]")
+ (license "BSD")
+ (dependencies
+	(check-errors "3.0.0"))
+ (test-dependencies test)
+ (components
+  (extension symbol-lolevel-utils
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks" "-no-bound-checks") )
+  (extension symbol-name-utils
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks" "-no-bound-checks") )
+  (extension symbol-value-utils
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks" "-no-bound-checks") )
+  (extension symbol-utils
+    (types-file)
+    (component-dependencies symbol-lolevel-utils symbol-name-utils symbol-value-utils)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks" "-no-bound-checks") ) ) )

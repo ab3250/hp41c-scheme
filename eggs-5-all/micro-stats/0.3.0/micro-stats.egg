@@ -1,0 +1,16 @@
+((synopsis "Easily create micro-stats")
+ (version "0.3.0")
+ (author "David Krentzlin")
+ (maintainer "Kon Lovett")
+ (category math)
+ (license "GPLv3")
+ (dependencies srfi-1 sequences (sequences-utils "0.5.0"))
+ (test-dependencies test test-utils)
+ (components
+  (extension micro-stats
+    (types-file)
+    (csc-options
+      "-O3" "-d1"
+      "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") ) ) )

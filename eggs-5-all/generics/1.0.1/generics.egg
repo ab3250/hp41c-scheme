@@ -1,0 +1,13 @@
+((synopsis "an implementation of generic procedures")
+ (category lang-exts)
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (dependencies simple-cells)
+ (author "Juergen Lorenz")
+ (version "1.0.1")
+ (components
+   (extension generics
+     ;(csc-options "-d0" "-O3") ;fails with method-tree-show
+     (csc-options "-d1" "-O3")
+     (modules generic-helpers generics))))
+

@@ -1,0 +1,8 @@
+;; -*- Scheme -*-
+
+((synopsis "Multidimensional arrays")
+ (category data)
+ (author "Jussi Piitulainen")
+ (maintainer "Ivan Raikov")
+ (license "SRFI")
+ (components (extension srfi-25)))

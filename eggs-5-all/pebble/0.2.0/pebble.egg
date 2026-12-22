@@ -1,0 +1,22 @@
+((synopsis "Simple static site generator")
+ (author "Diego A. Mundo")
+ (license "AGPL-3.0-only")
+ (category web)
+ (dependencies lowdown
+               html-parser
+               getopt-long
+               srfi-18
+               srfi-1
+               r7rs)
+ (components
+  (program pebble
+           (cond-expand
+             (pebble-static
+              (cond-expand
+                ((or android macosx)
+                 (csc-options -static -strip))
+                (else (csc-options
+                       -static
+                       -strip
+                       -C -static -L -static))))
+             (else)))))

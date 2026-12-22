@@ -1,0 +1,7 @@
+((synopsis "widgets example")
+ (author "Vasilij Schneidermann")
+ (license "zlib")
+ (category ui)
+ (dependencies kiwi sdl2)
+ (components (program widgets
+                      (csc-options "-m" "example"))))

@@ -1,0 +1,11 @@
+<h1><tt>mpxml-read</tt></h1>
+
+Reads XML documents from standard input and converts them to sexprs
+using sxml, which are written to standard output.
+
+<h2>Example</h2>
+
+<pre>echo '&lt;?xml version="1.1" charset="utf-8"?>&lt;a href="http://www.snell-pym.org.uk/">&amp;lt;Snell-Pym<!-- comment -->&amp;gt;&lt;/a>' | mpxml-read
+(*TOP* (*PI* xml "version=\"1.1\" charset=\"utf-8\"") (a (@ (href
+"http://www.snell-pym.org.uk/")) "<Snell-Pym>"))
+</pre>

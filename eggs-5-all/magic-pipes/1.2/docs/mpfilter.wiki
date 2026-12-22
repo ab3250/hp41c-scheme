@@ -1,0 +1,13 @@
+<h1><tt>mpfilter <i>predicate-expr</i></h1>
+
+Read s-expressions from standard input, applies the procedure-expr to
+them, and writes the s-expressions to standard output if the predicate
+returned a true value. The predicate may write to standard error, but
+standard input and output are inaccessible.
+
+<h2>Examples</h2>
+
+<pre>$ echo "1 2 3 4 5 6" | mpfilter 'even?'
+2
+4
+6</pre>

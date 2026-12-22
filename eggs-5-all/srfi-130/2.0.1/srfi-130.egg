@@ -1,0 +1,13 @@
+((author "Wolfgang Corcoran-Mathe")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (synopsis "SRFI-130: Cursor-based string library")
+ (category data)
+ (version "2.0.1")
+ (dependencies srfi-1 srfi-13 typed-records utf8)
+ (test-dependencies srfi-1 test test-generative)
+ (license "MIT")
+ (components
+  (extension
+   srfi-130
+   (csc-options "-O3" "-d1")
+   (types-file))))

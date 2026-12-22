@@ -1,0 +1,9 @@
+((author "Meowster")
+ (synopsis "Bindings for raylib: A simple and easy-to-use library to enjoy videogames programming")
+ (version "1.2.0")
+ (license "MIT")
+ (category graphics)
+ (dependencies foreigners)
+ (components
+   (extension raylib
+     (custom-build "build.sh"))))

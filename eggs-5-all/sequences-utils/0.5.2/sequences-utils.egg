@@ -1,0 +1,39 @@
+((synopsis "(More) Generic sequence operators")
+ (version "0.5.2")
+ (author "Kon Lovett")
+ (category data)
+ (license "BSD")
+ (dependencies srfi-1 srfi-69 sequences)
+ (test-dependencies srfi-1 test test-utils)
+ (components
+  (extension sequences.utils
+    (types-file)
+    (component-dependencies sequences.utils.misc sequences.utils.sort sequences.utils.sample)
+    (csc-options
+      "-O3" "-d1"
+      "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") )
+  (extension sequences.utils.misc
+    (types-file)
+    (csc-options
+      "-O3" "-d1"
+      "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") )
+  (extension sequences.utils.sort
+    (types-file)
+    (component-dependencies sequences.utils.misc)
+    (csc-options
+      "-O3" "-d1"
+      "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") )
+  (extension sequences.utils.sample
+    (types-file)
+    (component-dependencies sequences.utils.misc sequences.utils.sort)
+    (csc-options
+      "-O3" "-d1"
+      "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") ) ) )

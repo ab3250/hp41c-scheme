@@ -1,0 +1,8 @@
+;;; -*- Scheme -*-
+
+;;; This file is used by the CHICKEN 5 extension which caches eggs in
+;;; egg servers (henrietta-cache)
+
+(repo git "git://github.com/lassik/scheme-{egg-name}.git")
+(uri targz "https://github.com/lassik/scheme-{egg-name}/tarball/{egg-release}")
+(release "0.1")

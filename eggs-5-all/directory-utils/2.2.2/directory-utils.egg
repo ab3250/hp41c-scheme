@@ -1,0 +1,14 @@
+;;;; directory-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "directory-utils")
+ (version "2.2.2")
+ (category io)
+ (author "[[kon lovett]]")
+ (license "BSD")
+ (dependencies srfi-1 srfi-13 miscmacros moremacros list-utils stack check-errors)
+ (test-dependencies test)
+ (components
+  (extension directory-utils
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") ) ) )

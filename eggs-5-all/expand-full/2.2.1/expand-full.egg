@@ -1,0 +1,14 @@
+;;;; expand-full.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Full macro expansion")
+ (version "2.2.1")
+ (category misc)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-1 test-utils)
+ (test-dependencies test)
+ (components
+  (extension expand-full
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") ) ) )

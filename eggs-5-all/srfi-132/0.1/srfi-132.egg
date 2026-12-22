@@ -1,0 +1,15 @@
+;;; srfi-132.egg -*- Scheme -*- vim: ft=scheme:
+
+((author "John Cowan (based on SRFI 32 by Olin Shivers)")
+ (maintainer "Sergey Goldgaber")
+ (synopsis "SRFI-132: Sort Libraries")
+ (version "0.1")
+ (category data)
+ (dependencies r7rs srfi-27)
+ (test-dependencies test)
+ (license "BSD")
+ (components
+  (extension srfi-132-sorting)
+  (extension srfi-132
+             (component-dependencies srfi-132-sorting))))
+

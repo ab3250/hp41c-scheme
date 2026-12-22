@@ -1,0 +1,2 @@
+(uri targz "https://codeload.github.com/schematra/chicken-orm-egg/tar.gz/refs/tags/v{egg-release}")
+(release "0.0.13")

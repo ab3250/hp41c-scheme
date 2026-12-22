@@ -1,0 +1,23 @@
+<h1><nowiki><tt>mpcsv-write [-R <i>record-sep-char</i>] [-T|-D <i>field-sep-char</i>] [-q|-Q <i>field-quote-char</i>] [-c|-C <i>char-quote-char</i>]</tt></nowiki></h1>
+
+Reads sexprs from standard input, which must be lists, and writes them to
+standard output as comma-separted-values values terminated by a newline. If
+<tt>-T</tt> is specified, then it writes out tab-separated values instead. If
+<tt>-D</tt> is specified, an arbitrary field seaprator is used.
+
+If <tt>-R</tt> is specified, then the record terminator can be overridden from
+newline to any character.
+
+If a field contains record or field separators, or any backslash or quote characters, then the field will be written enclosed in quote (<tt>"</tt>) characters. If <tt>-Q</tt> is specified, than an arbitrary character can be used instead of <tt>"</tt>.
+
+Any backslash or quote characters within the field will be prefixed with a backslash (<tt>\</tt>). If <tt>-C</tt> is specified, then an arbitrary character can be used instead of <tt>\</tt>.
+
+If <tt>-q</tt> is specified, field quoting is disabled. Any record terminator, field separator, or backslash characters in field values will be prefixed with backslash (or character specified with <tt>-C</tt>).
+
+If <tt>-c</tt> is specified, then character prefix quoting is disabled. Any quote characters within fields will be doubled, so <tt>Hello "world"</tt> is written as <tt>"Hello ""world"""</tt>.
+
+You can't specify both <tt>-q</tt> and <tt>-c</tt>.
+
+<h2>Examples</h2>
+
+<pre>mpcsv-read < test.csv | mpmap reverse | mpcsv-write > out.csv</pre>

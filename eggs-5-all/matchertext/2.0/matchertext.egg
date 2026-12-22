@@ -1,0 +1,14 @@
+((version "2.0")
+ (synopsis "Reader extension for embedding matchertext as string literals.")
+ (author "Hernán Ibarra Mejia")
+ (category lang-exts)
+ (license "GPLv3")
+ (test-dependencies (test "1.2"))
+ (component-options (csc-options "-O5" "-d1" "-strict-types"))
+ (components
+   (extension matchertext
+              (types-file)
+              (source-dependencies "char-names.scm")
+              (csc-options "-X" "char-names.scm"))))
+
+;; vim: set ft=scheme: ;;

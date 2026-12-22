@@ -1,0 +1,4 @@
+(repo git "git://upyum.com/live-define")
+(uri targz "http://www.upyum.com/cgit.cgi/{egg-name}/snapshot/{egg-name}-{egg-release}.tar.gz")
+(release "1.0")
+(release "1.1")

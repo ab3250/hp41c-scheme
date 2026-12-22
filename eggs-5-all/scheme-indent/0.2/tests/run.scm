@@ -1,0 +1,5 @@
+(import (chicken process))
+(assert (zero? (system "../scheme-indent <test.in >test.out")))
+(assert (zero? (system "diff test1.expected test.out")))
+(assert (zero? (system "../scheme-indent -I module -1 -ld <test.in >test.out")))
+(assert (zero? (system "diff test2.expected test.out")))

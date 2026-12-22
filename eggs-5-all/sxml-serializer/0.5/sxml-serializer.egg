@@ -1,0 +1,11 @@
+;; -*- scheme -*-
+
+((synopsis "Serialize SXML to XML and HTML")
+ (author "Dmitry Lizorkin")  ;; port by Jim Ursetto
+ (license "BSD")             ;; Dmitry's code is PD
+ (category xml)
+ (dependencies srfi-1 srfi-13)
+ ;; CVS version 1.7 Fri Nov 7 08:36:28 2008 UTC
+ (components (extension sxml-serializer
+                        (source-dependencies "serializer.scm")
+                        (csc-options "-O3" "-d0"))))

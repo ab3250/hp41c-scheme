@@ -1,0 +1,7 @@
+(module nrepl (nrepl nrepl-loop nrepl-prompt)
+(import (scheme)
+	(chicken base)
+	(chicken condition)
+	(chicken process-context))
+(include "nrepl.scm")
+)

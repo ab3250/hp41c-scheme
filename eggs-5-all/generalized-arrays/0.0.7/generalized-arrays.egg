@@ -1,0 +1,29 @@
+;; -*- Hen -*-
+
+((synopsis "An implementation providing generalized arrays and storage classes for CHICKEN Scheme.")
+ (version "0.0.7")
+ (license "BSD3")
+ (category data)
+ (dependencies check-errors matchable srfi-133 typed-records)
+ (test-dependencies test)
+ (author "Jeremy Steward")
+ (license "BSD")
+ (components
+  (extension
+   storage-classes
+   (types-file)
+   (csc-options "-O3" "-d0"))
+
+  (extension
+   generalized-arrays-lowlevel
+   (component-dependencies storage-classes)
+   (types-file)
+   (csc-options "-O4" "-d0"))
+
+  (extension
+   generalized-arrays
+   (modules storage-classes generalized-arrays)
+   (component-dependencies storage-classes generalized-arrays-lowlevel)
+   (types-file)
+   (csc-options "-O3" "-d0"))
+   ))

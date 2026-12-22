@@ -1,0 +1,7 @@
+((synopsis "image viewer example")
+ (author "Vasilij Schneidermann")
+ (license "zlib")
+ (category ui)
+ (dependencies srfi-1 kiwi sdl2 sdl2-image)
+ (components (program image-viewer
+                      (csc-options "-m" "example"))))

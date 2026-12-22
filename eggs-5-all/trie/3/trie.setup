@@ -1,0 +1,7 @@
+(compile -d0 -O3 -J -s trie.scm)
+(compile -d0 -O3 -s trie.import.scm)
+
+(install-extension
+ 'trie
+ '("trie.so" "trie.import.so")
+ '((version "0.0.1")))

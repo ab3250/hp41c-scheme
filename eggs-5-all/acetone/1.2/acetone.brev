@@ -1,0 +1,33 @@
+;; © 2023 Idiomdrottning, BSD-1, see COPYING for details
+
+(define ((e proc) token)
+  (receive vals (proc token)
+    (if (equal? (list (void)) vals) '() vals)))
+
+(define (group hd '()) (list (reverse hd)))
+
+(define (group hd (val . tl))
+  (group (cons val hd) tl))
+
+(define (group hd (#:close . tl))
+  (cons (reverse hd) tl))
+
+(define (group hd (#:open . (= (c group '()) (val . tl))))
+  (group (cons val hd) tl))
+
+(define (terminate hd '()) (reverse hd))
+
+(define (terminate hd (val . tl))
+  (terminate (cons ((?-> list? (c terminate '())) val) hd) tl))
+
+(define (terminate hd (#:close . tl))
+  (terminate (list (reverse hd)) tl))
+
+(define (terminate hd (#:open . tl))
+  (terminate hd (terminate '() tl)))
+
+(define-curry (parse proc tokens)
+  (aif-with-result
+   (= 1 (length (save (group '() (append-map (e proc) tokens)))))
+   (car it)
+   (terminate '() it)))

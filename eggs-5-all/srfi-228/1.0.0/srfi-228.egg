@@ -1,0 +1,12 @@
+((author "Daphne Preston-Kendal")
+ (maintainer "Peter McGoron")
+ (version "1.0.0")
+ (synopsis "Composing Comparators")
+ (category data)
+ (license "MIT")
+ (dependencies r7rs srfi-1 srfi-128 srfi-151)
+ (test-dependencies r7rs test srfi-1 srfi-128 srfi-132)
+ (components (extension srfi-228
+               (source "srfi/228.sld")
+               (source-dependencies "srfi/srfi-228.scm")
+               (csc-options "-R" "r7rs" "-X" "r7rs"))))

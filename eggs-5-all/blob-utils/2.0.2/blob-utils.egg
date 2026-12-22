@@ -1,0 +1,25 @@
+;;;; blob-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Blob Utilities")
+ (category data)
+ (author "Kon Lovett")
+ (license "BSD")
+ (version "2.0.2")
+ (dependencies string-utils check-errors)
+ (test-dependencies test)
+ (components
+  (extension blob-set-int
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-argc-checks" "-no-bound-checks") )
+  (extension pack-integer
+    (types-file)
+    (component-dependencies blob-set-int)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension blob-hexadecimal
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension blob-utils
+    (types-file)
+    (component-dependencies blob-hexadecimal blob-set-int)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") ) ) )

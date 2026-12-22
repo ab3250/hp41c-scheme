@@ -1,0 +1,12 @@
+(compile -s -O3 -d0 clojurian-syntax.scm -J)
+(compile -s -O3 -d0 clojurian-syntax.import.scm)
+
+(compile -s -O3 -d0 clojurian-atom.scm -J)
+(compile -s -O3 -d0 clojurian-atom.import.scm)
+
+(install-extension
+ 'clojurian
+ '("clojurian-syntax.so"
+   "clojurian-syntax.import.so"
+   "clojurian-atom.so"
+   "clojurian-atom.import.so"))

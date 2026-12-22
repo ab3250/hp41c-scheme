@@ -1,0 +1,15 @@
+((synopsis "Bindings for the sr.ht REST API")
+ (author "Evan Hanson")
+ (license "BSD")
+ (category web)
+ (build-dependencies module-declarations)
+ (dependencies http-client intarweb medea)
+ (test-dependencies)
+ (component-options
+  (csc-options "-X" "module-declarations"))
+ (components
+  (extension topham (types-file))
+  (extension topham.builds (types-file) (component-dependencies topham))
+  (extension topham.lists (types-file) (component-dependencies topham))
+  (extension topham.meta (types-file) (component-dependencies topham))
+  (extension topham.paste (types-file) (component-dependencies topham))))

@@ -1,0 +1,10 @@
+;;; json.meta -*- Scheme -*-
+
+((synopsis "A JSON library")
+ (dependencies packrat srfi-1 srfi-69)
+ (category parsing)
+ (license "MIT")
+ (author "Tony Garnock-Jones")
+ (component-options
+  (csc-options "-O2" "-d0"))
+ (components (extension json)))

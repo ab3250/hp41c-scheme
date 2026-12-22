@@ -1,0 +1,7 @@
+(compile exif.scm -J -s -lexif -I/usr/local/include -L/usr/local/lib)
+(compile -s exif.import.scm)
+
+(install-extension
+ 'exif
+ '("exif.so" "exif.import.so")
+ '((version "1.0")))

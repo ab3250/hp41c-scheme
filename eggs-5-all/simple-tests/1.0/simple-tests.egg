@@ -1,0 +1,8 @@
+;;;; simple-tests.egg -*- Scheme -*-
+
+((synopsis "Some simple testing routines")
+ (category testing)
+ (license "BSD")
+ (version "1.0")
+ (author "Juergen Lorenz")
+ (components (extension simple-tests)))

@@ -1,0 +1,16 @@
+((synopsis "easily create micro-stats")
+ (version "0.0.1")
+ (author "David Krentzlin")
+ (maintainer "[[kon lovett]]")
+ (category data)
+ (license "GPLv3")
+ (dependencies sequences)
+ (test-dependencies test)
+ (components
+  (extension seq-utils
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension micro-stats
+    (types-file)
+    (component-dependencies seq-utils)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") ) ) )

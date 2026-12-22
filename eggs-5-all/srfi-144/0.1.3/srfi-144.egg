@@ -1,0 +1,21 @@
+;;; srfi-143.egg -*- Scheme -*- vim: ft=scheme:
+
+((author "John Cowan")
+ (maintainer "Diego A. Mundo")
+ (synopsis "SRFI 144: Flonums")
+ (version "0.1.3")
+ (category math)
+ (dependencies r7rs)
+ (test-dependencies test)
+ (license "MIT")
+ (component-options
+  (csc-options -X r7rs -R r7rs -O3 -C "-O3 -std=c11"))
+ (components (extension srfi-144
+                        (source "144.sld")
+                        (source-dependencies
+                         "144.body0.scm"
+                         "144.body.scm"
+                         "144.constants.scm"
+                         "144.ffi.scm"
+                         "144.r6rs.scm"
+                         "144.special.scm"))))

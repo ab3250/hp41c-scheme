@@ -1,0 +1,15 @@
+;;; md5.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Computes MD5 (RFC1321) checksums")
+ (version "4.0.1")
+ (category crypt)
+ (author "Colin Plumb, packaged for Chicken by Peter Bex, C5 by [[Kon Lovett|kon lovett]]")
+ (license "Public Domain")
+ (dependencies (message-digest-primitive "4.1.0"))
+ (test-dependencies test message-digest-utils message-digest-type)
+ (components
+  (extension md5
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1") ) ) )

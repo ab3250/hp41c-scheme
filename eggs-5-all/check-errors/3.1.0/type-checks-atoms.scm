@@ -1,0 +1,21 @@
+;;;; type-checks-atoms.scm
+;;;; Kon Lovett, Jun '18
+
+(module type-checks-atoms ()
+
+(import (chicken module))			; for `export' & `reexport'
+
+(import type-checks-numbers)
+(reexport type-checks-numbers)
+
+(export
+  check-symbol
+  check-keyword
+  check-char
+  check-boolean)
+
+(import (chicken base))			; for `include'
+
+(include "type-checks-atoms.impl.scm")
+
+) ;module type-checks-atoms

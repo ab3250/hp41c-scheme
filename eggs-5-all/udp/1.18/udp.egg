@@ -1,0 +1,14 @@
+;;; udp.meta -*- Scheme -*-
+
+((synopsis "An interface to User Datagram Protocol sockets")
+ (category net)
+ (license "BSD")
+ (dependencies srfi-1 srfi-18)
+ (test-dependencies test)
+ (author "Category 5")
+ (maintainer "Ivan Raikov")
+ (version "1.18")
+ (components (extension udp
+                        (cond-expand
+                         (windows (csc-options "-O2" "-d1" "-L" "-lws2_32"))
+                         (else (csc-options "-O2" "-d1"))))))

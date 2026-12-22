@@ -1,0 +1,12 @@
+((synopsis "Download files (such as web comic images) by recursing on XPath")
+ (category xml)
+ (license "GPLv3")
+ (author "Idiomdrottning")
+ (dependencies anaphora brev-separate
+	       define-options
+	       http-client html-parser mathh
+	       srfi-42 sxpath strse uri-generic)
+ (platform unix)
+ (components
+  (program comic-snarfer)))
+

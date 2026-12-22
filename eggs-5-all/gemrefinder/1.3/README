@@ -1,0 +1,33 @@
+# gemrefinder
+
+Usage:
+
+    gemrefinder -p gemini://your.own.domain/page-with-your-posts
+
+`gemrefinder` checks Gemini space for replies to your posts.
+
+The current version checks
+
+- Antenna
+- nytpu's comitium subscriptions
+- gmisub aggregate
+- CAPCOM
+- Nightfall City's Main Street, Dusk's End, and Writer's Lane
+
+It only checks titles of posts, and see if they start with "RE:
+something you've started a post title with".
+
+Your own posts are included, but you can pipe the output of
+gemrefinder through `grep -v` to get rid of those.
+
+You can install it with
+
+    chicken-install gemrefinder
+
+You also need to have [gmni] in your path.
+
+[gmni]: https://sr.ht/~sircmpwn/gmni/
+
+For source code (AGPL),
+
+    git clone https://idiomdrottning.org/gemrefinder

@@ -1,0 +1,6 @@
+((synopsis "Miscellaneous type system extensions")
+ (author "Evan Hanson")
+ (license "BSD")
+ (category lang-exts)
+ (dependencies matchable)
+ (components (extension type-extensions (modules))))

@@ -1,0 +1,9 @@
+;;;; henrietta-cache.meta -*- Scheme -*-
+
+((synopsis "Fetch and cache extensions from various sources for Henrietta to consume")
+ (category egg-tools)
+ (doc-from-wiki)
+ (author "Peter Bex")
+ (depends (http-client 0.4.2) matchable)
+ (license "BSD")
+ (files "henrietta-cache.meta" "henrietta-cache.release-info" "henrietta-cache.scm" "henrietta-cache.setup"))

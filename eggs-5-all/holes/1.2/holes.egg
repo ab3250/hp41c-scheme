@@ -1,0 +1,10 @@
+((synopsis
+   "partial expressions as procedures with named parameters")
+ (category lang-exts)
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (author "Juergen Lorenz")
+ (version "1.2")
+ (components (extension holes)))
+
+

@@ -1,0 +1,31 @@
+;;;; ripemd.egg  -*- Scheme -*-
+;;;; Kon Lovett, Sep '21
+;;;; Kon Lovett, Jul '18
+
+((synopsis "RIPE Message Digest")
+ (version "2.1.3")
+ (category crypt)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies (message-digest-primitive "4.1.0"))
+ (test-dependencies test test-utils
+                    srfi-13 message-digest-utils message-digest-primitive)
+ (components
+  (extension ripemd
+    (component-dependencies ripemd128-primitive ripemd160-primitive) )
+  (extension ripemd128-primitive
+    (types-file)
+    (component-dependencies ripemd128-api)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension ripemd128-api
+    (types-file)
+    (source-dependencies "rmd128.h" "rmd128.c")
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension ripemd160-primitive
+    (types-file)
+    (component-dependencies ripemd160-api)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension ripemd160-api
+    (types-file)
+    (source-dependencies "rmd160.h" "rmd160.c")
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") ) ) )

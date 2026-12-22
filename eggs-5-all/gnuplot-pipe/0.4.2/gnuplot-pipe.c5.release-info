@@ -1,0 +1,9 @@
+(repo git "https://gitlab.com/montanari/gnuplot-pipe.git")
+
+(uri targz "https://gitlab.com/montanari/gnuplot-pipe/-/archive/{egg-release}/gnuplot-pipe-{egg-release}.tar.gz")
+(release "0.4.2")
+
+:: Old Gitlab URI
+(uri files-list "https://gitlab.com/montanari/gnuplot-pipe/repository/archive.tar.gz?ref={egg-release}" old-gitlab-repo)
+(release "0.4.1" old-gitlab-repo)
+(release "0.4" old-gitlab-repo)

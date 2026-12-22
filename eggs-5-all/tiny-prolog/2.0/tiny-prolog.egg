@@ -1,0 +1,19 @@
+;;; -*- Scheme-*-
+
+((synopsis "Tiny PROLOG interpreter.")
+
+ (category logic)
+
+ (license "BSD")
+
+ (author "Nils M Holm")
+
+ (maintainer "Ivan Raikov")
+
+ (dependencies srfi-69)
+
+ (test-dependencies test)
+
+ (components (extension tiny-prolog))
+
+ )

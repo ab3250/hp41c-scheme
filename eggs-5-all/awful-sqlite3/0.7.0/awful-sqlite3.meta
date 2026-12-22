@@ -1,0 +1,9 @@
+;;; awful-sqlite3.meta -*- scheme -*-
+
+((egg "awful-sqlite3.egg")
+ (synopsis "Sqlite3 support for awful")
+ (author "Mario Domenech Goulart")
+ (license "BSD")
+ (category web)
+ (depends (awful "0.40.0") sqlite3)
+ (files "awful-sqlite3.scm" "awful-sqlite3.setup" "awful-sqlite3.release-info" "awful-sqlite3.meta"))

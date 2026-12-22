@@ -1,0 +1,15 @@
+((category lang-exts)
+ (license "MIT")
+ (author "David A. Wheeler"
+         "Alan Manuel K. Gloria"
+         "Diego A. Mundo")
+ (maintainer "Diego A. Mundo")
+ (synopsis "SRFI-105 - curly infix expressions")
+ (dependencies srfi-13 srfi-1 srfi-123)
+ (test-dependencies test)
+ (component-options
+  (csc-options "-O3"))
+ (components (extension srfi-105
+                        (source-dependencies "srfi-105-core.scm"))
+             (extension srfi-105.extra
+                        (component-dependencies srfi-105))))

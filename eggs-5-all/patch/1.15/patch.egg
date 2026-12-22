@@ -1,0 +1,10 @@
+;;;; -*- Hen -*-
+
+( (synopsis "Simple source patch utility")
+  (license "MIT")
+  (category data)
+  (dependencies srfi-1 regex)
+  (maintainer "Ivan Raikov")
+  (author "Tony Sidaway")
+  (components (extension patch))
+)

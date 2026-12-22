@@ -1,0 +1,11 @@
+;;; srfi-111.egg -*- Scheme -*- vim: ft=scheme:
+
+((synopsis "SRFI-111: Boxes")
+ (version "0.4")
+ (category data)
+ (license "MIT")
+ (author "John Cowan")
+ (maintainer "Kon Lovett")
+ (dependencies (box "3.5.0"))
+ (test-dependencies test)
+ (components (extension srfi-111)) )

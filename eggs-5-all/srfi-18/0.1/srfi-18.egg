@@ -1,0 +1,9 @@
+;;; srfi-18.egg -*- Scheme -*- vim: ft=scheme:
+
+((synopsis "SRFI-18 thread library")
+ (author "The CHICKEN Team")
+ (maintainer "The CHICKEN Team")
+ (category hell)
+ (license "BSD")
+ (test-dependencies compile-file)
+ (components (extension srfi-18 (types-file (predefined)))))

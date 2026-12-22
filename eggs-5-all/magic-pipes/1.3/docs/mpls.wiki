@@ -1,0 +1,22 @@
+<h1><nowiki><tt>mpls [-R|-r <i>filter-proc</i>] <i>path...</i></tt></nowiki></h1>
+
+Examines one or more paths (and, if recursion is enabled, also paths
+found within subdirectories amongst the paths) and outputs a dirent
+sexpr for each. If not paths are specified, then the contents of the
+current directory are used.
+
+If <tt>-R</tt> is specified, it recurses into all subdirectories.
+
+If <tt>-r</tt> is specified, then it recurses into subdirectories
+matching the filter procedure. This procedure is passed a dirent as
+its only argument.
+
+Please note that <tt>mpls</tt> takes its arguments literally -
+<tt>ls</tt> does all sorts of stuff about recursing one level into
+directories listed on the command line that <tt>mpls</tt> eschews.
+
+<h2>Examples</h2>
+
+<pre>mpls /etc/* | mpmap dirent-path</pre>
+<pre>mpls -R /etc | mpmap dirent-path</pre>
+<pre>mpls -R /etc | mpfilter dirent-symbolic-link\? | mpmap dirent-path</pre>

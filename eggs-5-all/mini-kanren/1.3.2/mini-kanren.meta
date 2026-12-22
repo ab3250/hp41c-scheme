@@ -1,0 +1,19 @@
+;; -*- Hen -*- vim: ft=scheme
+
+((egg "mini-kanren.egg")
+ (files "mini-kanren.scm"
+        "mk.scm"
+        "mk-extras.scm"
+        "mini-kanren.meta"
+        "mini-kanren.setup"
+        "mini-kanren.egg"
+        "LICENSE"
+        "README.md")
+
+ (license "MIT")
+ (category logic)
+ (author "William Byrd, Dan Friedman, Oleg Kiselyov")
+ (maintainer "Jeremy Steward")
+ (test-depends test)
+ (email "jeremy@thatgeoguy.ca")
+ (synopsis "Packages the canonical miniKanren implementation for CHICKEN Scheme."))

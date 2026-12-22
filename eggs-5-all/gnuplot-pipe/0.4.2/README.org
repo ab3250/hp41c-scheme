@@ -1,0 +1,27 @@
+A simple CHICKEN Scheme interface to Gnuplot
+
+*Maintainer:* Francesco Montanari <fmnt@fmnt.info>
+
+* Installation
+** Dependencies
+
+- [[https://www.call-cc.org/][CHICKEN Scheme 5]].
+- [[http://gnuplot.info/][Gnuplot]] (tested on version >= 4.6).
+
+** Installing from source
+
+Enter the source code folder and
+
+#+BEGIN_SRC shell
+chicken-install
+#+END_SRC
+
+* Documentation
+
+See the =gnuplot-pipe= egg [[https://wiki.call-cc.org/eggref/5/gnuplot-pipe][documentation page]].
+
+* Acknowledgments
+
+- Andy Bennett (testing).
+- megane (solution to compiler type-information database bug).
+- Sandra Snan (enable dates as values).

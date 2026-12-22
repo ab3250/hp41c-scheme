@@ -1,0 +1,8 @@
+((author "Sebastian Egner")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (synopsis "SRFI-78: Lightweight testing")
+ (version "0.5.2")
+ (category testing)
+ (dependencies srfi-42)
+ (license "MIT")
+ (components (extension srfi-78)))

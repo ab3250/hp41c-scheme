@@ -1,0 +1,92 @@
+<h1><nowiki><tt>mpsqlite [-m output] [-s] [-v] <i>db-path</i> <i>query</i></tt></nowiki></h1>
+
+Runs the provided <tt>query</tt> on the sqlite3 file at
+<tt>db-path</tt>. The query is interpreted in <a
+href="http://api.call-cc.org/doc/ssql">SSQL</a> syntax unless the -s
+flag is given, whereupon it's a raw SQL string.
+
+Each record in the result is output as an alist.
+
+If -v is specified, the raw SQL query is printed to standard error before execution.
+
+<h2>Examples</h2>
+
+<pre>mpsqlite test.sqlite '(select * (from foods))'</pre>
+=>
+<pre>((id . 1) (name . "Fish"))
+((id . 2) (name . "Potato"))
+((id . 3) (name . "Carrot"))</pre>
+
+<h1><nowiki><tt>mpsqlite -m input [-s] [-v] <i>db-path</i> <i>query</i></tt></nowiki></h1>
+
+For each input s-expression, runs the provided <tt>query</tt> on the
+sqlite3 file at <tt>db-path</tt>. The query is interpreted in <a
+href="http://api.call-cc.org/doc/ssql">SSQL</a> syntax unless the -s
+flag is given, whereupon it's a raw SQL string.
+
+Placeholders (<tt>?</tt>) in the query are replaced with corresponding
+elements from each input s-expression, which must be a list.
+
+The results of each query are output as a list of alists.
+
+If -v is specified, the raw SQL queries are output before execution.
+
+<h2>Examples</h2>
+
+<pre>echo '(1) (2)' | mpsqlite -m input test.sqlite '(delete (from foods) (where (= id ?)))'</pre>
+=>
+<pre>(
+)
+(
+)</pre>
+
+<pre>echo '(3) (4)' | mpsqlite -m input test.sqlite '(select * (from foods) (where (= id ?)))'</pre>
+=>
+<pre>(
+ ((id . 3) (name . "Carrot"))
+ ((id . 4) (name . "Cake"))
+)</pre>
+
+<h1><nowiki><tt>mpsqlite [-m insert|replace] [-v] <i>db-path</i> <i>table</i></tt></nowiki></h1>
+
+Inserts (or replaces) records into the given <tt>table</tt> on the
+sqlite3 file at <tt>db-path</tt>.
+
+Each record read from the input is an alist. In insert mode, they are
+converted into <tt>INSERT</tt> statements, which will fail on a
+primary-key collision; in replace mode, they are converted into
+<tt>REPLACE</tt> statements, which will overwrite the existing records
+on a primary-key collision.
+
+For each query executed, the rowid created/updated is output.
+
+If -v is specified, the raw SQL query is printed to standard error before execution.
+
+<h2>Examples</h2>
+
+<pre>echo '((id . 10) (name . "Pie")) ((id . 11) (name . "Egg"))' |
+    mpsqlite -m insert test.sqlite foods</pre>
+
+<h1><nowiki><tt>mpsqlite -m update [-v] <i>db-path</i> <i>table</i> <i>keys...</i></tt></nowiki></h1>
+
+Updates records in the given <tt>table</tt> on the sqlite3 file at
+<tt>db-path</tt>.
+
+Each record read from the input is an alist. They are converted into
+<tt>UPDATE</tt> statements; the columns listed in the <tt>keys...</tt>
+on the command line are converted into equality tests in the
+<tt>WHERE</tt> clause, while the other columns are put into the
+<tt>SET</tt> clause.
+
+For each query executed, the number of rows updated is output.
+
+If -v is specified, the raw SQL query is printed to standard error before execution.
+
+<h2>Examples</h2>
+
+<pre>echo '((id . 10) (name . "Pastie"))' |
+    mpsqlite -v -m update test.sqlite foods id</pre>
+=> (standard error)
+<pre>SQL: "UPDATE foods SET name = ? WHERE ((id = ?))" ("Pastie" 10)</pre>
+=> (standard output)
+<pre>1</pre>

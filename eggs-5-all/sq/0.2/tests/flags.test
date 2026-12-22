@@ -1,0 +1,20 @@
+$ ./sq -h
+>
+Usage: sq [-j] [-- <jq-args>] [<jq-expr>]
+
+$ ./sq --help
+>
+Usage: sq [-j] [-- <jq-args>] [<jq-expr>]
+
+$ ./sq --version
+> /^(\(egg\)|[0-9]+\.[0-9]+(-[0-9]+-[a-z0-9]+)?)$/
+
+$ ./sq -- -h
+> /jq - commandline JSON processor/
+
+$ ./sq -- --help
+> /See the manpage for more options/
+
+$ ./sq --not-a-real-flag
+>2 /jq: Unknown option --not-a-real-flag/
+>= 2

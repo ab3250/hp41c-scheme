@@ -1,0 +1,757 @@
+;; vim: syntax=scheme
+
+(
+
+(synopsis "A yaml parser based on libfyaml")
+(author "riku-ri")
+(maintainer "riku-ri")
+(category parsing)
+(license "MIT")
+(dependencies varg)
+(test-dependencies test)
+;(foreign-dependencies git)
+(platform (or linux unix))
+;((distribution-files)
+
+(components
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-accel.c (source git/github/pantoniou/libfyaml/src/lib/fy-accel.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-atom.c (source git/github/pantoniou/libfyaml/src/lib/fy-atom.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-composer.c (source git/github/pantoniou/libfyaml/src/lib/fy-composer.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-diag.c (source git/github/pantoniou/libfyaml/src/lib/fy-diag.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-doc.c (source git/github/pantoniou/libfyaml/src/lib/fy-doc.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-docbuilder.c (source git/github/pantoniou/libfyaml/src/lib/fy-docbuilder.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-docstate.c (source git/github/pantoniou/libfyaml/src/lib/fy-docstate.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-dump.c (source git/github/pantoniou/libfyaml/src/lib/fy-dump.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-emit.c (source git/github/pantoniou/libfyaml/src/lib/fy-emit.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-event.c (source git/github/pantoniou/libfyaml/src/lib/fy-event.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-input.c (source git/github/pantoniou/libfyaml/src/lib/fy-input.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-parse.c (source git/github/pantoniou/libfyaml/src/lib/fy-parse.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-path.c (source git/github/pantoniou/libfyaml/src/lib/fy-path.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-token.c (source git/github/pantoniou/libfyaml/src/lib/fy-token.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-types.c (source git/github/pantoniou/libfyaml/src/lib/fy-types.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-walk.c (source git/github/pantoniou/libfyaml/src/lib/fy-walk.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/util/fy-blob.c (source git/github/pantoniou/libfyaml/src/util/fy-blob.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/util/fy-ctype.c (source git/github/pantoniou/libfyaml/src/util/fy-ctype.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/util/fy-utf8.c (source git/github/pantoniou/libfyaml/src/util/fy-utf8.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/util/fy-utils.c (source git/github/pantoniou/libfyaml/src/util/fy-utils.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/xxhash/xxhash.c (source git/github/pantoniou/libfyaml/src/xxhash/xxhash.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/thread/fy-thread.c (source git/github/pantoniou/libfyaml/src/thread/fy-thread.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/allocator/fy-allocator.c (source git/github/pantoniou/libfyaml/src/allocator/fy-allocator.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/allocator/fy-allocator-linear.c (source git/github/pantoniou/libfyaml/src/allocator/fy-allocator-linear.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/allocator/fy-allocator-malloc.c (source git/github/pantoniou/libfyaml/src/allocator/fy-allocator-malloc.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/allocator/fy-allocator-mremap.c (source git/github/pantoniou/libfyaml/src/allocator/fy-allocator-mremap.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/allocator/fy-allocator-dedup.c (source git/github/pantoniou/libfyaml/src/allocator/fy-allocator-dedup.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/allocator/fy-allocator-auto.c (source git/github/pantoniou/libfyaml/src/allocator/fy-allocator-auto.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/blake3/blake3_host_state.c (source git/github/pantoniou/libfyaml/src/blake3/blake3_host_state.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/blake3/blake3_backend.c (source git/github/pantoniou/libfyaml/src/blake3/blake3_backend.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/blake3/blake3_be_cpusimd.c (source git/github/pantoniou/libfyaml/src/blake3/blake3_be_cpusimd.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/blake3/fy-blake3.c (source git/github/pantoniou/libfyaml/src/blake3/fy-blake3.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-composer-diag.c (source git/github/pantoniou/libfyaml/src/lib/fy-composer-diag.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-doc-diag.c (source git/github/pantoniou/libfyaml/src/lib/fy-doc-diag.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-docbuilder-diag.c (source git/github/pantoniou/libfyaml/src/lib/fy-docbuilder-diag.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-input-diag.c (source git/github/pantoniou/libfyaml/src/lib/fy-input-diag.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/lib/fy-parse-diag.c (source git/github/pantoniou/libfyaml/src/lib/fy-parse-diag.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/blake3/blake3_portable.c (source git/github/pantoniou/libfyaml/src/blake3/blake3_portable.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+	(c-object git/github/pantoniou/libfyaml/src/blake3/blake3.c (source git/github/pantoniou/libfyaml/src/blake3/blake3.c)
+		(csc-options "-C" "-fPIC" "-C" "-D SIMD_DEGREE=1" "-C" "-D HASHER_SUFFIX=portable"
+			"-I./git/github/pantoniou/libfyaml/include/."
+			"-I./git/github/pantoniou/libfyaml/include/libfyaml/."
+			"-I./git/github/pantoniou/libfyaml/src/allocator/."
+			"-I./git/github/pantoniou/libfyaml/src/blake3/."
+			"-I./git/github/pantoniou/libfyaml/src/check/."
+			"-I./git/github/pantoniou/libfyaml/src/generic/."
+			"-I./git/github/pantoniou/libfyaml/src/getopt/."
+			"-I./git/github/pantoniou/libfyaml/src/lib/."
+			"-I./git/github/pantoniou/libfyaml/src/reflection/."
+			"-I./git/github/pantoniou/libfyaml/src/thread/."
+			"-I./git/github/pantoniou/libfyaml/src/tool/."
+			"-I./git/github/pantoniou/libfyaml/src/util/."
+			"-I./git/github/pantoniou/libfyaml/src/valgrind/."
+			"-I./git/github/pantoniou/libfyaml/src/xxhash/."
+	))
+
+	(extension libyaml
+		(component-dependencies
+			libfyaml.libfyaml.h
+			libfyaml.ss2yaml
+			libfyaml.yaml2ss
+			libfyaml.if
+		)
+		(source src/libfyaml.ss)
+	)
+	(extension libfyaml.ss2yaml
+		(component-dependencies
+			libfyaml.yaml2ss
+			libfyaml.libfyaml.h
+			libfyaml.if
+			;varg.varg
+		)
+		(source src/libfyaml/ss2yaml.ss)
+		(csc-options "-C" "-I./git/github/pantoniou/libfyaml/include/.")
+	)
+	(extension libfyaml.yaml2ss
+		(component-dependencies
+			libfyaml.libfyaml.h
+			libfyaml.if
+			;varg.varg
+		)
+		(source src/libfyaml/yaml2ss.ss)
+		(csc-options "-C" "-I./git/github/pantoniou/libfyaml/include/.")
+	)
+	(extension libfyaml.if (source src/libfyaml/if.ss))
+	(extension libfyaml.libfyaml.h
+		(source 2src/libfyaml.h.ss)
+		(objects
+			git/github/pantoniou/libfyaml/src/lib/fy-accel.c
+			git/github/pantoniou/libfyaml/src/lib/fy-atom.c
+			git/github/pantoniou/libfyaml/src/lib/fy-composer.c
+			git/github/pantoniou/libfyaml/src/lib/fy-diag.c
+			git/github/pantoniou/libfyaml/src/lib/fy-doc.c
+			git/github/pantoniou/libfyaml/src/lib/fy-docbuilder.c
+			git/github/pantoniou/libfyaml/src/lib/fy-docstate.c
+			git/github/pantoniou/libfyaml/src/lib/fy-dump.c
+			git/github/pantoniou/libfyaml/src/lib/fy-emit.c
+			git/github/pantoniou/libfyaml/src/lib/fy-event.c
+			git/github/pantoniou/libfyaml/src/lib/fy-input.c
+			git/github/pantoniou/libfyaml/src/lib/fy-parse.c
+			git/github/pantoniou/libfyaml/src/lib/fy-path.c
+			git/github/pantoniou/libfyaml/src/lib/fy-token.c
+			git/github/pantoniou/libfyaml/src/lib/fy-types.c
+			git/github/pantoniou/libfyaml/src/lib/fy-walk.c
+			git/github/pantoniou/libfyaml/src/util/fy-blob.c
+			git/github/pantoniou/libfyaml/src/util/fy-ctype.c
+			git/github/pantoniou/libfyaml/src/util/fy-utf8.c
+			git/github/pantoniou/libfyaml/src/util/fy-utils.c
+			git/github/pantoniou/libfyaml/src/xxhash/xxhash.c
+			git/github/pantoniou/libfyaml/src/thread/fy-thread.c
+			git/github/pantoniou/libfyaml/src/allocator/fy-allocator.c
+			git/github/pantoniou/libfyaml/src/allocator/fy-allocator-linear.c
+			git/github/pantoniou/libfyaml/src/allocator/fy-allocator-malloc.c
+			git/github/pantoniou/libfyaml/src/allocator/fy-allocator-mremap.c
+			git/github/pantoniou/libfyaml/src/allocator/fy-allocator-dedup.c
+			git/github/pantoniou/libfyaml/src/allocator/fy-allocator-auto.c
+			git/github/pantoniou/libfyaml/src/blake3/blake3_host_state.c
+			git/github/pantoniou/libfyaml/src/blake3/blake3_backend.c
+			git/github/pantoniou/libfyaml/src/blake3/blake3_be_cpusimd.c
+			git/github/pantoniou/libfyaml/src/blake3/fy-blake3.c
+			git/github/pantoniou/libfyaml/src/lib/fy-composer-diag.c
+			git/github/pantoniou/libfyaml/src/lib/fy-doc-diag.c
+			git/github/pantoniou/libfyaml/src/lib/fy-docbuilder-diag.c
+			git/github/pantoniou/libfyaml/src/lib/fy-input-diag.c
+			git/github/pantoniou/libfyaml/src/lib/fy-parse-diag.c
+			git/github/pantoniou/libfyaml/src/blake3/blake3_portable.c
+			git/github/pantoniou/libfyaml/src/blake3/blake3.c
+		)
+		(csc-options "-I./git/github/pantoniou/libfyaml/include/.")
+	)
+)
+
+)

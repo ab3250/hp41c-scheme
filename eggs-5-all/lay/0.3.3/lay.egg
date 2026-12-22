@@ -1,0 +1,15 @@
+; vim: set ft=scheme ts=2 sw=2:
+
+((synopsis "Lay eggs efficiently")
+ (author "Pietro Cerutti")
+ (version "0.3.3")
+ (license "BSD")
+ (category egg-tools)
+ (platform (or linux unix))
+ (test-dependencies test srfi-1)
+ (component-options (csc-options "-O3" "-d0"))
+ (components
+   (program
+     lay
+     (source-dependencies
+       c6-shims.scm socketpair.scm env.scm egg.scm dag.scm http.scm list.scm string.scm))))

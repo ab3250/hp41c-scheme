@@ -1,0 +1,62 @@
+;;;; check-errors.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Argument checks & errors")
+ (version "3.2.3")
+ (category misc)
+ (license "BSD")
+ (author "Kon Lovett")
+ (test-dependencies test)
+ (components
+  ;;
+  (extension type-errors-basic
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension type-errors-numbers
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension type-errors-atoms
+    (types-file)
+    (component-dependencies type-errors-numbers)
+    (csc-options"-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension type-errors-structured
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension type-errors
+    (types-file)
+    (component-dependencies type-errors-basic type-errors-atoms type-errors-structured)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  ;;
+  (extension type-checks-basic
+    (types-file)
+    (component-dependencies type-errors-basic)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension type-checks-numbers
+    (types-file)
+    (component-dependencies type-errors-numbers)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension type-checks-atoms
+    (types-file)
+    (component-dependencies type-errors-atoms type-checks-numbers)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension type-checks-structured
+    (types-file)
+    (component-dependencies type-errors-structured)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension type-checks
+    (types-file)
+    (component-dependencies type-errors type-checks-basic type-checks-atoms type-checks-structured)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  ;;
+  (extension srfi-4-errors
+    (types-file)
+    (component-dependencies type-errors-structured)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension srfi-4-checks
+    (types-file)
+    (component-dependencies type-checks srfi-4-errors)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  ;;
+  (extension check-errors
+    (types-file)
+    (component-dependencies type-checks type-errors srfi-4-checks srfi-4-errors) ) ) )

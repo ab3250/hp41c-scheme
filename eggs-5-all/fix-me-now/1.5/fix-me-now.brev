@@ -1,0 +1,20 @@
+;; © Idiomdrottning, 2022. BSD 1-Clause, see COPYING for details
+
+(define-for-syntax (even-ops? ops)
+	(cond ((null? ops) #t)
+				((or (number? (car ops)) (boolean? (car ops))) (even-ops? (cdr ops)))
+				((or (null? (cdr ops)) (number? (cadr ops)) (boolean? (cadr ops))) #f)
+				(else (even-ops? (cddr ops)))))
+
+(define-ir-syntax*
+  ((fix-me-now lis) lis)
+  ((fix-me-now lis . (? even-ops? ops))
+   `(strse* ,lis ,@ops))
+  ((fix-me-now lis bindings)
+   `(pre-post-order-splice*
+     ,lis
+     (append ,bindings
+	     (list (cons '*default* cons)
+		   (cons '*text* (lambda (tag body) body))))))
+  ((fix-me-now lis . ops)
+   `(fix-me-now (fix-me-now ,lis ,@(butlast ops)) ,(last ops))))

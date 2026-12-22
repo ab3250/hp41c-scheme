@@ -1,0 +1,7 @@
+((license "BSD")
+ (category data)
+ (needs srfi-38 typed-records args alist-lib sql-de-lite medea ssql
+        ssax sxml-serializer)
+ (test-depends test)
+ (author "Alaric Snell-Pym")
+ (synopsis "Unix shell pipeline tools for working with s-expressions"))

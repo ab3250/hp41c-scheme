@@ -1,0 +1,13 @@
+((category crypt)
+ (synopsis "zxcvbn password entropy estimation")
+ (author "Thomas Chust")
+ (license "BSD")
+ (version "1.0.0")
+ (components
+   (extension zxcvbn
+     (source-dependencies "zxcvbn.h")
+     (objects zxcvbn-impl))
+   (c-object zxcvbn-impl
+     (source-dependencies "zxcvbn.h" "dict-src.h"))))
+
+;; vim:set ai et ts=4 sts=2 sw=2 ft=scheme: ;;

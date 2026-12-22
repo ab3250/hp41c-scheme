@@ -1,0 +1,5 @@
+(repo git "git://github.com/nmeum/{egg-name}.git")
+
+(uri targz "https://codeload.github.com/nmeum/{egg-name}/tar.gz/{egg-release}")
+(release "1.0.0")
+(release "1.0.1")

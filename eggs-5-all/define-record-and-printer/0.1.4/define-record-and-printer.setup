@@ -1,0 +1,10 @@
+(use hahn setup-helper-mod)
+
+(verify-extension-name "define-record-and-printer")
+
+(setup-shared-extension-module
+ 'define-record-and-printer
+ (extension-version "0.1.4")
+ compile-options: '(-X hahn))
+
+(run-hahn -o define-record-and-printer.wiki define-record-and-printer-core.scm)

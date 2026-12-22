@@ -1,0 +1,6 @@
+(repo fossil "https://chust.org/repos/chicken-{egg-name}")
+
+(uri targz "https://chust.org/repos/chicken-{egg-name}/tarball/{egg-name}.tar.gz?uuid=v{egg-release}")
+(release "1.0.3")
+
+;; vim: set ai et ts=8 sts=2 sw=2 ft=scheme: ;;

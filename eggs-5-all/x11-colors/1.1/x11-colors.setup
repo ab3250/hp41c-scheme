@@ -1,0 +1,11 @@
+;;;; x11-colors.setup
+
+(compile -s -O2 -d1 x11-colors.scm -j x11-colors)
+(compile -c -O2 -d1 x11-colors.scm -j x11-colors -unit x11-colors)
+(compile -s -O2 -d0 x11-colors.import.scm)
+
+(install-extension
+ 'x11-colors
+ '("x11-colors.o" "x11-colors.so" "x11-colors.import.so")
+ '((version 1.0)
+   (static "x11-colors.o")))

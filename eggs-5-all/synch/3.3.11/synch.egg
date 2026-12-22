@@ -1,0 +1,64 @@
+;;;; synch.egg  -*- Scheme -*-
+;;;; Kon Lovett, Dec '18
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Synchronization Forms")
+ (version "3.3.11")
+ (category hell)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-18 check-errors)
+ (test-dependencies test test-utils srfi-18 srfi-69)
+ (components
+  (extension critical-region
+    (types-file)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-usual-bindings"
+      "-no-procedure-checks-for-toplevel-bindings") )
+  (extension synch-object
+    (types-file)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-usual-bindings"
+      "-no-procedure-checks-for-toplevel-bindings") )
+  (extension synch-params
+    (types-file)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-usual-bindings"
+      "-no-procedure-checks-for-toplevel-bindings") )
+  (extension synch-open
+    (types-file)
+    (component-dependencies synch-object)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-argc-checks" "-no-bound-checks" "-no-procedure-checks") )
+  (extension synch-dynexn
+    (types-file)
+    (component-dependencies synch-object synch-params)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-usual-bindings"
+      "-no-procedure-checks-for-toplevel-bindings") )
+  (extension synch-exn
+    (types-file)
+    (component-dependencies synch-object synch-params)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-usual-bindings"
+      "-no-procedure-checks-for-toplevel-bindings") )
+  (extension synch-dyn
+    (types-file)
+    (component-dependencies synch-object synch-params)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-usual-bindings"
+      "-no-procedure-checks-for-toplevel-bindings") )
+  (extension synch
+    (types-file)
+    (component-dependencies synch-open synch-dyn synch-params)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-usual-bindings"
+      "-no-procedure-checks-for-toplevel-bindings") ) ) )

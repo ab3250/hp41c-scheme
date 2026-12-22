@@ -1,0 +1,16 @@
+;;;; "math-utils.egg  -*- Scheme -*-
+
+((synopsis "Miscellaneous math utilities")
+ (version "1.0.2")
+ (category math)
+ (author "Kon Lovett")
+ (license "Public Domain")
+ (dependencies mathh)
+ (test-dependencies test test-utils vector-lib)
+ (components
+  (extension math-utils
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension math-utils.vector
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") ) ) )

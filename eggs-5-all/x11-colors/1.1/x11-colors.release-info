@@ -1,0 +1,4 @@
+(repo git "https://gitlab.com/erik.falor/{egg-name}.git")
+(uri targz "https://gitlab.com/erik.falor/{egg-name}/repository/archive.tar.gz?ref={egg-release}")
+(release "1.1")
+(release "1.0")

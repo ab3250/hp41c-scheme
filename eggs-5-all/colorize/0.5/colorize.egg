@@ -1,0 +1,10 @@
+((synopsis "Colorize programming code as HTML")
+ (category web)
+ (author "Brian Mastenbrook, converted to Scheme by Peter Bex")
+ (maintainer "Peter Bex")
+ (test-dependencies test)
+ (dependencies srfi-13 srfi-1)
+ (license "MIT")
+ (components (extension colorize
+                        (csc-options "-K" "prefix")
+                        (source-dependencies "coloring-types.scm"))))

@@ -1,0 +1,28 @@
+;; vim: syntax=scheme
+
+(
+
+(synopsis "A template for defining dynamic arguments procedure")
+(author "riku-ri")
+(maintainer "riku-ri")
+(category lang-exts)
+(license "MIT")
+;(dependencies)
+;(test-dependencies test)
+;(build-dependencies)
+;(foreign-dependencies git)
+;((distribution-files)
+
+(test-dependencies test)
+
+(components
+	(extension varg
+		(component-dependencies varg.varg)
+		(source src/varg.ss)
+	)
+	(extension varg.varg
+		(source src/varg/varg.ss)
+	)
+)
+
+)

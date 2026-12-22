@@ -1,0 +1,17 @@
+;;;; srfi-101.egg  -*- Scheme -*-
+
+((synopsis "SRFI 101")
+ (version "0.0.3")
+ (category lang-exts)
+ (author "David Van Horn")
+ (maintainer "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-1 srfi-69 vector-lib)
+ (components
+  (extension functional-lists
+    (types-file)
+    (csc-options "-O3" "-d1" "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings") )
+  (extension srfi-101
+    (types-file)
+    (component-dependencies functional-lists)
+    (csc-options "-O3" "-d1" "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings") ) ) )

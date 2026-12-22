@@ -1,0 +1,55 @@
+;;;; message-digest.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Message Digest Support")
+ (version "4.1.1")
+ (category crypt)
+ (author "[[kon lovett]]")
+ (license "BSD")
+ (dependencies
+	(check-errors "3.1.0")
+	(blob-utils "2.0.0")
+	(string-utils "2.0.5")
+	(memory-mapped-files "0.2")
+	(message-digest-primitive "4.1.0")
+	(message-digest-type "4.0.1"))
+ (test-dependencies test)
+ (components
+  (extension message-digest-chunk
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension message-digest-support
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension message-digest-byte-vector
+    #;(inline-file)
+    (types-file)
+    (component-dependencies message-digest-support)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension message-digest-int
+    #;(inline-file)
+    (types-file)
+    (component-dependencies message-digest-support)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension message-digest-srfi-4
+    #;(inline-file)
+    (types-file)
+    (component-dependencies message-digest-byte-vector message-digest-support)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension message-digest-update-item
+    #;(inline-file)
+    (types-file)
+    (component-dependencies message-digest-chunk message-digest-support)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension message-digest-item
+    #;(inline-file)
+    (types-file)
+    (component-dependencies message-digest-update-item)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension message-digest-port
+    #;(inline-file)
+    (types-file)
+    (component-dependencies message-digest-byte-vector)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") ) ) )

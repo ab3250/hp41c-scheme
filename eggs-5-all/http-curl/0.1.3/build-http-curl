@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+CURL_CFLAGS=$(pkg-config libcurl --cflags 2>/dev/null || curl-config --cflags 2>/dev/null || echo "")
+CURL_LIBS=$(pkg-config libcurl --libs 2>/dev/null || curl-config --libs 2>/dev/null || echo "-lcurl")
+exec "$CHICKEN_CSC" -O2 -d1 \
+  -C "$CURL_CFLAGS" \
+  -L "$CURL_LIBS" \
+  "$@"

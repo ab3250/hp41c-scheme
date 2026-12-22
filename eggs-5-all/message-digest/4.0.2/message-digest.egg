@@ -1,0 +1,17 @@
+;;;; message-digest.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Message Digest (omnibus)")
+ (version "4.0.2")
+ (category crypt)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies message-digest-primitive message-digest-type message-digest-utils)
+ (components
+  (extension message-digest-basic
+    (types-file)
+    (csc-options "-O3" "-d1"))
+  (extension message-digest
+    (types-file)
+    (component-dependencies message-digest-basic)
+    (csc-options "-O3" "-d1")) ) )

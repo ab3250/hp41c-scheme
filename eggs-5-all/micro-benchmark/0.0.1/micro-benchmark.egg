@@ -1,0 +1,16 @@
+((synopsis "easily create micro-benchmarks")
+ (version "0.0.1")
+ (author "David Krentzlin")
+ (maintainer "[[kon lovett]]")
+ (category testing)
+ (license "GPLv3")
+ (dependencies micro-stats)
+ (test-dependencies test)
+ (components
+  (extension micro-benchmark
+    (types-file)
+    (cond-expand
+      (linux
+        (csc-options "-lrt" "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings"))
+      (else
+        (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings")) ) ) ) )

@@ -1,0 +1,12 @@
+;;; openssl.meta -*- Hen -*-
+
+((egg "openssl.egg")
+ (synopsis "Bindings to the OpenSSL SSL/TLS library")
+ (author "Thomas Chust")
+ (maintainer "[[Vasilij Schneidermann|/users/wasamasa]]")
+ (license "BSD")
+ (category net)
+ (doc-from-wiki)
+ (needs address-info)
+ (foreign-depends "openssl-1.0.2")
+ (files "openssl.scm" "openssl.release-info" "openssl.meta" "openssl.setup"))

@@ -1,0 +1,10 @@
+;;; exif.egg -*- scheme -*-
+
+((synopsis "Binding to libexif, reading EXIF meta data from digital camera images.")
+ (author "Christian Kellermann")
+ (maintainer "Christian Kellermann")
+ (category graphics)
+ (license "BSD")
+ (dependencies foreigners srfi-13)
+ (components
+  (extension exif (csc-options -L -lexif))))

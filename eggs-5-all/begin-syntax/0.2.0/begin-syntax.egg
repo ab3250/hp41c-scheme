@@ -1,0 +1,8 @@
+((synopsis "Convenience macro for inline syntax expansion")
+ (author "Evan Hanson")
+ (license "BSD")
+ (category lang-exts)
+ (dependencies matchable)
+ (test-dependencies srfi-1)
+ (build-dependencies module-declarations)
+ (components (extension begin-syntax (csc-options "-X" "module-declarations"))))

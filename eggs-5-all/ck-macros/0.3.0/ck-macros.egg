@@ -1,0 +1,11 @@
+((synopsis "Composable macros based on the CK abstract machine")
+ (category macros)
+ (author "John Croisant, based on work by Oleg Kiselyov")
+ (license "Public Domain")
+ (test-dependencies test)
+ (components
+  (extension ck-macros
+    (source-dependencies
+     "lib/portable.scm"
+     "lib/ck-wrapper.scm"
+     "lib/wrappers-r5rs.scm"))))

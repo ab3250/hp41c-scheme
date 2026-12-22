@@ -1,0 +1,8 @@
+;;;; henrietta-cache.setup -*- Scheme -*-
+
+(compile -O3 -d0 henrietta-cache.scm)
+
+(install-program
+ 'henrietta-cache
+ '("henrietta-cache")
+ '((version "1.6.1")))

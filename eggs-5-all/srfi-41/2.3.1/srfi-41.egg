@@ -1,0 +1,66 @@
+;;;; srfi-41.egg  -*- Scheme -*-
+
+((synopsis "SRFI 41 (Streams)")
+ (version "2.3.1")
+ (category data)
+ (author "Philip L. Bewig, for CHICKEN by Kon Lovett")
+ (maintainer "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-1 record-variants (check-errors "3.6.0"))
+ (test-dependencies test-utils (check-errors "3.6.0"))
+ (components
+  (extension srfi-41
+    (types-file)
+    (component-dependencies streams)
+    (csc-options "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings"))
+  (extension streams
+    (types-file)
+    (component-dependencies streams.primitive streams.derived)
+    (csc-options "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings"))
+  (extension streams-primitive
+    (types-file)
+    (component-dependencies streams.primitive)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks"))
+  (extension streams-derived
+    (types-file)
+    (component-dependencies streams.derived)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks"))
+  (extension streams-utils
+    (types-file)
+    (component-dependencies streams.utils)
+    (csc-options "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings"))
+  (extension streams-math
+    (types-file)
+    (component-dependencies streams.math)
+    (csc-options "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings"))
+  (extension streams-queue
+    (types-file)
+    (component-dependencies streams.queue)
+    (csc-options "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings"))
+  (extension streams.primitive
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks"))
+  (extension streams.derived
+    (types-file)
+    (component-dependencies streams.primitive)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks"))
+  (extension streams.utils
+    (types-file)
+    (component-dependencies streams)
+    (csc-options "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings"))
+  (extension streams.math
+    (types-file)
+    (component-dependencies streams streams.utils)
+    (csc-options "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings"))
+  (extension streams.queue
+    (types-file)
+    (component-dependencies streams)
+    (csc-options "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings")) ) )

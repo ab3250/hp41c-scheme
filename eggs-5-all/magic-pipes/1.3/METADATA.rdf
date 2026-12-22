@@ -1,0 +1,24 @@
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns="http://usefulinc.com/ns/doap#" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:admin="http://webns.net/mvcb/">
+<Project rdf:about="http://www.kitten-technologies.co.uk/project/magic-pipes">
+ <name>Magic Pipes</name>
+ <description>Magic Pipes is a suite of tools to build UNIX shell pipelines that process structured s-expressions, rather than loosely-typed lines of text.</description>
+ <homepage rdf:resource="http://www.kitten-technologies.co.uk/project/magic-pipes" />
+ <download-page rdf:resource="http://www.kitten-technologies.co.uk/project/magic-pipes/doc/trunk/DOWNLOAD.wiki" />
+ <bug-database rdf:resource="http://www.kitten-technologies.co.uk/project/magic-pipes/reportlist" />
+ <programming-language>scheme</programming-language>
+ <license rdf:resource="http://usefulinc.com/doap/licenses/bsd" />
+ <maintainer>
+  <foaf:Person>
+     <foaf:name>Alaric Snell-Pym</foaf:name>
+     <foaf:homepage rdf:resource="http://www.snell-pym.org.uk/alaric/"/>
+     <foaf:mbox_sha1sum>8b3ce83384145fe1187db8ef60c007efd7fae461</foaf:mbox_sha1sum>
+  </foaf:Person>
+ </maintainer>
+ <repository>
+   <Repository>
+     <browse rdf:resource='http://www.kitten-technologies.co.uk/project/magic-pipes/dir?ci=tip' />
+     <location rdf:resource='http://www.kitten-technologies.co.uk/project/magic-pipes' />
+   </Repository>
+ </repository>
+</Project>
+</rdf:RDF>

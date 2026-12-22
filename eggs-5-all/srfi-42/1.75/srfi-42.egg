@@ -1,0 +1,10 @@
+;; -*- Scheme -*-
+
+((synopsis "SRFI-42 (Eager comprehensions)")
+ (license  "SRFI")
+ (category data)
+ (author "Sebastian Egner")
+ (maintainer "Ivan Raikov")
+ (test-dependencies test)
+ (dependencies srfi-1 srfi-13)
+ (components (extension srfi-42)))

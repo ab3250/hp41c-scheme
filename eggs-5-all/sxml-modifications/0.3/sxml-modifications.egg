@@ -1,0 +1,12 @@
+;;; sxml-modifications.meta -*- Scheme -*-
+
+((synopsis
+   "The sxml-modification bits of sxml-tools from the SSAX project at Sourceforge")
+ (author "Dmitry Lizorkin")
+ (version "0.3")
+ (maintainer "Aydar Zarifullin")
+ (license "Public Domain")
+ (dependencies srfi-1 sxpath)
+ (test-dependencies test)
+ (category xml)
+ (components (extension sxml-modifications)))

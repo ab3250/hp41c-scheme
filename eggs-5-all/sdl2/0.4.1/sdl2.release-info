@@ -1,0 +1,8 @@
+(repo git "https://gitlab.com/chicken-sdl2/chicken-sdl2.git")
+(uri targz "https://gitlab.com/chicken-sdl2/chicken-sdl2/-/archive/{egg-release}/chicken-sdl2-{egg-release}.tar.gz")
+(release "0.1.0")
+(release "0.1.1")
+(release "0.2.0")
+(release "0.3.0")
+(release "0.4.0")
+(release "0.4.1")

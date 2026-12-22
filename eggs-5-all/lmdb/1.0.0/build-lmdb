@@ -1,0 +1,2 @@
+#!/bin/sh -e
+"$CHICKEN_CSC" -O2 -d1 -C -pthread -C "$CFLAGS" -L -pthread -L "$LDFLAGS" mdb.impl.c midl.impl.c "$@"

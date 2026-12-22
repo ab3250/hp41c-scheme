@@ -1,0 +1,11 @@
+image: nixos/latest
+repositories:
+  nixpkgs: https://nixos.org/channels/nixpkgs-unstable
+environment:
+  NIX_CONFIG: experimental-features = nix-command flakes
+sources:
+  - https://git.sr.ht/~evhan/beaker
+tasks:
+  - test: |
+      cd beaker
+      nix develop --command chicken-install -test

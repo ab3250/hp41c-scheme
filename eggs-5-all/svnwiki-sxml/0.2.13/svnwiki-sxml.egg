@@ -1,0 +1,12 @@
+((synopsis "Parse svnwiki to sxml")
+ (author "Jim Ursetto")
+ (category doc-tools)
+ (license "BSD")
+ (dependencies matchable 
+               html-parser
+               sxml-transforms
+               srfi-13
+               srfi-1
+               regex)
+ (test-dependencies test)
+ (components (extension svnwiki-sxml)))

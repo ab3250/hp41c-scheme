@@ -1,0 +1,3 @@
+(repo git "https://git.sr.ht/~siiky/disjoint-set")
+(uri targz "https://git.sr.ht/~siiky/disjoint-set.git/archive/{egg-release}.tar.gz")
+(release "0.1.0")

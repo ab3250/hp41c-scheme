@@ -1,0 +1,17 @@
+;;; awful.meta -*- scheme -*-
+
+((egg "awful.egg")
+ (synopsis
+  "awful provides an application and an extension to ease the development of web-based applications.")
+ (author "Mario Domenech Goulart")
+ (license "BSD")
+ (category web)
+ (depends json
+          (http-session "2.4")
+          (spiffy "4.11")
+          spiffy-cookies
+          (spiffy-request-vars "0.13")
+          sxml-transforms)
+ (test-depends http-client
+               server-test
+               test))

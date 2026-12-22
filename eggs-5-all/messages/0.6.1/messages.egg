@@ -1,0 +1,13 @@
+((synopsis
+   "Creating algebraic- and abstract-types based on vectors")
+ (category lang-exts)
+ (license "BSD")
+ (test-dependencies checks simple-cells simple-tests)
+ (dependencies bindings)
+ (author "Juergen Lorenz")
+ (version "0.6.1")
+ (components (extension messages
+                        (csc-options "-O3" "-d0")))
+)
+
+

@@ -1,0 +1,7 @@
+#!/bin/sh
+./chicken-spock -library-path spock -optimize -library -o library.js
+./chicken-spock -library-path spock -optimize -debug -library -o library-debug.js
+cat config.js runtime.js library.js > spock/spock-runtime.js
+cat config.js runtime.js debug.js library-debug.js > spock/spock-runtime-debug.js
+$CHICKEN_CSI -e '(begin (import jsmin) (display (jsmin-file "spock/spock-runtime.js")))'  > spock/spock-runtime-min.js
+$CHICKEN_CSI -e '(begin (import jsmin) (display (jsmin-file "spock/spock-runtime-debug.js")))' > spock/spock-runtime-debug-min.js

@@ -1,0 +1,48 @@
+;;;; string-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "String Utilities")
+ (version "2.5.4")
+ (category data)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-1 srfi-13 srfi-69 miscmacros check-errors utf8)
+ (test-dependencies test)
+ (components
+  (extension string-interpolation-syntax
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings") )
+  (extension string-interpolator
+    (types-file)
+    (source-dependencies string-interpolation-body.scm)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings") )
+  (extension utf8-string-interpolator
+    (types-file)
+    (source-dependencies string-interpolation-body.scm)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings") )
+  (extension string-interpolation
+    (types-file)
+    (component-dependencies string-interpolator string-interpolation-syntax)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings") )
+  (extension utf8-string-interpolation
+    (types-file)
+    (component-dependencies utf8-string-interpolator string-interpolation-syntax)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings") )
+  (extension to-hex
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks" "-no-argc-checks") )
+  (extension string-hexadecimal
+    (types-file)
+    (component-dependencies to-hex)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension unicode-utils
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension memoized-string
+    (types-file)
+    (component-dependencies unicode-utils)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension string-utils
+    (types-file)
+    (component-dependencies memoized-string)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") ) ) )

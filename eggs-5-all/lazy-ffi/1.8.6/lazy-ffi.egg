@@ -1,0 +1,13 @@
+((synopsis "A foreign function interface for lazy programmers")
+ (category ffi)
+ (license "BSD")
+ (author "felix")
+ (components
+  (extension lazy-ffi
+    (cond-expand 
+      (openbsd (csc-options "-C" "-I/usr/local/include"))
+      (else))
+    (cond-expand 
+      (openbsd (link-options "-L" "-L/usr/local/lib" "-L" "-lffi"))
+      (else (link-options "-L" "-lffi")))))
+ (dependencies bind srfi-1 srfi-69))

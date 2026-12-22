@@ -1,0 +1,10 @@
+((license "LGPL-3")
+ (category data)
+ (dependencies srfi-1 srfi-69)
+ (test-dependencies test)
+ (author "Ludovic Courtès")
+ (maintainer "Ivan Raikov")
+ (synopsis "An implementation of vlists, a functional list-like data structure.")
+ (components (extension vlist)))
+
+

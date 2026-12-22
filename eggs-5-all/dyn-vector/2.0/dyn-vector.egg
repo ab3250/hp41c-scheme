@@ -1,0 +1,9 @@
+;;;; -*- Scheme -*-
+
+((synopsis "Dynamic (dense) vectors based on SRFI-43.")
+ (license "LGPL-3")
+ (category data)
+ (dependencies srfi-1 vector-lib)
+ (author "Ivan Raikov")
+ (test-dependencies test)
+ (components (extension dyn-vector)))

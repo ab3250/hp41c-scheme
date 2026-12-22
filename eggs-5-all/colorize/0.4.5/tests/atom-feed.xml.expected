@@ -1,0 +1,12 @@
+<span class="keyword">&lt;?xml version=&quot;1.0&quot;?&gt;</span>
+<span class="comment">&lt;!-- An atom feed example --&gt;</span>
+&lt;<span class="variable">feed</span> <span class="variable">xmlns</span>=<span class="string">&quot;http://www.w3.org/2005/Atom&quot;</span>&gt;
+  &lt;<span class="variable">entry</span>&gt;
+    &lt;<span class="variable">content</span> <span class="variable">type</span>=<span class="string">&quot;xhtml&quot;</span>&gt;
+      <span class="comment">&lt;!-- Here we switch to a different namespace --&gt;</span>
+      &lt;<span class="variable">div</span> <span class="variable">xmlns</span>=<span class="string">&quot;http://www.w3.org/1999/xhtml&quot;</span>&gt;
+        &lt;<span class="variable">p</span>&gt;I&#x27;m invincible!&lt;/<span class="variable">p</span>&gt;
+      &lt;/<span class="variable">div</span>&gt;
+    &lt;/<span class="variable">content</span>&gt;
+  &lt;/<span class="variable">entry</span>&gt;
+&lt;/<span class="variable">feed</span>&gt;

@@ -1,0 +1,129 @@
+[[tags: egg]]
+
+== defstruct
+
+[[toc:]]
+
+=== Description
+
+A more convenient form of {{define-record}}
+
+=== Author
+
+Dorai Sitaram, ported to CHICKEN by [[/users/felix winkelmann|felix winkelmann]], with improvements by [[/users/peter bex|peter bex]]
+
+=== Requirements
+
+None
+
+=== Documentation
+
+<macro>(defstruct NAME SLOT ...)</macro>
+
+Defines a record type with the name {{NAME}}. {{SLOT}} may be a symbol
+or a list of the form {{(NAME INIT)}} where {{INIT}} is the default
+value of the slot (the {{INIT}} expression will only be evaluated when
+no value is given in the constructor procedure).  The {{defstruct}}
+macro expands into predicate and accessor functions (just like the
+native {{define-record}}):
+
+<examples><example>
+<init>
+(require-extension defstruct)
+</init>
+<expr>(defstruct point x y)</expr>
+<result>
+(begin
+  (define (point? x) ...)          ; is x a point?
+  (define (point-x p) ...)         ; return x slot of point p
+  (define (point-x-set! p n) ...)  ; change x slot of point p to n
+  ...)
+</result>
+</example></examples>
+
+Additionally, a constructor procedure {{make-STRUCTNAME}} is defined,
+which accepts initialization values for all slots specified as keyword
+arguments:
+
+<examples><example>
+<expr>
+(define p1 (make-point x: 99 y: 42))
+p1
+</expr>
+<result>; a point with x = 99 and y = 42</result>
+</example></examples>
+
+On Chicken 4 and higher, there are also two procedures {{update-STRUCTNAME}}
+and {{set-STRUCTNAME!}} defined for functionally and destructively updating
+selected values in an existing record:
+
+<examples><example>
+<expr>
+(define p2 (update-point p1 x: 100))
+p2
+</expr>
+<result>; a point with x = 100 and y = 42</result>
+<expr>
+(= p1-x 99)
+</expr>
+<result>#t</result>
+<expr>
+(set-point! p1 x: 100)
+(= p1-x 100)
+</expr>
+<result>#t</result>
+</example></examples>
+
+Additionally, there are two conversion procedures for converting to
+and from alists, {{STRUCTNAME->alist}} and {{alist->STRUCTNAME}}:
+
+<examples><example>
+<expr>
+(define p3 (alist->point '((x . 1) (y . 2))))
+p3
+</expr>
+<result>; a point with x = 1 and y = 2</result>
+<expr>
+</example>
+<example>
+<expr>
+(define p4 (make-point x: 123 y: 456))
+(point->alist p4)
+</expr>
+<result>((x . 123) (y . 456))</result>
+<expr>
+</example></examples>
+
+=== Bugs and limitations
+
+* Just like with {{define-record}} you cannot use field names ending with {{-set!}} if you also have a similar field name not ending with {{-set!}}.
+* Just like with {{define-record}} you should avoid defining record types with a name that is a prefix of another record type's name.
+* You cannot use a field named {{>alist}}.
+* You should avoid defining record types named {{make}} or {{update}}.
+
+=== License
+
+  Copyright (c) 2005, Dorai Sitaram
+  Copyright (c) 2005, Felix Winkelmann (Chicken port)
+  Copyright (c) 2008-2010, Peter Bex (Hygienic Chicken port + extensions)
+  All rights reserved.
+  
+  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following
+  conditions are met:
+  
+    Redistributions of source code must retain the above copyright notice, this list of conditions and the following
+      disclaimer. 
+    Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following
+      disclaimer in the documentation and/or other materials provided with the distribution. 
+    Neither the name of the author nor the names of its contributors may be used to endorse or promote
+      products derived from this software without specific prior written permission. 
+  
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS
+  OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+  AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR
+  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+  SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.

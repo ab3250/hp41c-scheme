@@ -1,0 +1,10 @@
+((synopsis "Fetch and install CHICKEN versions")
+ (license BSD)
+ (category tools)
+ (author "Evan Hanson")
+ (build-dependencies begin-syntax matchable module-declarations)
+ (dependencies http-client memory-mapped-files openssl posix-groups)
+ (component-options
+  (csc-options "-X" "module-declarations"))
+ (components
+  (program dust (source-dependencies "libc-detect.scm"))))

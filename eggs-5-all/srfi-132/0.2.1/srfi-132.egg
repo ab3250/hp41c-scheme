@@ -1,0 +1,12 @@
+((author "John Cowan")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (synopsis "SRFI-132: Sort Libraries")
+ (version "0.2.1")
+ (category data)
+ (dependencies r7rs)
+ (test-dependencies test)
+ (license "BSD")
+ (components
+  (extension srfi-132-sorting)
+  (extension srfi-132
+             (component-dependencies srfi-132-sorting))))

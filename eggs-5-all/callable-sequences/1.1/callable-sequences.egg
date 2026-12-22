@@ -1,0 +1,10 @@
+;;;; callable-sequences.egg -*- Scheme -*-
+
+((synopsis "sequential- and random-access sequences as procedures")
+ (category data)
+ (version "1.1")
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (author "Juergen Lorenz")
+ (components (extension callable-sequences
+                        (csc-options "-O3" "-d0"))))

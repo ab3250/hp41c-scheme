@@ -1,0 +1,38 @@
+;;;; srfi-29.egg  -*- Scheme -*-
+
+((synopsis "Localization")
+ (version "3.0.1")
+ (category misc)
+ (author "Scott G. Miller (for CHICKEN [[/users/kon-lovett]])")
+ (maintainer "[[/users/kon-lovett]]")
+ (license "BSD")
+ (dependencies
+  (utf8 "3.6.2")
+  (srfi-1 "0.5.1")
+  (srfi-69 "0.4.1")
+  (miscmacros "1.0")
+  (moremacros "2.1.0")
+  (locale "0.8.1")
+  (posix-utils "2.0.0")
+  (condition-utils "2.1.0")
+  (check-errors "3.1.1"))
+ (test-dependencies test)
+ (components
+  (data srfi-29-bundles
+    (files "srfi-29-bundles/srfi-29"))
+  (extension srfi-29-install
+    #;(inline-file)
+    (types-file)
+    ;BUG data do not have build commands
+    ;(component-dependencies srfi-29-bundles)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension srfi-29
+    #;(inline-file)
+    (types-file)
+    (component-dependencies srfi-29-install)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension srfi-29-logic
+    #;(inline-file)
+    (types-file)
+    (component-dependencies srfi-29)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") ) ) )

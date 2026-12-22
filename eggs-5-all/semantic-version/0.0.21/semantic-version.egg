@@ -1,0 +1,54 @@
+;;;; semantic-version.egg  -*- Scheme -*-
+;;;; Kon Lovett, Apr '21
+
+((synopsis "Semantic Version Utilities")
+ (version "0.0.21")
+ (category data)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies utf8 srfi-1 vector-lib srfi-69 record-variants)
+ (test-dependencies test test-utils)
+ (components
+  (extension semantic-version.components
+    (types-file)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") )
+  (extension semantic-version.core
+    (types-file)
+    (component-dependencies semantic-version.components)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") )
+  (extension semantic-version.element
+    (types-file)
+    (component-dependencies semantic-version.core)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") )
+  (extension semantic-version.compare
+    (types-file)
+    (component-dependencies semantic-version.core)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") )
+  (extension semantic-version.operation
+    (types-file)
+    (component-dependencies semantic-version.core)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") )
+  (extension semantic-version
+    (types-file)
+    (component-dependencies
+      semantic-version.components semantic-version.core
+      semantic-version.element semantic-version.compare semantic-version.operation)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") ) ) )

@@ -1,0 +1,12 @@
+((synopsis "procedural-macros made easy")
+ (category lang-exts)
+ (license "BSD")
+ (test-dependencies simple-tests checks)
+ (dependencies bindings)
+ (author "Juergen Lorenz")
+ (version "2.1")
+ (components
+   (extension procedural-macros)))
+)
+
+

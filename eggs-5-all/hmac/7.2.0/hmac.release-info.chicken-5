@@ -1,0 +1,2 @@
+(uri targz "https://code.thintz.com/chicken-scheme-{egg-name}/snapshot/chicken-scheme-{egg-name}-{egg-release}.tar.gz")
+(release "7.2.0")

@@ -1,0 +1,12 @@
+;;; srfi-143.egg -*- Scheme -*- vim: ft=scheme:
+
+((author "John Cowan")
+ (maintainer "Sergey Goldgaber")
+ (synopsis "SRFI 143: Fixnums")
+ (version "0.3")
+ (category math)
+ (test-dependencies test)
+ (license "MIT")
+ (components (extension srfi-143
+                        (source-dependencies "srfi-143-impl.scm"
+                                             "carries.scm"))))

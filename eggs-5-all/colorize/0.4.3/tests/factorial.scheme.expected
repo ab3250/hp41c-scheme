@@ -1,0 +1,4 @@
+<span class="paren1">(<span class="default"><i><span class="symbol">define</span></i> <span class="paren2">(<span class="default">fact n</span>)</span>
+  <span class="paren2">(<span class="default"><i><span class="symbol">if</span></i> <span class="paren3">(<span class="default">= n 0</span>)</span>
+      1
+      <span class="paren3">(<span class="default">* n <span class="paren4">(<span class="default">fact <span class="paren5">(<span class="default">- n 1</span>)</span></span>)</span></span>)</span></span>)</span></span>)</span>

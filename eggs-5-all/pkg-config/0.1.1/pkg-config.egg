@@ -1,0 +1,10 @@
+;;; pkg-config.egg -*- Scheme -*-
+
+((synopsis "Wrapper around pkg-config")
+ (author "Chris Brannon")
+ (category os)
+ (dependencies posix-utils)
+ (test-dependencies srfi-1 test)
+ (license "BSD")
+ (components
+  (extension pkg-config)))

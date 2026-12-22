@@ -1,0 +1,10 @@
+((synopsis "Bindings to OpenGL and OpenGL ES through the Epoxy library")
+ (author "Adrien (Kooda) Ramos")
+ (category graphics)
+ (license "BSD")
+ (dependencies bind)
+ (foreign-dependencies "libepoxy")
+ (components
+   (extension epoxy
+     (source-dependencies "gl.h")
+     (custom-build "build"))))

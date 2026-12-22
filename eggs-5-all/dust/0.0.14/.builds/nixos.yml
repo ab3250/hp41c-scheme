@@ -1,0 +1,14 @@
+image: nixos/latest
+repositories:
+  nixpkgs: https://nixos.org/channels/nixos-21.05
+sources:
+  - https://git.sr.ht/~evhan/dust
+environment:
+  DUST_HOME: /home/build/.dust
+tasks:
+  - build: |
+      cd dust
+      nix-build --out-link ~/result
+  - test: |
+      ~/result/bin/dust version
+      ~/result/bin/dust env

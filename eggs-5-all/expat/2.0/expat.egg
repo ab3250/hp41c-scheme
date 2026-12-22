@@ -1,0 +1,10 @@
+;;; expat.egg -*- Scheme -*-
+
+((synopsis "An interface to James Clark's Expat XML parser")
+ (category xml)
+ (dependencies bind silex)
+ (test-dependencies test queues)
+ (license "BSD")
+ (components
+  (extension expat
+(csc-options -L "`pkg-config --libs expat`"))))

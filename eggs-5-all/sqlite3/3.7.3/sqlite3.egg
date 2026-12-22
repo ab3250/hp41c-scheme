@@ -1,0 +1,19 @@
+((category db)
+ (synopsis "Bindings to version 3.x of the SQLite API")
+ (author "Thomas Chust")
+ (license "BSD")
+ (version "3.7.3")
+ (dependencies
+   srfi-1 srfi-13 srfi-18 srfi-69 object-evict
+   check-errors synch miscmacros matchable sql-null)
+ (test-dependencies test)
+ (components
+   (extension sqlite3
+     (cond-expand
+       [macosx (csc-options "-Ddisable-load-extension" "-Ddisable-shared-cache")]
+       [else])
+     (link-options "-L" "-lsqlite3"))
+   (data documentation
+     (files "sqlite3.html" "egg.jpg"))))
+
+;; vim: set ai et ts=8 sts=2 sw=2 ft=scheme: ;;

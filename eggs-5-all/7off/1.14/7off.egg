@@ -1,0 +1,12 @@
+((synopsis "Markdown to Gemini text")
+ (author "Idiomdrottning")
+ (category parsing)
+ (license "AGPL")
+ (dependencies anaphora getopt-long lowdown matchable srfi-1
+	       sxml-transforms sxpath utf8 srfi-42 srfi-69 strse uri-common)
+ (components
+  (program 7off-cmd
+	   (install-name 7off)
+	   (source "7off.scm"))
+  (extension 7off
+	     (source "7off.scm"))))

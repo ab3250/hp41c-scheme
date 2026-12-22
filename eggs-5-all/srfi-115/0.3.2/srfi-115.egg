@@ -1,0 +1,10 @@
+((synopsis "SRFI 115: Scheme Regular Expressions")
+ (version "0.3.2")
+ (category parsing)
+ (author "Alex Shinn")
+ (license "MIT")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (dependencies srfi-14 srfi-152)
+ (test-dependencies test)
+ (components
+  (extension srfi-115)))

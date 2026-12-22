@@ -1,0 +1,6 @@
+((category misc)
+ (synopsis "A simple and flexible command-line option parsing facility")
+ (author "Anthony Carrico")
+ (license "SRFI")
+ (test-dependencies test)
+ (components (extension srfi-37)))

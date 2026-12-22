@@ -1,0 +1,8 @@
+((category data)
+ (synopsis "Arbitrarily large vectors")
+ (license "BSD")
+ (maintainer "Felix Winkelmann")
+ (author "Richard Kelsey and Jonathan Rees") 
+ (components (extension sparse-vectors 
+                           (source "sparse-vectors-module.scm")
+                           (source-dependencies "sparse-vectors.scm"))))

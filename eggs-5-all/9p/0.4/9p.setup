@@ -1,0 +1,19 @@
+(compile -s 9p-lolevel.scm)
+(compile -c 9p-lolevel.scm -unit 9p-lolevel)
+
+(compile -s 9p-client.scm)
+(compile -c 9p-client.scm -unit 9p-client)
+
+(install-extension
+  '9p-lolevel
+  '("9p-lolevel.o" "9p-lolevel.so")
+  `((version 0.4)
+    (static "9p-lolevel.o")
+    (documentation "9p.html")))
+
+(install-extension
+ '9p-client
+ '("9p-client.o" "9p-client.so")
+ `((version 0.4)
+   (static "9p-client.o")
+   (documentation "9p.html")))

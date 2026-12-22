@@ -1,0 +1,6 @@
+((license "BSD")
+ (category web)
+ (dependencies intarweb uri-common)
+ (author "Andy Bennett <andyjpb@knodium.com>")
+ (synopsis "Generates wrappers to REST-like HTTP APIs.")
+ (components (extension rest-bind)))

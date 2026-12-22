@@ -1,0 +1,11 @@
+;;; lalr.egg -*- Hen -*-
+
+((synopsis "An efficient LALR(1) parser generator")
+ (author "Dominique Boucher")
+ (maintainer "Ivan Raikov")
+ (license "LGPL-3")
+ (category parsing)
+ (dependencies srfi-1)
+ (components (extension lalr) (extension lalr-driver)))
+
+

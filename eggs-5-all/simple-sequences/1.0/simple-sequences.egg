@@ -1,0 +1,10 @@
+;;;; simple-sequences.egg -*- Scheme -*-
+
+((synopsis "A common interface to sequences")
+ (category data)
+ (version "1.0")
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (author "Juergen Lorenz")
+ (components (extension simple-sequences
+                        (csc-options "-O3" "-d0"))))

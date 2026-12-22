@@ -1,0 +1,17 @@
+;;;; srfi-174.egg  -*- Scheme -*-
+
+((synopsis "srfi-174")
+ (version "1.0.2")
+ (category data)
+ (author "John Cowan")
+ (maintainer "Kon Lovett")
+ (license "MIT")
+ (dependencies r7rs (srfi-19 "4.9.3"))
+ (test-dependencies test test-utils)
+ (components
+  (extension srfi-174
+    (types-file)
+    (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d1" "-strict-types" "-no-procedure-checks"))
+  (extension srfi-174.srfi-19
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks")) ) )

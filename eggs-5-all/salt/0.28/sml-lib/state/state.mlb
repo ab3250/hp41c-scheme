@@ -1,0 +1,14 @@
+(* import libraries *)
+
+$(SML_LIB)/basis/basis.mlb
+$(SML_LIB)/basis/unsafe.mlb
+
+local
+	state.sml
+in
+        signature ELEM
+        signature STATE
+	functor ArrayState
+        structure BoolArrayState
+        structure RealArrayState
+end

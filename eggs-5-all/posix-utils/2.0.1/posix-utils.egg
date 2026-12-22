@@ -1,0 +1,18 @@
+;;;; posix-utils.egg  -*- Scheme -*-
+
+((synopsis "posix-utils")
+ (version "2.0.1")
+ (category misc)
+ (author "[[/users/kon-lovett]]")
+ (license "BSD")
+ (dependencies
+  (srfi-1 "0.5.1")
+  (srfi-13 "0.3")
+  (srfi-14 "0.2.1")
+  (check-errors "3.1.3"))
+ (test-dependencies test)
+ (components
+  (extension posix-utils
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-lfa2" "-no-procedure-checks-for-toplevel-bindings") ) ) )

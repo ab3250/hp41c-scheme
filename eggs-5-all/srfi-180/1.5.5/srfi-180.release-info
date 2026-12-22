@@ -1,0 +1,9 @@
+;; -*- Scheme -*-
+(repo git "https://forgejo.lyrion.ch/Chicken/srfi-180.git")
+(uri targz "https://forgejo.lyrion.ch/Chicken/srfi-180/archive/{egg-release}.tar.gz")
+(release "1.5.5") ;; Bugfix: properly accumulates empty vectors
+(release "1.5.4") ;; Egg actually adheres to srfi-180 now, reads object keys into symbols
+(release "1.5.2") ;; Register srfi-180 as a feature
+(release "1.5.1") ;; Escape sequences
+(release "1.5.0") ;; Reimplementation
+(release "1.0.0") ;; Reference Implementation

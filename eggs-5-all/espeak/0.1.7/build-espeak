@@ -1,0 +1,2 @@
+#!/bin/sh
+"$CHICKEN_CSC" -O3 -C "$(pkg-config espeak-ng --cflags)" -C -DX_DISPLAY_MISSING -C "$CFLAGS" -L "$(pkg-config espeak-ng --libs)" -L "$LDFLAGS" "$@"

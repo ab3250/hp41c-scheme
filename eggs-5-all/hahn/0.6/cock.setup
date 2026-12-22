@@ -1,0 +1,7 @@
+(include "setup-helper")
+
+;;; Cock module
+(setup-shared-extension-module
+ 'cock
+ (extension-version "0.6"))
+

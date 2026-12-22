@@ -1,0 +1,8 @@
+;;; make.meta -*- Scheme -*-
+
+((synopsis "The PLT 'make' macro")
+ (category lang-exts)
+ (license "LGPL-2.0+")
+ (author "PLT, adapted to CHICKEN by Felix Winkelmann")
+ (dependencies srfi-1)
+ (components (extension make)))

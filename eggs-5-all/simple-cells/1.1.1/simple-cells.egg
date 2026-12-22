@@ -1,0 +1,9 @@
+
+((synopsis "Implementation of typed cells to replace general set! operators")
+ (category data)
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (dependencies simple-exceptions)
+ (author "Juergen Lorenz")
+ (version "1.1.1")
+ (components (extension simple-cells)))

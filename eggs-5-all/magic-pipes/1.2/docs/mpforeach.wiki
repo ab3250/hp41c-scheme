@@ -1,0 +1,8 @@
+<h1><tt>mpforeach <i>procedure-expr...</i></h1>
+
+Reads sexprs from standard input, and applies the provided procedure
+to each in turn, without access to standard input.
+
+<h2>Examples</h2>
+
+<pre>mpls tmp-files | mpforeach pp '(o delete-file dirent-path)'</pre>

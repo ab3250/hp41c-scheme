@@ -1,0 +1,17 @@
+;;; mailbox.egg  -*- Scheme -*-
+;;;; Kon Lovett, Apr '20
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Thread-safe queues with timeout")
+ (category hell)
+ (version "3.3.11")
+ (author "[[felix winkelman]] and [[kon lovett]]")
+ (license "BSD")
+ (dependencies srfi-1 srfi-18)
+ (test-dependencies test)
+ (components
+  (extension mailbox
+    (types-file)
+    (csc-options
+      ;"-feature" "sleep-primordial-thread"
+      "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") ) ) )

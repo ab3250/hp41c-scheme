@@ -1,0 +1,36 @@
+;;;; remote-mailbox.meta  -*- Hen -*-
+
+((synopsis "Remote Mailbox")
+ (version "1.0.3")
+ (category net)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies
+  tcp-server s11n mailbox
+  srfi-18 (synch "3.3.5")
+  miscmacros moremacros
+  srfi-69
+  check-errors condition-utils)
+ (test-dependencies test)
+ (components
+  (extension remote-mailbox-common
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension remote-mailbox-packet
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension remote-mailbox-adapter
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension remote-mailbox-service
+    (types-file)
+    (component-dependencies remote-mailbox-server)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension remote-mailbox-client
+    (types-file)
+    (component-dependencies remote-mailbox-adapter remote-mailbox-packet remote-mailbox-common)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension remote-mailbox-server
+    (types-file)
+    (component-dependencies remote-mailbox-adapter remote-mailbox-packet remote-mailbox-common)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") ) ) )

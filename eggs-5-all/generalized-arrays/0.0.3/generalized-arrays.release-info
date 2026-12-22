@@ -1,0 +1,6 @@
+;; -*- Scheme -*-
+
+(repo git "https://bitbucket.org/ThatGeoGuy/chicken-generalized-arrays")
+(uri targz "https://bitbucket.org/ThatGeoGuy/chicken-generalized-arrays/get/{egg-release}.tar.gz")
+(release "0.0.3")
+(release "0.0.2")

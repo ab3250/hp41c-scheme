@@ -1,0 +1,6 @@
+((synopsis "A tree map that respects quote, quasiquote, and unquote")
+ (author "Idiomdrottning")
+ (category data)
+ (license "BSD 1-clause")
+ (dependencies match-generics brev-separate)
+ (components (extension quasiwalk)))

@@ -1,0 +1,26 @@
+;;;; directory-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "directory-utils")
+ (version "2.3.0")
+ (category os)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-1 utf8 miscmacros moremacros stack
+               (list-utils "2.4.3") (check-errors "3.5.0"))
+ (test-dependencies test test-utils)
+ (components
+  (scheme-include types.incl
+   (files "directory-utils.types.scm") )
+  (extension directory-utils
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types"
+                 "-no-procedure-checks-for-toplevel-bindings"
+                 "-no-procedure-checks-for-usual-bindings") )
+  #;
+  (extension directory-utils.draw-tree
+    (types-file)
+    (component-dependencies directory-utils)
+    (csc-options "-O3" "-d1" "-strict-types"
+                 "-no-procedure-checks-for-toplevel-bindings"
+                 "-no-procedure-checks-for-usual-bindings") ) ) )

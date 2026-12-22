@@ -1,0 +1,40 @@
+((synopsis "Arbitrarily large vectors")
+ (category data)
+ (version "1.1.2")
+ (license "BSD")
+ (maintainer "Felix Winkelmann")
+ (author "Richard Kelsey and Jonathan Rees")
+ (dependencies srfi-1 record-variants)
+ (test-dependencies srfi-1 test test-utils)
+ (components
+  (extension sparse-vectors
+   (source "sparse-vectors-module.scm")
+   (source-dependencies "sparse-vectors.scm")
+   (types-file)
+   (csc-options
+    "-O3" "-d1" "-strict-types"
+    "-no-procedure-checks" "-no-bound-checks") )
+  (extension sparse-vectors.hof
+   (types-file)
+   (component-dependencies sparse-vectors)
+   (csc-options
+    "-O3" "-d1" "-strict-types"
+    "-no-procedure-checks" "-no-bound-checks") )
+  (extension sparse-vectors.print
+   (types-file)
+   (component-dependencies sparse-vectors sparse-vectors.extras)
+   (csc-options
+    "-O3" "-d1" "-strict-types"
+    "-no-procedure-checks" "-no-bound-checks") )
+  (extension sparse-vectors.debug
+   (types-file)
+   (component-dependencies sparse-vectors sparse-vectors.hof)
+   (csc-options
+    "-O3" "-d1" "-strict-types"
+    "-no-procedure-checks" "-no-bound-checks") )
+  (extension sparse-vectors.extras
+   (types-file)
+   (component-dependencies sparse-vectors sparse-vectors.hof)
+   (csc-options
+    "-O3" "-d1" "-strict-types"
+    "-no-procedure-checks" "-no-bound-checks") ) ) )

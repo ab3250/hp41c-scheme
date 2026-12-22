@@ -1,0 +1,13 @@
+;;;; x11-colors.egg -*- Scheme -*-
+
+((synopsis "named standard colors as available in X11")
+ (author "felix winkelmann")
+ (maintainer "Erik Falor")
+ (version "1.2")
+ (license "BSD")
+ (category graphics)
+ (dependencies srfi-1 srfi-13 matchable)
+ (component-options
+   (csc-options "-O3" "-d1"))
+ (components
+   (extension x11-colors)))

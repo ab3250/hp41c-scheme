@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "(import brev mdg)" > /tmp/brev-prol.scm
+csc -prologue /tmp/brev-prol.scm "$@"

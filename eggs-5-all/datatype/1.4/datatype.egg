@@ -1,0 +1,12 @@
+;; -*- Scheme -*-
+
+((synopsis
+   "A facility for creating and deconstructing variant records (from EOPL)")
+ (category lang-exts)
+ (license "BSD")
+ (author "felix winkelmann")
+ (test-dependencies test)
+ (components (extension datatype)))
+
+
+

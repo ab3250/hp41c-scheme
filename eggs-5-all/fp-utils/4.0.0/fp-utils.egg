@@ -1,0 +1,19 @@
+;;;; fp-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "fp utilities")
+ (version "4.0.0")
+ (category misc)
+ (author "[[kon lovett]]")
+ (license "BSD")
+ (test-dependencies test)
+ (components
+  (extension fp-inlines
+    (inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks") )
+  (extension fp-utils
+    #;(inline-file)
+    (types-file)
+    (component-dependencies fp-inlines)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks") ) ) )

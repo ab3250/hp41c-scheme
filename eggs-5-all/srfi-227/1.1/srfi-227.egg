@@ -1,0 +1,14 @@
+;;; srfi-227.egg -*- scheme -*-
+
+((components (extension srfi-227)
+             (extension srfi-227-definition
+                        (modules (srfi 227 definition))
+                        (source "srfi-227-def.scm")
+                        (component-dependencies srfi-227)))
+ (category lang-exts)
+ (version "1.0")
+ (license "MIT")
+ (author "Shawn Wagner")
+ (synopsis "SRFI 227: Optional Arguments")
+ (dependencies srfi-1)
+ (test-dependencies test))

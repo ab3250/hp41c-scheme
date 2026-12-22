@@ -1,0 +1,10 @@
+# -*- mode: org; -*-
+* TODO untested functions
+  - array-rank
+  - make-array
+  - array-in-bounds?
+  - array-ref
+  - array-set!
+  - <array prototypes>
+* TODO srfi-58
+  to make use of the read notation in the examples

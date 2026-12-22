@@ -1,0 +1,27 @@
+;;;; coops-utils.egg
+
+((synopsis "coops utilities")
+ (version "2.0.0")
+ (category oop)
+ (license "BSD")
+ (author "[[kon lovett]]")
+ (dependencies
+  (srfi-1 "0.1")
+  (srfi-13 "0.1")
+  (coops "1.0")
+  (check-errors "3.0.0"))
+ (test-dependencies test)
+ (components
+  (extension coops-introspection
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks" "-inline-limit" "240") )
+  (extension coops-extras
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks" "-inline-limit" "240") )
+  (extension coops-utils
+    #;(inline-file)
+    (types-file)
+    (component-dependencies coops-introspection coops-extras)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks") ) ) )

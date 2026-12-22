@@ -1,0 +1,7 @@
+((synopsis "GTK-server binding")
+ (author "Felix Winkelmann, Vasilij Schneidermann")
+ (license "GPL3")
+ (category ui)
+ (foreign-dependencies "gtk-server")
+ (components (extension gtk-server
+                        (source-dependencies "gtk-server-impl.scm"))))

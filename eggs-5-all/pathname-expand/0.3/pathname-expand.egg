@@ -1,0 +1,5 @@
+((license "BSD")
+ (category os)
+ (author "The CHICKEN team")
+ (dependencies srfi-13)
+ (components (extension pathname-expand)))

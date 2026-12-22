@@ -1,0 +1,15 @@
+((author "Shiro Kawai (design), Arvydas Silanskas (implementation), Linas Vepštas (implementation), and John Cowan (editor and shepherd)")
+ (maintainer "Peter McGoron")
+ (version "1.0.0")
+ (synopsis "Random data generators")
+ (category data)
+ (license "MIT")
+ (dependencies r7rs srfi-133 srfi-27 srfi-158)
+ (test-dependencies "test")
+ (components (extension srfi-194
+               (source "194.sld")
+               (types-file)
+               (source-dependencies "194-impl.scm"
+                                    "sphere.scm"
+                                    "zipf-zri.scm")
+               (csc-options "-O3" "-R" "r7rs" "-X" "r7rs"))))

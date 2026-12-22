@@ -1,0 +1,8 @@
+;;; records.egg -*- Hen -*-
+
+((synopsis "Procedural record-type interface")
+ (category data)
+ (license "Public Domain")
+ (dependencies srfi-1)
+ (author "David Carlton, Aubrey Jaffer")
+ (components (extension records)))

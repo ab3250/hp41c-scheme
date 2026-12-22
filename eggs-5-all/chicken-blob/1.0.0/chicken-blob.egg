@@ -1,0 +1,6 @@
+((synopsis "a shim egg for chicken-blob")
+ (version "1.0.0")
+ (category misc)
+ (author "felix")
+ (license "BSD")
+ (components))

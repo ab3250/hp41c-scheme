@@ -1,0 +1,14 @@
+((category data)
+ (synopsis "The dumb simple inplace data records without type tag.")
+ (author "Anton Idukov")
+ (license "BSD")
+ (version "1.0.2")
+ (dependencies vector-lib)
+ (test-dependencies test)
+ (distribution-files "rv.scm"
+                     "record-vector.scm"
+                     "tests/run.scm"
+                     "examples/recalc.scm")
+ (components (extension record-vector)
+             (scheme-include rv.scm))
+)

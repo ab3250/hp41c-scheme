@@ -1,0 +1,10 @@
+((synopsis
+   "two continuation interfaces")
+ (category lang-exts)
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (author "Juergen Lorenz")
+ (version "1.2")
+ (components (extension continuations (csc-options "-d0" "-O3"))))
+
+

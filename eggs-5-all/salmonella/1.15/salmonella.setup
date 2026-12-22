@@ -1,0 +1,13 @@
+;;;; -*- Hen -*-
+
+(install-script
+ 'salmonella
+ "salmonella"
+ '((version 1.15)
+   (documentation "salmonella.html")))
+
+(install-script
+ 'salmonella-log2atom
+ "salmonella-log2atom"
+ '((version 1.15)
+   (documentation "salmonella.html")))

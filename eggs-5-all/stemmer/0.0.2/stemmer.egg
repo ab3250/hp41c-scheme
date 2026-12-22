@@ -1,0 +1,7 @@
+((category data)
+ (author "Moritz Heidkamp")
+ (license "BSD")
+ (synopsis "Bindings for the Snowball project's libstemmer")
+ (test-dependencies test)
+ (foreign-dependencies libstemmer "http://snowball.tartarus.org/")
+ (components (extension stemmer)))

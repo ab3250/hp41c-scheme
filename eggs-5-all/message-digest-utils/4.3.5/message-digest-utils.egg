@@ -1,0 +1,53 @@
+;;;; message-digest-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Message Digest Support")
+ (version "4.3.5")
+ (category crypt)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies blob-utils string-utils memory-mapped-files
+               message-digest-primitive
+               (message-digest-type "4.3.0")
+               (check-errors "3.6.0"))
+ (test-dependencies test)
+ (components
+  (scheme-include types.incl
+   (files "message-digest.types.scm"))
+  (extension message-digest-utils
+    (types-file)
+    (component-dependencies
+      message-digest-chunk message-digest-support message-digest-byte-vector
+      message-digest-int message-digest-srfi-4 message-digest-update-item
+      message-digest-item message-digest-port)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks"))
+  (extension message-digest-chunk
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks"))
+  (extension message-digest-support
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks"))
+  (extension message-digest-byte-vector
+    (types-file)
+    (component-dependencies message-digest-support)
+    (csc-options "-O3" "-d1" "-strict-types"  "-no-procedure-checks" "-no-bound-checks"))
+  (extension message-digest-int
+    (types-file)
+    (component-dependencies message-digest-support)
+    (csc-options "-O3" "-d1" "-strict-types"  "-no-procedure-checks" "-no-bound-checks"))
+  (extension message-digest-srfi-4
+    (types-file)
+    (component-dependencies message-digest-byte-vector message-digest-support)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks"))
+  (extension message-digest-update-item
+    (types-file)
+    (component-dependencies message-digest-chunk message-digest-support)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks"))
+  (extension message-digest-item
+    (types-file)
+    (component-dependencies message-digest-update-item)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings"))
+  (extension message-digest-port
+    (types-file)
+    (component-dependencies message-digest-item message-digest-byte-vector)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks")) ) )

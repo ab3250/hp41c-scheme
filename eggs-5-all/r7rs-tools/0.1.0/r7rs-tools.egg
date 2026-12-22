@@ -1,0 +1,8 @@
+((synopsis "\"Pure\" r7rs compiler and interpreter")
+ (category tools)
+ (author "Diego A. Mundo")
+ (license "public domain")
+ (dependencies r7rs srfi-1)
+ (components (program r7csi (csc-options "-O3" "-d0"))
+             (extension r7rs-env)
+             (program r7csc (csc-options "-O3" "-d0"))))

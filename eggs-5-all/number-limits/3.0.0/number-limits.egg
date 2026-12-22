@@ -1,0 +1,11 @@
+((category math)
+ (version "3.0.0")
+ (author "[[kon lovett]]")
+ (license "BSD")
+ (synopsis "Limit constants for numbers")
+ (test-dependencies test)
+ (components
+  (extension int-limits)
+  (extension float-limits)
+  (extension number-limits
+    (component-dependencies int-limits float-limits))))

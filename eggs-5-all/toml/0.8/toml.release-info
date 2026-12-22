@@ -1,0 +1,6 @@
+;; -*- Scheme -*-
+(repo git "https://gitea.lyrion.ch/Chicken/toml.git")
+(uri targz "https://gitea.lyrion.ch/Chicken/toml/archive/{egg-release}.tar.gz")
+(release "0.8")
+(release "0.7")
+(release "0.6")

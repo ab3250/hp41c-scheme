@@ -1,0 +1,16 @@
+;; -*- mode: scheme -*-
+((author "Daniel Ziltener")
+ (synopsis "A Chicken binding to read TOML configuration files")
+ (category parsing)
+ (license "MIT")
+ (version "0.8")
+ (dependencies r7rs rfc3339 coops)
+ (test-dependencies test)
+
+ (components
+  (c-object tomlc99/toml
+            (source "tomlc99/toml.c"))
+  (extension toml
+             (objects tomlc99/toml)
+             (csc-options "-X" "r7rs" "-R" "r7rs" "-K" "prefix" "-sJ"
+                          "-Itomlc99"))))

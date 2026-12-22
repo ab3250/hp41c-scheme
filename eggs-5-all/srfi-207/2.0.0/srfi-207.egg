@@ -1,0 +1,25 @@
+((author "Daphne Preston-Kendal, John Cowan, & Wolfgang Corcoran-Mathe")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (synopsis "SRFI-207: String-notated bytevectors")
+ (version "2.0.0")
+ (category data)
+ (dependencies srfi-1 srfi-13 srfi-151 r7rs)
+ (test-dependencies srfi-1 test)
+ (license "MIT")
+ (components
+  (extension srfi.207.core
+   (types-file)
+   (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d1"))
+  (extension srfi.207.base64
+   (types-file)
+   (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d1"))
+  (extension srfi.207.read
+   (types-file)
+   (csc-options "-X" "r7rs" "-R" "r7rs"))
+  (extension srfi.207.extensions
+   (types-file)
+   (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d1"))
+  (extension
+   srfi-207
+   (types-file)
+   (csc-options "-X" "r7rs" "-R" "r7rs"))))

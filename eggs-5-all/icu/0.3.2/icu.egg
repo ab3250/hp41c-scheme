@@ -1,0 +1,8 @@
+((author "Diego A. Mundo")
+ (synopsis "Chicken bindings to the ICU unicode library")
+ (category parsing)
+ (license "unicode")
+ (dependencies utf8 srfi-13 srfi-1 foreigners chalk)
+ (components
+  (extension icu
+             (csc-options -O3 -X chalk -L "`pkg-config --libs icu-uc`"))))

@@ -1,0 +1,21 @@
+(pontiff :name test-generative
+         :version {0 0 6}
+         :pontiff-version {0 1 0}
+         :synopsis "quickcheck-like testing for test"
+         :authors ["David Krentzlin"]
+         :maintainers ["alice maz"]
+         :license "GPLv3"
+         :repository (pontiff:repository :name test-generative :vcs git :url "https://github.com/alicemaz/test-generative")
+         :category test
+         :tags []
+         :source-dir "."
+         :test-dir ""
+         :csc-flags ["-optimize-level" "2" "-debug-level" "0" "-no-warnings"]
+         :cc clang
+         :ld lld
+         :artifacts [(pontiff:library :name test-generative :root test-generative)]
+         :tests []
+         :dependencies []
+         :resolver alice
+         :egg-dependencies [test srfi-1]
+         :egg-resolver chicken-install)

@@ -1,0 +1,41 @@
+;;;; geo-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Geographic Utilities")
+ (version "1.2.3")
+ (category math)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-1 vector-lib mathh (check-errors "3.6.0") symbol-utils)
+ (test-dependencies test test-utils)
+ (component-options
+  (csc-options
+    "-O3" "-d1" "-strict-types"
+    "-no-procedure-checks-for-toplevel-bindings"
+    "-no-procedure-checks-for-usual-bindings") )
+ (components
+  (extension geopoint
+    (types-file) )
+  (extension geobox
+    (types-file)
+    (component-dependencies geopoint) )
+  (extension geopolygon
+    (types-file)
+    (component-dependencies geopoint geobox) )
+  (extension geo-utils
+    (types-file)
+    (component-dependencies geopoint) )
+  (extension geo-dms
+    (types-file)
+    (component-dependencies geopoint) )
+  ;NOTE/FIXME w/ file "trunk/geo-utils":
+  ;"-debug" "p"
+  (extension geopoint-utils
+    (types-file)
+    (component-dependencies geopoint geopolygon geo-utils) )
+  (extension geo-globe
+    (types-file)
+    (component-dependencies geopoint geopoint-utils) )
+  (extension geo-earth
+    (types-file)
+    (component-dependencies geo-globe) ) ) )

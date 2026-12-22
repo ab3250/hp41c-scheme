@@ -1,0 +1,9 @@
+((author "Moritz Heidkamp")
+ (license "BSD")
+ (category web)
+ (dependencies srfi-1 matchable)
+ (test-dependencies test)
+ (platform (or unix linux windows))
+ (components
+  (extension scss)
+  (program scss2css)))

@@ -1,0 +1,10 @@
+;;;; -*- scheme -*-
+;;;; format.meta
+
+((synopsis "Common-Lisp style formatted output")
+ (author "Dirk Lutzebeck")
+ (license "Public Domain")
+ (maintainer "felix winkelmann, kon lovett")
+ (build-dependencies srfi-13)
+ (category io)
+ (components (extension format (csc-options "-O2" "-d1"))))

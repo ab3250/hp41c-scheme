@@ -1,0 +1,9 @@
+;;; -*- scheme -*-
+((synopsis "Helpers for programs that dispatch commands")
+ (author "Mario Domenech Goulart")
+ (license "BSD")
+ (category tools)
+ (component-options
+  (csc-options "-O3" "-d1"))
+ (components
+  (extension commands)))

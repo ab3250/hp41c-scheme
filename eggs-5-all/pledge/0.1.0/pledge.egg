@@ -1,0 +1,8 @@
+((synopsis "Bindings for OpenBSD's pledge(2)")
+ (author "Evan Hanson")
+ (category os)
+ (license "BSD")
+ (platform openbsd)
+ (build-dependencies module-declarations)
+ (component-options (csc-options "-O3" "-d0" "-X" "module-declarations"))
+ (components (extension pledge)))

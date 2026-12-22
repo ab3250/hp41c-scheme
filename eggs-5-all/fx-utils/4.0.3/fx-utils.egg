@@ -1,0 +1,18 @@
+;;;; fx-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "fx utilities")
+ (version "4.0.3")
+ (category math)
+ (author "Kon Lovett")
+ (license "BSD")
+ (test-dependencies test)
+ (components
+  (extension fx-inlines
+    (inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension fx-utils
+    (types-file)
+    (component-dependencies fx-inlines)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") ) ) )

@@ -1,0 +1,16 @@
+(import
+  (chicken port)
+  (chicken file)
+  srfi-1
+  (chicken process-context)
+  (chicken string)
+  (chicken pretty-print)
+  (rename match-generics (define-dx define))
+  define-options
+  (chicken file posix)
+  (chicken io)
+  brev-separate
+  scsh-process
+  (chicken process-context posix))
+
+(include "zshbrev.brev")

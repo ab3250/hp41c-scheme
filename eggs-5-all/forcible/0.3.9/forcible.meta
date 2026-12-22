@@ -1,0 +1,8 @@
+;; -*- mode: Scheme; -*-
+((category hell)
+ (license "BSD")
+ (author "Jörg F. Wittenberger")
+ (synopsis "Thread- and exception aware, lazy-looking synchronization with timeouts - extending srfi-45")
+ (doc-from-wiki)
+ (needs pigeon-hole simple-timer)
+ (files "forcible.meta" "forcible.setup" "forcible.scm"))

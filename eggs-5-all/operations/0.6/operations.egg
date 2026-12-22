@@ -1,0 +1,10 @@
+;;; utf8.egg -*- Hen -*-
+
+((synopsis "The T object system")
+ (category oop)
+ (license "BSD")
+ (author "Felix Winkelmann")
+ (dependencies srfi-1)
+ (test-dependencies test)
+ (components
+   (extension operations)))

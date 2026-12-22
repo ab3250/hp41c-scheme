@@ -1,0 +1,7 @@
+((synopsis "Make tweaks and changes to sexp trees")
+ (author "Idiomdrottning")
+ (category lang-exts)
+ (license "BSD 1-clause")
+ (dependencies strse srfi-1 sxml-transforms)
+ (test-dependencies brev-separate)
+ (components (extension fix-me-now)))

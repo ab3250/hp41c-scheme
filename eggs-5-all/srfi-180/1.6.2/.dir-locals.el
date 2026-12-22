@@ -1,0 +1,5 @@
+((nil . ((geiser-default-implementation . chicken)
+         (geiser-scheme-implementation . chicken)
+         (geiser-active-implementations . (chicken))
+         (org-confirm-babel-evaluate . nil)))
+ (org . ((org-confirm-babel-evaluate . nil))))

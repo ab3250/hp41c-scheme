@@ -1,0 +1,8 @@
+;;; spiffy-cookies.meta -*- scheme -*-
+
+((egg "spiffy-cookies.egg")
+ (synopsis "Procedures for managing cookies")
+ (author "Mario Domenech Goulart")
+ (license "BSD")
+ (category web)
+ (depends spiffy intarweb))

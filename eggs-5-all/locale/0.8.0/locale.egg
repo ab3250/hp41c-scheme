@@ -1,0 +1,55 @@
+;;;; locale.egg  -*- Scheme -*-
+;;;; Kon Lovett, Mar '19
+
+((synopsis "Provides locale operations")
+ (version "0.8.0")
+ (category os)
+ (author "[[kon lovett]]")
+ (license "BSD")
+ (dependencies
+	(regex "2.0")
+	(check-errors "3.1.0"))
+ (test-dependencies test)
+ (components
+  (extension locale-components
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension locale-categories
+    #;(inline-file)
+    (types-file)
+    (component-dependencies locale-components)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension locale-posix
+    #;(inline-file)
+    (types-file)
+    (component-dependencies locale-categories locale-components)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension locale-timezone
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension locale-builtin
+    #;(inline-file)
+    (types-file)
+    (component-dependencies
+      locale-posix
+      locale-categories locale-components
+      locale-timezone)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension locale-current
+    #;(inline-file)
+    (types-file)
+    (component-dependencies
+      locale-builtin locale-posix
+      locale-categories locale-components)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension locale
+    #;(inline-file)
+    (types-file)
+    (component-dependencies
+      locale-builtin locale-posix
+      locale-categories locale-components
+      locale-timezone
+      locale-current)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") ) ) )

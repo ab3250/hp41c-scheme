@@ -1,0 +1,81 @@
+;; © 2023 Idiomdrottning, BSD-1, see COPYING for details
+(import acetone)
+
+(define ((lm line) startre type)
+  (with (string-append "^" startre)
+   (aif (strse line (truly it) "")
+	(list type it)
+	#f)))
+
+(define state (make-parameter #f))
+
+(define (url-title (= (fn (strse x (only first (+ space)) " ")) str))
+  (aif (substring-index " " str)
+       (list (substring str 0 it)
+	     (substring str (add1 it)))
+       (list str str)))
+
+(define (l->l x) x)
+(define (l->l ('link (= url-title (url title))))
+  `(li (a (@ (href ,url)) ,title)))
+
+(define (get-type line)
+  (l->l
+   (aif (any (lm line)
+	     '("```" "###[ \t]*" "##[ \t]*" "#[ \t]*" "\\* " "=>[ \t]+" "> ?" "$")
+	     '(pre h3 h2 h1 li link blockquote blank))
+	it `(para ,line))))
+
+(define (transform _ _) (niy))
+
+(define (transform #f (and header ((or 'h1 'h2 'h3) line)))
+  header)
+
+(define (transform #f (and entry ('li line)))
+  (state 'li)
+  (values #:open 'ul entry))
+
+(define (transform 'li (and entry ('li line)))
+  entry)
+
+(define (transform (and pl (or 'blockquote 'para)) (pl line))
+  (values '(br) line))
+
+(define (transform '#f ('para line))
+  (state 'para)
+  (values #:open 'p line))
+
+(define (transform '#f ('blockquote line))
+  (state 'blockquote)
+  (values #:open 'blockquote line))
+
+(define (transform (not 'pre) ('pre line))
+  (state 'pre) (values #:open 'pre))
+
+(define (transform (and pl (or 'para 'li 'blockquote))
+		   (and tl ((not pl) line)))
+  (state #f)
+  (->>* (transform #f tl) (values #:close)))
+
+(define (transform _ ('blank _)) (void))
+
+(define (transform (or 'para 'li 'blockquote) ('blank _)) (state #f) #:close)
+
+(define (transform 'pre ('pre line))
+  (state #f) (values #:close))
+
+(define (transform 'pre ((not 'pre) line))
+  (string-append line "\n"))
+
+(define (handle line)
+  (transform (state) (get-type line)))
+
+(define (geminih)
+  (geminih (read-lines)))
+
+(define (geminih (? string? str))
+  (geminih (string-split str "\n" #t)))
+
+(define (geminih (? list? lines))
+  (state #f)
+  (parse handle lines))

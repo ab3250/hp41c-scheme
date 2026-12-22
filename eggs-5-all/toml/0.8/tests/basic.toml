@@ -1,0 +1,7 @@
+name = "TOML"
+language = "Chicken Scheme"
+has-bool = true
+int = 5
+double = 10.8
+timestamp = 1979-05-27T07:32:00Z
+timezone = 1979-05-27T07:32:00-02:00

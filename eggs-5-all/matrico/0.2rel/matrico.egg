@@ -1,0 +1,10 @@
+;;;; matrico.egg
+
+((version "0.2")
+ (synopsis "A flonum matrix module for CHICKEN Scheme.")
+ (author "Christian Himpe")
+ (category math)
+ (license "ZLIB-Acknowledgement")
+ (components (extension matrico (csc-options "-O4" "-d0" "-C" "-O2")))
+)
+

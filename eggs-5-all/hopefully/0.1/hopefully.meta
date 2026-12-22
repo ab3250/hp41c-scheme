@@ -1,0 +1,8 @@
+;; -*- mode: Scheme; -*-
+((category hell)
+ (license "BSD")
+ (author "Jörg F. Wittenberger")
+ (synopsis "Simple software transactional memory.")
+ ;(doc-from-wiki)
+ (files "hopefully.meta" "hopefully.setup" "hopefully.scm" "hopefully-intern-atomics.scm")
+ '((version "0.1")))

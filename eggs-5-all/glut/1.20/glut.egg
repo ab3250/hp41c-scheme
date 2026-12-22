@@ -1,0 +1,21 @@
+((synopsis "GLUT bindings")
+ (category graphics)
+ (license "BSD")
+ (dependencies bind)
+ (author "felix winkelmann")
+ (components
+   (extension glut
+              (cond-expand
+                (windows
+                  (link-options "-lopengl32" "-lglu32" "-lglut32"))
+                (macosx
+                  (csc-options "-FGLUT" "-FOpenGL")
+                  (link-options "-L" "-framework GLUT"
+                                "-L" "-framework OpenGL"
+                                "-L" "-framework Foundation"))
+                (openbsd
+                  (csc-options "-I/usr/X11R6/include" "-I/usr/local/include")
+                  (link-options "-L/usr/X11R6/lib" "-L/usr/X11R6/lib"
+                                "-LX11" "-L/usr/local/lib" "-L" "-lglut"))
+                (else
+                  (link-options "-LX11" "-L" "-lglut"))))))

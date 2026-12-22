@@ -1,0 +1,16 @@
+((synopsis "SRFI 170: POSIX API")
+ (author "Chris Bitmead")
+ (maintainer "Chris Bitmead")
+ (category data)
+ (license "MIT")
+ (version "0.16")
+ (dependencies
+   srfi-1
+   srfi-13
+   srfi-19
+   srfi-121
+   chalk)
+; (test-dependencies test)
+ (components
+  (extension srfi-170
+    (csc-options "-X" "chalk"))))

@@ -1,0 +1,7 @@
+;;;; -*- Hen -*-
+
+(install-script
+ 'salmonella
+ "salmonella"
+ '((version 1.5)
+   (documentation "salmonella.html")))

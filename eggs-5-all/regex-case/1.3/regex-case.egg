@@ -1,0 +1,8 @@
+((category lang-exts)
+ (synopsis
+   "Provides an easy to use <code>case</code> construct for regular expression matching")
+ (license "BSD")
+ (dependencies regex)
+ (author "felix")
+ (components (extension regex-case)))
+

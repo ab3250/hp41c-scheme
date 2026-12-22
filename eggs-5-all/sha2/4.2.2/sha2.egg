@@ -1,0 +1,43 @@
+;;;; sha2.egg  -*- Scheme -*-
+;;;; Kon Lovett, Sep '21
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Computes 256-, 385- and 512-bit SHA2 checksums")
+ (version "4.2.2")
+ (category crypt)
+ (author "Aaron D. Gifford and Daishi Kato")
+ (maintainer "Kon Lovett")
+ (license "BSD")
+ (dependencies (message-digest-primitive "4.1.0"))
+ (test-dependencies test message-digest-primitive message-digest-utils)
+ (components
+  (extension sha2
+    (component-dependencies sha256-primitive sha384-primitive sha512-primitive) )
+  (extension sha2-primitive
+    (component-dependencies sha256-primitive sha384-primitive sha512-primitive) )
+  (extension sha2-api
+    (component-dependencies sha256-api sha384-api sha512-api) )
+  (extension sha256-primitive
+    (types-file)
+    (component-dependencies sha256-api)
+    (csc-options "-O4" "-d1" "-no-procedure-checks") )
+  (extension sha384-primitive
+    (types-file)
+    (component-dependencies sha384-api)
+    (csc-options "-O4" "-d1" "-no-procedure-checks") )
+  (extension sha512-primitive
+    (types-file)
+    (component-dependencies sha512-api)
+    (csc-options "-O4" "-d1" "-no-procedure-checks") )
+  (extension sha256-api
+    (types-file)
+    (source-dependencies "sha2-base.h" "sha2-base.c")
+    (csc-options "-O4" "-d1" "-no-procedure-checks") )
+  (extension sha384-api
+    (types-file)
+    (source-dependencies "sha2-base.h" "sha2-base.c")
+    (csc-options "-O4" "-d1" "-no-procedure-checks") )
+  (extension sha512-api
+    (types-file)
+    (source-dependencies "sha2-base.h" "sha2-base.c")
+    (csc-options "-O4" "-d1" "-no-procedure-checks") ) ) )

@@ -1,0 +1,7 @@
+((synopsis "A string DSL")
+ (author "Idiomdrottning")
+ (category lang-exts)
+ (license "BSD 1-clause")
+ (dependencies matchable srfi-13 miscmacros)
+ (test-dependencies srfi-1)
+ (components (extension strse)))

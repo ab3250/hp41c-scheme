@@ -1,0 +1,7 @@
+((synopsis "An implementation of skiplists")
+ (category data)
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (author "[[Juergen Lorenz]]")
+ (version "1.0.2")
+ (components (extension skiplists (modules %skiplists skiplists))))

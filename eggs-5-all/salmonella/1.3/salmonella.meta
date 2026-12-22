@@ -1,0 +1,9 @@
+;;;; -*- Hen -*-
+
+((synopsis "A tool for testing eggs")
+ (author "Mario Domenech Goulart")
+ (license "BSD")
+ (category egg-tools)
+ (doc-from-wiki)
+ (egg "salmonella.egg")
+ (files "salmonella.meta" "salmonella-log2atom.scm" "salmonella" "salmonella.setup"))

@@ -1,0 +1,34 @@
+;;;; check-errors.egg
+
+((synopsis "Argument checks & errors")
+ (version "3.0.0")
+ (category misc)
+ (license "BSD")
+ (author "[[kon lovett]]")
+ ;(dependencies)
+ (test-dependencies test)
+ (components
+  (extension type-errors
+    #;(inline-file)
+    (types-file)
+    (csc-options "-no-procedure-checks" "-no-bound-checks") )
+  (extension type-checks
+    #;(inline-file)
+    (types-file)
+    (component-dependencies type-errors)
+    (csc-options "-O3" "-d1" "-no-procedure-checks" "-no-bound-checks") )
+  (extension srfi-4-errors
+    #;(inline-file)
+    (types-file)
+    (component-dependencies type-errors)
+    (csc-options "-no-procedure-checks" "-no-bound-checks") )
+  (extension srfi-4-checks
+    #;(inline-file)
+    (types-file)
+    (component-dependencies type-checks srfi-4-errors)
+    (csc-options "-O3" "-d1" "-no-procedure-checks" "-no-bound-checks") )
+  (extension check-errors
+    #;(inline-file)
+    (types-file)
+    (component-dependencies type-checks type-errors srfi-4-checks srfi-4-errors)
+    (csc-options "-O3" "-d1" "-no-procedure-checks" "-no-bound-checks") ) ) )

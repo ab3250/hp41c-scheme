@@ -1,0 +1,8 @@
+((synopsis "A reader extension providing Gauche style literals for SRFI-14 char-sets")
+ (category lang-exts)
+ (license "BSD")
+ (author "Moritz Heidkamp")
+ (maintainer "The CHICKEN Team")
+ (test-dependencies test srfi-1)
+ (dependencies srfi-14)
+ (components (extension char-set-literals)))

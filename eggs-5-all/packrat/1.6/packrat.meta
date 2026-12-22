@@ -1,0 +1,10 @@
+;;; packrat.meta -*- Scheme -*-
+
+((synopsis "A packrat parsing library")
+ (category parsing)
+ (license "MIT")
+ (eggdoc "doc.scm")
+ (author "Tony Garnock-Jones")
+ (maintainer "felix winkelmann")
+ 
+ (files "doc.scm" "packrat.meta" "packrat.scm" "packrat.release-info" "packrat.setup"))

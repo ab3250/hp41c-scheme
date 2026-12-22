@@ -1,0 +1,9 @@
+;; -*- scheme -*-
+
+((license "BSD")
+ (author "Jim Ursetto")
+ (synopsis "RFC3339 datetime parser")
+ (dependencies matchable regex)
+ (test-dependencies test)
+ (category parsing)
+ (components (extension rfc3339 (csc-options "-O3" "-d0"))))

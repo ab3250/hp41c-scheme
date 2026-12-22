@@ -1,0 +1,13 @@
+; vim: ft=scheme
+((author "siiky")
+ (license "unlicense")
+ (synopsis "Greedy solver for the coin change problem")
+ (version "1.0.1")
+ (category data)
+ (dependencies srfi-1)
+ (test-dependencies test)
+ (components
+   (extension coin-change
+              (types-file)
+              (modules coin-change)
+              (source coin-change.scm))))

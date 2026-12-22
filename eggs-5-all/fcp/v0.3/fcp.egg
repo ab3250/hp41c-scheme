@@ -1,0 +1,12 @@
+;;;; fcp.meta -*- Scheme -*-
+
+((synopsis "Very basic interface to freenet FCP")
+ (category net)
+ (license "BSD")
+ (author "Matt Welland")
+ (maintainer "Matt Welland")
+ (dependencies srfi-1 srfi-18 srfi-69 base64 regex matchable)
+ ;; (test-dependencies test)
+ (components (extension fcp))
+ ;; (uri targz "https://www.kiatoa.com/fossils/freenet/tarball/{egg-name}.tar.gz?uuid=v{egg-release}")
+ )

@@ -1,0 +1,3 @@
+(repo git "https://software.mcgoron.com/peter/srfi-228")
+(uri targz "https://files.mcgoron.com/chicken/srfi-228/1.0.0.tar.gz")
+(release "1.0.0")

@@ -1,0 +1,9 @@
+;;; object-evict.egg -*- Scheme -*- vim: ft=scheme:
+
+((synopsis "Evict data to unmanaged memory")
+ (category data)
+ (license "BSD")
+ (dependencies srfi-69)
+ (author "The CHICKEN Team")
+ (components (extension object-evict (types-file (predefined)))))
+

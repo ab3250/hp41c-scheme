@@ -1,0 +1,8 @@
+((synopsis "advisory locking mechanism based on standard file operations")
+ (category os)
+ (author "Olin Shivers")
+ (maintainer "felix")
+ (license "BSD")
+ (dependencies srfi-13 srfi-18)
+ (components (extension dot-locking)))
+

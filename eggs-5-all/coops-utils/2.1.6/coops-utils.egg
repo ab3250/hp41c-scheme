@@ -1,0 +1,32 @@
+;;;; coops-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "coops utilities")
+ (version "2.1.6")
+ (category oop)
+ (license "BSD")
+ (author "Kon Lovett")
+ (dependencies
+  srfi-1
+  srfi-13
+  check-errors
+  (coops "1.3"))
+ (test-dependencies test)
+ (components
+  #; ;imports format, not (chicken format)
+  (extension closure-raw-introspection
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension coops-introspection
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension coops-describe
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension coops-extras
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension coops-utils
+    (types-file)
+    (component-dependencies coops-describe coops-introspection coops-extras)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") ) ) )

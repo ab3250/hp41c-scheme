@@ -1,0 +1,13 @@
+;;; ssax.meta -*- Scheme -*-
+
+((synopsis "Oleg Kiselyov's XML parser")
+ (license "Public Domain")
+ (category xml)
+ (dependencies input-parse srfi-1 srfi-13)
+ (author "Oleg Kiselyov, ported to CHICKEN by Kirill Lisovsky, packaged as an extension by <a href=\"mailto:felix@call-with-current-continuation.org\">felix</a>")
+ (components (extension ssax
+                        (source "ssax-chicken.scm")
+                        (source-dependencies "SSAX.scm"
+                                             "myenv-chicken.scm"
+                                             "look-for-str.scm"
+                                             "html-entity-codes.scm"))))

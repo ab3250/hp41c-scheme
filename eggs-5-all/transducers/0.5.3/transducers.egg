@@ -1,0 +1,81 @@
+;; -*- Hen -*- vim: ft=scheme
+
+((synopsis "Transducers for working with foldable data types.")
+ (version "0.5.3")
+ (license "MIT")
+ (category data)
+ (dependencies r7rs
+               srfi-1
+               srfi-128
+               srfi-133
+               srfi-146
+               srfi-160
+               check-errors)
+ (test-dependencies test)
+ (author "Jeremy Steward")
+ (components
+   (extension
+     transducers.base
+     (source src/transducers.base.sld)
+     (source-dependencies "src/transducers.base.exports.scm")
+     (types-file)
+     (inline-file)
+     (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d2"))
+
+   (extension
+     transducers.lists
+     (source src/transducers.lists.sld)
+     (source-dependencies "src/transducers.lists.exports.scm")
+     (component-dependencies transducers.base)
+     (types-file)
+     (inline-file)
+     (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d2"))
+
+   (extension
+     transducers.vectors
+     (source src/transducers.vectors.sld)
+     (source-dependencies "src/transducers.vectors.exports.scm")
+     (component-dependencies transducers.base)
+     (types-file)
+     (inline-file)
+     (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d2"))
+
+   (extension
+     transducers.ports
+     (source src/transducers.ports.sld)
+     (source-dependencies "src/transducers.ports.exports.scm")
+     (component-dependencies transducers.base)
+     (types-file)
+     (inline-file)
+     (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d2"))
+
+   (extension
+     transducers.numbers
+     (source src/transducers.numbers.sld)
+     (source-dependencies "src/transducers.numbers.exports.scm")
+     (component-dependencies transducers.base)
+     (types-file)
+     (inline-file)
+     (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d2"))
+
+   (extension
+     transducers.mappings
+     (source src/transducers.mappings.sld)
+     (source-dependencies "src/transducers.mappings.exports.scm")
+     (component-dependencies transducers.base)
+     (types-file)
+     (inline-file)
+     (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d2"))
+
+   (extension
+     transducers
+     (source src/transducers.sld)
+     (component-dependencies transducers.base
+                             transducers.lists
+                             transducers.vectors
+                             transducers.ports
+                             transducers.numbers
+                             transducers.mappings)
+     (types-file)
+     (inline-file)
+     (csc-options "-X" "r7rs" "-R" "r7rs" "-O3" "-d2"))))

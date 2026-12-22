@@ -1,0 +1,35 @@
+;;;; apropos.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "CHICKEN apropos")
+ (version "3.11.3")
+ (category misc)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies utf8 srfi-1 (symbol-utils "2.6.0") (check-errors "3.4.0"))
+ (test-dependencies test test-utils)
+ (components
+  #; ;included
+  (extension symbol-table-access
+    (types-file)
+    (csc-options "-O3" "-d0" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  #; ;included
+  (extension symbol-access
+    (types-file)
+    (csc-options "-O3" "-d0" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  #; ;included
+  (extension symbol-environment-access
+    (types-file)
+    #; ;included
+    (component-dependencies symbol-table-access)
+    (csc-options "-O3" "-d0" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension apropos-api
+    (types-file)
+    #; ;included
+    (component-dependencies symbol-access symbol-environment-access)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension apropos-csi
+    (component-dependencies apropos-api)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks") )
+  (extension apropos
+    (component-dependencies apropos-csi apropos-api) ) ) )

@@ -1,0 +1,108 @@
+(cond-expand
+  (chicken-4
+   (use simple-md5 test files))
+  (chicken-5
+   (import (chicken file)
+           simple-md5
+           test)))
+
+(test-begin "MD5")
+
+(test-group "MD5 Strings"
+  (test-group "RFC1321 tests"
+    (test "d41d8cd98f00b204e9800998ecf8427e" (string->md5sum ""))
+    (test "0cc175b9c0f1b6a831c399e269772661" (string->md5sum "a"))
+    (test "900150983cd24fb0d6963f7d28e17f72" (string->md5sum "abc"))
+    (test "f96b697d7cb7938d525a2f31aaf161d0" (string->md5sum "message digest"))
+    (test "c3fcd3d76192e4007dfb496cca67e13b" (string->md5sum "abcdefghijklmnopqrstuvwxyz"))
+    (test "d174ab98d277d9f5a5611c2c9f419d9f" (string->md5sum "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"))
+    (test "57edf4a22be3c955ac49da2e2107b67a" (string->md5sum "12345678901234567890123456789012345678901234567890123456789012345678901234567890")))
+
+  ;; These tests from "a fast implementation of MD5" for CL:
+  ;; http://www.pmsf.de/resources/lisp/MD5.html
+  (test-group "Padding tests"
+    ;; From padding bug report by Edi Weitz
+    (test "d734945e5930bb28859ccd13c830358b" (string->md5sum "1631901HERR BUCHHEISTERCITROEN NORD1043360796beckenbauer"))
+    ;; Test padding for strings from 0 to 69*8 bits in size.
+    (test "d41d8cd98f00b204e9800998ecf8427e" (string->md5sum ""))
+    (test "0cc175b9c0f1b6a831c399e269772661" (string->md5sum "a"))
+    (test "4124bc0a9335c27f086f24ba207a4912" (string->md5sum "aa"))
+    (test "47bce5c74f589f4867dbd57e9ca9f808" (string->md5sum "aaa"))
+    (test "74b87337454200d4d33f80c4663dc5e5" (string->md5sum "aaaa"))
+    (test "594f803b380a41396ed63dca39503542" (string->md5sum "aaaaa"))
+    (test "0b4e7a0e5fe84ad35fb5f95b9ceeac79" (string->md5sum "aaaaaa"))
+    (test "5d793fc5b00a2348c3fb9ab59e5ca98a" (string->md5sum "aaaaaaa"))
+    (test "3dbe00a167653a1aaee01d93e77e730e" (string->md5sum "aaaaaaaa"))
+    (test "552e6a97297c53e592208cf97fbb3b60" (string->md5sum "aaaaaaaaa"))
+    (test "e09c80c42fda55f9d992e59ca6b3307d" (string->md5sum "aaaaaaaaaa"))
+    (test "d57f21e6a273781dbf8b7657940f3b03" (string->md5sum "aaaaaaaaaaa"))
+    (test "45e4812014d83dde5666ebdf5a8ed1ed" (string->md5sum "aaaaaaaaaaaa"))
+    (test "c162de19c4c3731ca3428769d0cd593d" (string->md5sum "aaaaaaaaaaaaa"))
+    (test "451599a5f9afa91a0f2097040a796f3d" (string->md5sum "aaaaaaaaaaaaaa"))
+    (test "12f9cf6998d52dbe773b06f848bb3608" (string->md5sum "aaaaaaaaaaaaaaa"))
+    (test "23ca472302f49b3ea5592b146a312da0" (string->md5sum "aaaaaaaaaaaaaaaa"))
+    (test "88e42e96cc71151b6e1938a1699b0a27" (string->md5sum "aaaaaaaaaaaaaaaaa"))
+    (test "2c60c24e7087e18e45055a33f9a5be91" (string->md5sum "aaaaaaaaaaaaaaaaaa"))
+    (test "639d76897485360b3147e66e0a8a3d6c" (string->md5sum "aaaaaaaaaaaaaaaaaaa"))
+    (test "22d42eb002cefa81e9ad604ea57bc01d" (string->md5sum "aaaaaaaaaaaaaaaaaaaa"))
+    (test "bd049f221af82804c5a2826809337c9b" (string->md5sum "aaaaaaaaaaaaaaaaaaaaa"))
+    (test "ff49cfac3968dbce26ebe7d4823e58bd" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaa"))
+    (test "d95dbfee231e34cccb8c04444412ed7d" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "40edae4bad0e5bf6d6c2dc5615a86afb" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "a5a8bfa3962f49330227955e24a2e67c" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "ae791f19bdf77357ff10bb6b0e97e121" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "aaab9c59a88bf0bdfcb170546c5459d6" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "b0f0545856af1a340acdedce23c54b97" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "f7ce3d7d44f3342107d884bfa90c966a" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "59e794d45697b360e18ba972bada0123" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "3b0845db57c200be6052466f87b2198a" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "5eca9bd3eb07c006cd43ae48dfde7fd3" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "b4f13cb081e412f44e99742cb128a1a5" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "4c660346451b8cf91ef50f4634458d41" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "11db24dc3f6c2145701db08625dd6d76" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "80dad3aad8584778352c68ab06250327" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "1227fe415e79db47285cb2689c93963f" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "8e084f489f1bdf08c39f98ff6447ce6d" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "08b2f2b0864bac1ba1585043362cbec9" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "4697843037d962f62a5a429e611e0f5f" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "10c4da18575c092b486f8ab96c01c02f" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "af205d729450b663f48b11d839a1c8df" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "0d3f91798fac6ee279ec2485b25f1124" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "4c3c7c067634daec9716a80ea886d123" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "d1e358e6e3b707282cdd06e919f7e08c" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "8c6ded4f0af86e0a7e301f8a716c4363" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "4c2d8bcb02d982d7cb77f649c0a2dea8" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "bdb662f765cd310f2a547cab1cfecef6" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "08ff5f7301d30200ab89169f6afdb7af" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "6eb6a030bcce166534b95bc2ab45d9cf" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "1bb77918e5695c944be02c16ae29b25e" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "b6fe77c19f0f0f4946c761d62585bfea" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "e9e7e260dce84ffa6e0e7eb5fd9d37fc" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "eced9e0b81ef2bba605cbc5e2e76a1d0" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "ef1772b6dff9a122358552954ad0df65" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "3b0c8ac703f828b04c6c197006d17218" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "652b906d60af96844ebd21b674f35e93" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "dc2f2f2462a0d72358b2f99389458606" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "762fc2665994b217c52c3c2eb7d9f406" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "cc7ed669cf88f201c3297c6a91e1d18d" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "cced11f7bbbffea2f718903216643648" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "24612f0ce2c9d2cf2b022ef1e027a54f" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "b06521f39153d618550606be297466d5" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "014842d480b571495a4a0363793f7367" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "c743a45e0d2e6a95cb859adae0248435" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "def5d97e01e1219fb2fc8da6c4d6ba2f" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "92cb737f8687ccb93022fdb411a77cca" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "a0d1395c7fb36247bfe2d49376d9d133" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+    (test "ab75504250558b788f99d1ebd219abf2" (string->md5sum "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))))
+
+(test-group "MD5sum of files"
+  (let ((file (create-temporary-file)))
+    (with-output-to-file file
+      (lambda () (display "message digest")))
+
+    (test "f96b697d7cb7938d525a2f31aaf161d0" (file-md5sum file))
+    (delete-file* file)))
+
+(test-end)
+
+(test-exit)

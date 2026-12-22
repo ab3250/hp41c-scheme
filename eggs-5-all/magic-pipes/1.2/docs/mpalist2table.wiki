@@ -1,0 +1,27 @@
+<h1><nowiki><tt>mpalist2table [-H] <i>[key|(key default)]...</i></nowiki></h1>
+
+Accepts alists on standard input, and converts them to a table
+(sequence of list s-exprs with the same length) by extracting a list
+of keys specified on the command line.
+
+If a default is given for a key, then that default value is output in
+the given column of the table when the key is missing from an input
+alist. Otherwise, an error is signalled if the key is missing.
+
+If the <tt>-H</tt> flag is provided, then the list of keys is output
+as an initial header row before the alist conversion begins.
+
+This useful for interoperating between mpcsv and mpsqlite.
+
+<h2>Examples</h2>
+
+<pre>$ echo '((a . 1) (b . 2))' | mpalist2table a b
+(1 2)</pre>
+
+<pre>$ echo '((a . 1) (b . 2))' | mpalist2table -H a b
+(a b)
+(1 2)</pre>
+
+<pre>$ echo '((a . 1) (b . 2)) ((a . 123))' | mpalist2table a '(b #f)'
+(1 2)
+(123 #f)</pre>

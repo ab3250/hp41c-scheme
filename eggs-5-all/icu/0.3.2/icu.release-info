@@ -1,0 +1,7 @@
+;; -*- mode: scheme -*-
+(uri targz "https://code.dieggsy.com/{egg-name}/snapshot/{egg-name}-{egg-release}.tar.gz")
+(release "0.3.2") ; Document with chalk
+(release "0.3.1") ; Fix issue with utf8 reexports
+(release "0.3.0") ; Slight API change
+(release "0.2.0") ; Make string-normalize form parameter optional
+(release "0.1.0") ; Initial version

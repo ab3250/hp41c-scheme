@@ -1,0 +1,13 @@
+;;; -*- Scheme -*-
+
+(
+ (synopsis "SRFI-42 Comprehensions for SRFI-4 Vectors")
+ (license "SRFI")
+ (dependencies srfi-42)
+ (test-dependencies srfi-1 test)
+ (category data)
+ (author "Will Farr")
+ (maintainer "Ivan Raikov")
+ (components (extension srfi-4-comprehensions))
+ )
+

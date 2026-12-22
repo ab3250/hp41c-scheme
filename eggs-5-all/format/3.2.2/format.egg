@@ -1,0 +1,10 @@
+;;;; format.egg  -*- scheme -*-
+
+((synopsis "Common-Lisp style formatted output")
+ (version "3.2.2")
+ (author "Dirk Lutzebeck")
+ (license "Public Domain")
+ (maintainer "Felix Winkelmann, Kon Lovett")
+ (dependencies srfi-13)
+ (category io)
+ (components (extension format (csc-options "-O3" "-d1"))))

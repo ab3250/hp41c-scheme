@@ -1,0 +1,12 @@
+((synopsis
+   "Some list creating routines")
+ (category data)
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (author "Juergen Lorenz")
+ (version "1.2.1")
+ (components (extension list-comprehensions
+                        (csc-options "-d0" "-O3")))
+)
+
+

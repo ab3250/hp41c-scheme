@@ -1,0 +1,79 @@
+[[tags: egg]]
+
+== pkg-config
+
+[[toc:]]
+
+=== Description
+
+A wrapper for [[http://pkg-config.freedesktop.org|pkg-config]], a system for managing compiler and linker flags.
+
+=== Author
+
+Chris Brannon
+
+=== Requirements
+
+* [[posix-utils]]
+
+=== Documentation
+
+This library is intended to be used at build time for fetching
+compiler and linker flags out of pkg-config.
+
+==== pkg-config:cflags
+
+<procedure>(pkg-config:cflags package)</procedure>
+
+Returns a list of compiler flags for {{package}}, or #f on failure.
+The list may be empty if no compiler flags are necessary.
+
+==== pkg-config:libs
+
+<procedure>(pkg-config:libs package #!key (static #f))</procedure>
+
+Returns a list of libraries and linker flags for {{package}}, or #f on failure.
+The list may be empty if no libraries or linker flags are necessary.
+If the {{static}} keyword argument is given and not false, then
+return options necessary for static linking.
+
+=== Examples
+
+Fetch the compiler and linker flags to build against libcurl:
+
+<enscript highlight="scheme">
+(import pkg-config)
+
+(define curl-cflags (pkg-config:cflags "libcurl"))
+(define curl-libs (pkg-config:libs "libcurl"))
+(define curl-static-libs (pkg-config:libs "libcurl" static: #t))
+</enscript>
+
+=== Changelog
+
+* 0.1 Initial release
+
+=== License
+
+  Copyright (c) 2022, Chris Brannon
+  All rights reserved.
+  
+  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following
+  conditions are met:
+  
+    Redistributions of source code must retain the above copyright notice, this list of conditions and the following
+      disclaimer. 
+    Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following
+      disclaimer in the documentation and/or other materials provided with the distribution. 
+    Neither the name of the author nor the names of its contributors may be used to endorse or promote
+      products derived from this software without specific prior written permission. 
+  
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS
+  OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+  AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR
+  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+  SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.

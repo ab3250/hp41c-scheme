@@ -1,0 +1,10 @@
+;;;; latch.egg -*- Scheme -*-
+
+((synopsis "Evaluate expressions once")
+ (author "felix winkelmann")
+ (maintainer "The CHICKEN Team")
+ (license "public domain")
+ (category misc)
+ (dependencies matchable)
+ (components (extension latch)))
+

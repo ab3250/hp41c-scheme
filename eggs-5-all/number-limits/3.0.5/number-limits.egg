@@ -1,0 +1,17 @@
+;;;; number-limits.egg  -*- Scheme -*-
+;;;; Kon Lovett, Mar '20
+;;;; Kon Lovett, ?
+
+((synopsis "Limit constants for numbers")
+ (category math)
+ (version "3.0.5")
+ (author "Kon Lovett")
+ (license "BSD")
+ (test-dependencies test test-utils)
+ (components
+  (extension int-limits
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-usual-bindings") )
+  (extension float-limits
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-usual-bindings") )
+  (extension number-limits
+    (component-dependencies int-limits float-limits) ) ) )

@@ -1,0 +1,63 @@
+;; -*-Scheme-*-
+
+(define opt-flags '(-O3 -clustering -no-trace -no-lambda-info))
+
+(define so-flags '(-s -O3 -d2 -J))
+(define o-flags '(-c))
+
+(compile ,@so-flags ,@opt-flags "llrb-string-table.scm")
+(compile ,@o-flags ,@opt-flags
+ -emit-type-file "llrb-string-table.types"
+ "llrb-string-table.scm" -unit llrb-string-table)
+
+(compile ,@so-flags ,@opt-flags "llrb-fixnum-table.scm")
+(compile ,@o-flags ,@opt-flags
+ -emit-type-file "llrb-fixnum-table.types"
+ "llrb-fixnum-table.scm" -unit llrb-fixnum-table)
+
+(compile ,@so-flags ,@opt-flags "llrb-symbol-tree.scm")
+(compile ,@o-flags ,@opt-flags
+ -emit-type-file "llrb-symbol-tree.types"
+ "llrb-symbol-tree.scm" -unit llrb-symbol-tree)
+
+(compile ,@so-flags ,@opt-flags "llrb-generic-tree.scm")
+(compile ,@o-flags ,@opt-flags
+ -emit-type-file "llrb-generic-tree.types"
+ "llrb-generic-tree.scm" -unit llrb-generic-tree)
+
+(compile ,@so-flags ,@opt-flags "llrb-tree.scm")
+(compile ,@o-flags ,@opt-flags
+ -emit-type-file "llrb-tree.types"
+ "llrb-tree.scm" -unit llrb-tree)
+
+(compile -s -O2 -d0 "llrb-fixnum-table.import.scm")
+(compile -s -O2 -d0 "llrb-string-table.import.scm")
+(compile -s -O2 -d0 "llrb-symbol-tree.import.scm")
+(compile -s -O2 -d0 "llrb-generic-tree.import.scm")
+(compile -s -O2 -d0 "llrb-tree.import.scm")
+
+(install-extension
+ 'llrb-fixnum-table
+ '("llrb-fixnum-table.types"
+   "llrb-fixnum-table.so" "llrb-fixnum-table.import.so")
+ '((version "0.3.5")))
+(install-extension
+ 'llrb-string-table
+ '("llrb-string-table.types"
+   "llrb-string-table.so" "llrb-string-table.import.so")
+ '((version "0.3.5")))
+(install-extension
+ 'llrb-symbol-tree
+ '("llrb-symbol-tree.types"
+   "llrb-symbol-tree.so" "llrb-symbol-tree.import.so")
+ '((version "0.3.5")))
+(install-extension
+ 'llrb-generic-tree
+ '("llrb-generic-tree.types"
+   "llrb-generic-tree.so" "llrb-generic-tree.import.so")
+ '((version "0.3.5")))
+(install-extension
+ 'llrb-tree
+ '("llrb-tree.types"
+   "llrb-tree.so" "llrb-tree.import.so")
+ '((version "0.3.5")))

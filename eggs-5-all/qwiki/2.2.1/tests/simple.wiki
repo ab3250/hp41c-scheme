@@ -1,0 +1,58 @@
+[[tags: manual]]
+[[toc:]]
+
+== Page title
+
+=== First section
+
+ [syntax] (function ARGUMENT ...)
+
+Function definition. [[http://example.com/foo|More information]] here.
+
+<macro>(macro-name ARG ...)</macro>
+
+Macro definition.
+
+<procedure>(proc ARG ...)</procedure>
+
+Procedure definition.
+
+<constant>PI</constant>
+
+Constant definition.
+
+<parameter>(whatever [value])</parameter>
+
+Parameter definition.
+
+=== Second section
+
+ [specifier] (function SYMBOL ...)
+
+Another function definition.
+
+; Lassie : A very intelligent dog.
+; Garfield : A pessimistic cat.
+; Tux : A fearsome pinguin.
+
+Here's another random link to http://example.com/bar in the text.
+
+==== Subsection
+
+<nowiki>
+<script type="text/javascript">
+alert("Hello there");
+</script>
+<center>This is not parsed as wiki text</center>
+</nowiki>
+
+==== Nested lists
+
+; foo : bar
+; box : The ''box type''. A box type is one of the symbols
+* no-box
+* flat-box
+
+---
+Previous: [[Introduction]]
+

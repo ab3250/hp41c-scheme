@@ -1,0 +1,21 @@
+;; -*- Hen -*-
+
+(define (dynld-name fn)
+  (make-pathname #f fn ##sys#load-dynamic-extension))
+
+(define version "0.0.2")
+
+(compile -O3 -d0 -s storage-classes.scm -J -o storage-classes.so)
+(compile -O2 -d0 -s storage-classes.import.scm)
+(compile -O4 -d0 -s generalized-arrays.scm -J -o generalized-arrays.so)
+(compile -O2 -d0 -s generalized-arrays.import.scm)
+
+(install-extension
+ 'storage-classes
+ `(,(dynld-name "storage-classes") ,(dynld-name "storage-classes.import"))
+ `((version ,version)))
+
+(install-extension
+ 'generalized-arrays
+ `(,(dynld-name "generalized-arrays") ,(dynld-name "generalized-arrays.import"))
+ `((version ,version)))

@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated with glade 3.38.2 -->
+<interface>
+  <requires lib="gtk+" version="3.0"/>
+  <object class="GtkWindow" id="window">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="title" translatable="yes">BASH Numeric Converter</property>
+    <property name="window-position">center</property>
+    <property name="icon-name">calc</property>
+    <child>
+      <object class="GtkTable" id="table1">
+        <property name="visible">True</property>
+        <property name="can-focus">False</property>
+        <property name="n-rows">5</property>
+        <property name="n-columns">5</property>
+        <property name="homogeneous">True</property>
+        <child>
+          <object class="GtkButton" id="buttonBin">
+            <property name="label" translatable="yes">_BIN</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+            <property name="use-underline">True</property>
+          </object>
+          <packing>
+            <property name="left-attach">4</property>
+            <property name="right-attach">5</property>
+            <property name="top-attach">1</property>
+            <property name="bottom-attach">2</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="button0">
+            <property name="label" translatable="yes">0</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="top-attach">1</property>
+            <property name="bottom-attach">2</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="buttonD">
+            <property name="label" translatable="yes">D</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">4</property>
+            <property name="right-attach">5</property>
+            <property name="top-attach">2</property>
+            <property name="bottom-attach">3</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="buttonA">
+            <property name="label" translatable="yes">A</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">3</property>
+            <property name="right-attach">4</property>
+            <property name="top-attach">2</property>
+            <property name="bottom-attach">3</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="button3">
+            <property name="label" translatable="yes">3</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">2</property>
+            <property name="right-attach">3</property>
+            <property name="top-attach">2</property>
+            <property name="bottom-attach">3</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="button2">
+            <property name="label" translatable="yes">2</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">1</property>
+            <property name="right-attach">2</property>
+            <property name="top-attach">2</property>
+            <property name="bottom-attach">3</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="button1">
+            <property name="label" translatable="yes">1</property>
+            <property name="width-request">0</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="top-attach">2</property>
+            <property name="bottom-attach">3</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="buttonE">
+            <property name="label" translatable="yes">E</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">4</property>
+            <property name="right-attach">5</property>
+            <property name="top-attach">3</property>
+            <property name="bottom-attach">4</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="buttonB">
+            <property name="label" translatable="yes">B</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">3</property>
+            <property name="right-attach">4</property>
+            <property name="top-attach">3</property>
+            <property name="bottom-attach">4</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="button6">
+            <property name="label" translatable="yes">6</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">2</property>
+            <property name="right-attach">3</property>
+            <property name="top-attach">3</property>
+            <property name="bottom-attach">4</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="button5">
+            <property name="label" translatable="yes">5</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">1</property>
+            <property name="right-attach">2</property>
+            <property name="top-attach">3</property>
+            <property name="bottom-attach">4</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="button4">
+            <property name="label" translatable="yes">4</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="top-attach">3</property>
+            <property name="bottom-attach">4</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="buttonF">
+            <property name="label" translatable="yes">F</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">4</property>
+            <property name="right-attach">5</property>
+            <property name="top-attach">4</property>
+            <property name="bottom-attach">5</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="buttonC">
+            <property name="label" translatable="yes">C</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">3</property>
+            <property name="right-attach">4</property>
+            <property name="top-attach">4</property>
+            <property name="bottom-attach">5</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="button9">
+            <property name="label" translatable="yes">9</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">2</property>
+            <property name="right-attach">3</property>
+            <property name="top-attach">4</property>
+            <property name="bottom-attach">5</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="button8">
+            <property name="label" translatable="yes">8</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="left-attach">1</property>
+            <property name="right-attach">2</property>
+            <property name="top-attach">4</property>
+            <property name="bottom-attach">5</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="button7">
+            <property name="label" translatable="yes">7</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+          </object>
+          <packing>
+            <property name="top-attach">4</property>
+            <property name="bottom-attach">5</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkEntry" id="entry">
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="editable">False</property>
+            <property name="xalign">1</property>
+          </object>
+          <packing>
+            <property name="right-attach">5</property>
+            <property name="x-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="buttonDec">
+            <property name="label" translatable="yes">_DEC</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="has-focus">True</property>
+            <property name="receives-default">False</property>
+            <property name="use-underline">True</property>
+          </object>
+          <packing>
+            <property name="left-attach">3</property>
+            <property name="right-attach">4</property>
+            <property name="top-attach">1</property>
+            <property name="bottom-attach">2</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="buttonHex">
+            <property name="label" translatable="yes">_HEX</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+            <property name="use-underline">True</property>
+          </object>
+          <packing>
+            <property name="left-attach">2</property>
+            <property name="right-attach">3</property>
+            <property name="top-attach">1</property>
+            <property name="bottom-attach">2</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkButton" id="buttonClr">
+            <property name="label" translatable="yes">_CLEAR</property>
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="receives-default">False</property>
+            <property name="use-underline">True</property>
+          </object>
+          <packing>
+            <property name="left-attach">1</property>
+            <property name="right-attach">2</property>
+            <property name="top-attach">1</property>
+            <property name="bottom-attach">2</property>
+            <property name="x-padding">4</property>
+            <property name="y-padding">4</property>
+          </packing>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

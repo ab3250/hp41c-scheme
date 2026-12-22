@@ -1,0 +1,14 @@
+;;;; semantic-version.egg  -*- Scheme -*-
+;;;; Kon Lovett, Apr '21
+
+((synopsis "Semantic Version Utilities")
+ (version "0.0.1")
+ (category data)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies utf8 srfi-1 srfi-69 srfi-128)
+ (test-dependencies test)
+ (components
+  (extension semantic-version
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings" "-no-procedure-checks-for-usual-bindings") ) ) )

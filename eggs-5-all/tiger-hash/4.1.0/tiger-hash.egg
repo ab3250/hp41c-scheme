@@ -1,0 +1,19 @@
+;;;; tiger-hash.egg  -*- Scheme -*-
+
+((synopsis "Tiger/192 Message Digest")
+ (version "4.1.0")
+ (category crypt)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies (message-digest-primitive "4.1.0"))
+ (test-dependencies test srfi-13 message-digest-utils message-digest-primitive)
+ (components
+  (extension tiger-hash
+    (component-dependencies tiger-hash-primitive) )
+  (extension tiger-hash-primitive
+    (types-file)
+    (component-dependencies tiger-hash-api)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension tiger-hash-api
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") ) ) )

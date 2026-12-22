@@ -1,0 +1,138 @@
+<h1><tt><nowiki>mpfold [-n <i>integer</i>] [-a <i>expr</i>] [-t] [-o <i>expr</i>] <i>expr</i> [<i>expr</i>]</nowiki></tt></h1>
+
+The first expression evaluates to a two-argument procedure, the second
+(the initial accumulator) to any value; an unspecified value is the
+default if none is specified. <tt>-o</tt> specifies a single-argument
+output procedure; the identity function is the default.
+
+Applies the procedure to each s-expression from the input
+in turn, with the current accumulator as the second argument. At the
+end, outputs the result of applying the output procedure to the final
+accumulator.
+
+If <tt>-n</tt> is specified, then rather than just the single "current
+input s-expression", the first expression's procedure is passed the
+specified number of previous s-expressions as well, in extra
+arguments. <tt>-n</tt> defaults to 0. The first call to the procedure
+will be performed when sufficient s-expressions have been read (eg,
+<tt>-n</tt>+1 s-expressions) unless <tt>-a</tt> is specified, when the
+procedure will be called for every s-expression, with the result of
+the expression passed to <tt>-a</tt> used as a "default" for slots
+that cannot yet be filled.
+
+If <tt>-t</tt> is specified, then the current, and the specified
+number of previous, sexprs are passed as a single list, rather than as
+separate arguments to the procedure. The procedure is called for every
+input s-expression, with the list being truncated if sufficient
+previous values are not available; <tt>-a</tt> is ignored.
+
+current-input-port is banned, but current-error-port and
+current-output-port are accessible.
+
+As with <tt>mpmap</tt>, the final result of the output procedure may
+be any number of values, which will be output sensibly.
+
+<h2>Examples</h2>
+
+<h3>Basic operation</h3>
+
+<pre>$ echo "1 2 3" | mpfold + 0
+6</pre>
+
+<h3>Using <tt>-o</tt></h3>
+
+<pre>$ echo "1 2 3" | mpfold -o 'number->string' + 0
+"6"</pre>
+
+<pre>$ echo "1 2 3" | mpfold -o '(lambda (x) (* x 2))' + 0
+12</pre>
+
+<h3>Using <tt>mplog</tt> to demonstrate how the fold-proc is
+called</h3>
+
+<pre>$ echo "1 2 3 4 5 6" | mpfold '(lambda x (mplog "~S" x) 0)' 0
+(1 0)
+(2 0)
+(3 0)
+(4 0)
+(5 0)
+(6 0)
+0</pre>
+
+The fold-proc is called with two arguments - the current input s-expr
+and the accumulator value.
+
+<h3>Adding context with <tt>-n</tt></h3>
+
+<pre>$ echo "1 2 3 4 5 6" | mpfold -n 2 '(lambda x (mplog "~S" x) 0)' 0
+(3 2 1 0)
+(4 3 2 0)
+(5 4 3 0)
+(6 5 4 0)
+0</pre>
+
+Note how the fold-proc is not called for <tt>1</tt> or <tt>2</tt>; the
+first value passed to it is <tt>3</tt> with <tt>2</tt> and <tt>1</tt>
+as the two requested context items. The fold-proc is now called with
+four arguments; the current item, the previous two items, and the
+accumulator value.
+
+<h3>Using <tt>-a</tt> as the default context</h3>
+
+<pre>$ echo "1 2 3 4 5 6" | mpfold -n 2 -a '#f' '(lambda x (mplog "~S" x) 0)' 0
+(1 #f #f 0)
+(2 1 #f 0)
+(3 2 1 0)
+(4 3 2 0)
+(5 4 3 0)
+(6 5 4 0)
+0
+</pre>
+
+Note how the fold-proc is now called for all the input sexprs, with
+<tt>#f</tt> filling in for "missing context".
+
+<h3>Using <tt>-t</tt> to pass a list into the fold-proc</h3>
+
+<pre>$ echo "1 2 3 4 5 6" | mpfold -n 2 -t '(lambda x (mplog "~S" x) 0)' 0
+((1) 0)
+((2 1) 0)
+((3 2 1) 0)
+((4 3 2) 0)
+((5 4 3) 0)
+((6 5 4) 0)
+0
+</pre>
+
+The fold-proc now receives two arguments again; the first is a list
+containing the current input sexpr and up to 2 (as requested by
+<tt>-n</tt>) previous ones. We are invoked for every input
+s-expression, and the list is simply shorter if there have not been
+two previous sexprs yet.
+
+<h3>Moving average with final mean</h3>
+
+<pre>$ echo "3 7 2 4 6 4 1" | mpfold -n 2 \
+       -o '(lambda (x) `(mean ,(/ (cdr x) (car x))))' \
+       '(lambda (x h1 h2 acc) (write `(moving-mean ,(/ (+ x h1 h2) 3))) (newline) (if acc (cons (+ (car acc) 1) (+ (cdr acc) x)) (cons 3 (+ x h1 h2))))' '#f'
+(moving-mean 4)
+(moving-mean 4.33333333333333)
+(moving-mean 4)
+(moving-mean 4.66666666666667)
+(moving-mean 3.66666666666667)
+(mean 3.85714285714286)</pre>
+
+Computing the final mean correctly when using <tt>-n</tt> without
+<tt>-a</tt> is a little complicated.
+
+Here's a simpler way:
+
+<pre>$ echo "3 7 2 4 6 4 1" | mpfold -n 2 -a '#f' \
+       -o '(lambda (x) `(mean ,(/ (cdr x) (car x))))' \
+       '(lambda (x h1 h2 acc) (when (and h1 h2) (write `(moving-mean ,(/ (+ x h1 h2) 3))) (newline)) (cons (+ (car acc) 1) (+ (cdr acc) x)))' '(0 . 0)'
+(moving-mean 4)
+(moving-mean 4.33333333333333)
+(moving-mean 4)
+(moving-mean 4.66666666666667)
+(moving-mean 3.66666666666667)
+(mean 3.85714285714286)</pre>

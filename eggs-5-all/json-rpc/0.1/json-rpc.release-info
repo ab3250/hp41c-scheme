@@ -1,0 +1,4 @@
+(repo git "git@gitlab.com:rgherdt/scheme-json-rpc.git")
+
+(uri targz "https://gitlab.com/rgherdt/scheme-json-rpc/-/raw/master/releases/{egg-name}-{egg-release}.tar.gz")
+(release "0.1")

@@ -1,0 +1,8 @@
+;; -*- Scheme -*-
+
+((synopsis "Simple interface/implementation abstraction")
+ (category lang-exts)
+ (author "felix winkelmann")
+ (license "public domain")
+ (components (extension interfaces)))
+ 

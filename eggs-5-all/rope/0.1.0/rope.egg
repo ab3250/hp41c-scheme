@@ -1,0 +1,11 @@
+((synopsis "Heavyweight alternative to strings")
+ (author "Evan Hanson")
+ (license "BSD")
+ (category data)
+ (dependencies srfi-1 srfi-13)
+ (test-dependencies test)
+ (components
+  (extension rope
+   (csc-options "-d1" "-O3")
+   (source "sys/chicken.scm")
+   (types-file))))

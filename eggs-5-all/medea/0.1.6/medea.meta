@@ -1,0 +1,6 @@
+((synopsis "A JSON parser (and emitter) built with comparse")
+ (author "Moritz Heidkamp")
+ (test-depends test)
+ (needs (comparse "0.2.0"))
+ (category parsing)
+ (license "BSD"))

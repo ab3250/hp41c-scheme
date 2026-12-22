@@ -1,0 +1,31 @@
+;;;; srfi-19 -*- scheme -*-
+
+;;; Italian bundle
+
+(
+  ;; weekday abbreviations
+  (sun . "dom") (mon . "lun") (tue . "mar") (wed . "mer")
+  (thu . "gio") (fri . "ven") (sat . "sab")
+
+  ;; long weekdays
+  (sunday . "domenica") (monday . "lunedì") (tuesday . "martedì")
+  (wednesday . "mercoledì") (thursday . "giovedì") (friday . "venerdì")
+  (saturday . "sabato")
+
+  ;; month abbrevs
+  (jan . "genn") (feb . "febbr") (mar . "mar") (apr . "apr")
+  (may . "magg") (jun . "giugno") (jul . "luglio") (aug . "ag")
+  (sep . "sett") (oct . "ott") (nov . "nov") (dec . "dic")
+
+  ;; long month
+  (january . "gennaio") (february . "febbraio") (march . "marzo") (april . "aprile")
+  (may-long . "maggio") (june . "giugno") (july . "luglio") (august . "agosto")
+  (september . "settembre") (october . "ottobre") (november . "novembre") (december . "dicembre")
+
+  (pm . "PM") (am . "AM")
+
+  (date-time . "~a ~b ~d ~H:~M:~S~Z ~Y")
+  (date . "~d/~m/~y")
+  (time . "~H:~M:~S")
+  (separator . ".")
+)

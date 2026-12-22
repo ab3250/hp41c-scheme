@@ -1,0 +1,17 @@
+;;;; list-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "list-utils")
+ (version "2.0.1")
+ (category data)
+ (author "[[kon lovett]]")
+ (license "BSD")
+ (dependencies
+  (srfi-1 "0.1")
+  (check-errors "3.1.0"))
+ (test-dependencies test)
+ (components
+  (extension list-utils
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local") ) ) )

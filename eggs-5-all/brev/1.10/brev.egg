@@ -1,0 +1,14 @@
+((synopsis "A huge pile of batteries and shortcuts")
+ (author "Idiomdrottning")
+ (category lang-exts)
+ (license "Public Domain")
+ (dependencies anaphora brev-separate clojurian
+	       combinators html-parser match-generics
+	       http-client matchable miscmacros
+	       scsh-process srfi-1 srfi-42 srfi-69 strse
+	       sxml-serializer sxml-transforms
+	       sxpath tree uri-common)
+ (components
+  (extension brev)
+  (extension mdg)
+  (program brev2scm)))

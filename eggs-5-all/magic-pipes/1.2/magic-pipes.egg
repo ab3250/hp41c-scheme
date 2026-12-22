@@ -1,0 +1,42 @@
+((synopsis "Unix shell pipeline tools for working with s-expressions")
+ (author "Alaric Snell-Pym")
+ (maintainer "Alaric Snell-Pym")
+ (license "BSD")
+ (category data)
+ (dependencies srfi-38 typed-records args alist-lib sql-de-lite medea ssql
+               ssax sxml-serializer)
+ (version "1.2")
+ (components
+  (extension magic-pipes)
+  (extension magic-pipes-runtime
+             (component-dependencies magic-pipes))
+  (program mpmap
+           (component-dependencies magic-pipes-runtime))
+  (program mpfilter
+           (component-dependencies magic-pipes-runtime))
+  (program mpfold
+           (component-dependencies magic-pipes-runtime))
+  (program mpalist2table
+           (component-dependencies magic-pipes-runtime))
+  (program mptable2alist
+           (component-dependencies magic-pipes-runtime))
+  (program mpre
+           (component-dependencies magic-pipes-runtime))
+  (program mpls
+           (component-dependencies magic-pipes-runtime))
+  (program mpforeach
+           (component-dependencies magic-pipes-runtime))
+  (program mpcsv-read
+           (component-dependencies magic-pipes-runtime))
+  (program mpcsv-write
+           (component-dependencies magic-pipes-runtime))
+  (program mpjson-read
+           (component-dependencies magic-pipes-runtime))
+  (program mpjson-write
+           (component-dependencies magic-pipes-runtime))
+  (program mpxml-read
+           (component-dependencies magic-pipes-runtime))
+  (program mpxml-write
+           (component-dependencies magic-pipes-runtime))
+  (program mpsqlite
+           (component-dependencies magic-pipes-runtime))))

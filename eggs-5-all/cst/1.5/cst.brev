@@ -1,0 +1,60 @@
+;; Copyright 2010, 2022 Idiomdrottning
+;; BSD 1-clause license
+
+(define-options
+  (cst)
+  '((symbol-font
+     "Font for symbols"
+     (value #t)
+     (single-char #\g)
+     (default "Helvetica-Bold"))
+    (string-font
+     "Font for strings"
+     (value #t)
+     (single-char #\l)
+     (default "NewCenturySchlbk-Italic"))))
+
+(define-record node name label)
+
+(define (find-node-name (p . _)) (find-node-name p))
+
+(define (find-node-name ($ node name)) name)
+
+(define (print-label tree) (for-each print-label tree))
+
+(define (print-label ($ node name label))
+  (print
+   "  "
+   name
+   " [label="
+   (with-output-to-string (fn (write label)))
+   ",fontname=\""
+   (if (symbol? label) symbol-font string-font)
+   "\",shape="
+   (if (eq? '· label) "point" "plaintext") "];"))
+
+(define (print-connections _) (void))
+
+(define (print-connections (p . c))
+  (if (node? p)
+      ((over (print "  " (node-name p) " -- " (find-node-name x) ";")) c)
+      (print-connections p))
+  (print-connections (remove node? c)))
+
+(define (label-tree tree)
+  (map label-tree tree))
+
+(define (label-tree ('quote quoted))
+  (label-tree (->string quoted)))
+
+(define (label-tree (and tree ((_ ...) _ ...)))
+  (label-tree (cons '· tree)))
+
+(define (label-tree (? atom? tree))
+  (make-node (gensym) tree))
+
+(with (label-tree (read))
+      (print "graph G {")
+      (print-label it)
+      (print-connections it)
+      (print "}"))

@@ -1,0 +1,9 @@
+((category data)
+ (synopsis "Interface based sequence library")
+ (license "LGPL-2.1")
+ (maintainer "Felix Winkelmann")
+ (author "Sergei Egorov, partially reimplemented by felix winkelmann")
+ (test-dependencies test)
+ (components (extension ftl
+               (csc-options "-O3")
+               (inline-file))))

@@ -1,0 +1,15 @@
+;;;; format.egg  -*- scheme -*-
+
+((synopsis "Common-Lisp style formatted output")
+ (version "3.2.4")
+ (author "Dirk Lutzebeck")
+ (license "Public Domain")
+ (maintainer "Felix Winkelmann, Kon Lovett")
+ (dependencies srfi-13)
+ (test-dependencies test test-utils)
+ (category io)
+ (components
+  (extension format
+   (types-file)
+   ;no "-strict-types" due to 4 failures, ex: "  3.14E+0| 31.42$-01|%%%%%%%%%|  3.14E+0"
+   (csc-options "-O4" "-d1" #;"-strict-types" "-no-bound-checks" "-no-argc-checks" "-no-procedure-checks"))))

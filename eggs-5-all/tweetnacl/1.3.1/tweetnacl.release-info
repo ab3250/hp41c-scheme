@@ -1,0 +1,8 @@
+;; -*- mode: Scheme; -*-
+(repo hg "https://bitbucket.org/chust/chicken-{egg-name}")
+(uri targz "https://bitbucket.org/chust/chicken-{egg-name}/get/v{egg-release}.tar.gz")
+
+(release "1.3.0_20140427")
+(release "1.2.0_20140427")
+(release "1.1.0_20140427")
+(release "1.0_20140427")

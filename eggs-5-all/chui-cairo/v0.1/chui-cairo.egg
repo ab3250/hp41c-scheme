@@ -1,0 +1,19 @@
+;;;; chui-cairo.egg -*- Scheme -*-
+;
+; source: https://chiselapp.com/user/kiatoa/repository/mattsgui
+
+((version "0.1")
+ (author "Matt Welland")
+ (maintainer "Matt Welland")
+ (license "BSD")
+ (category ui)
+ (dependencies chui cairo)
+ ; (test-dependencies test)
+ (components
+   (extension chui-cairo
+   (csc-options "-C" "-I/usr/include/cairo"
+                "-C" "-I/usr/include/pixman-1"
+                "-C" "-I/usr/include/freetype2"
+                "-C" "-I/usr/include/libpng16"
+                "-L" "-lcairo"))
+))

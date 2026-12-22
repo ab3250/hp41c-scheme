@@ -1,0 +1,3 @@
+(repo git "https://gitlab.com/jcroisant/chicken-web-colors.git")
+(uri targz "https://gitlab.com/jcroisant/chicken-web-colors/repository/archive.tar.gz?ref={egg-release}")
+(release "1.0.0")

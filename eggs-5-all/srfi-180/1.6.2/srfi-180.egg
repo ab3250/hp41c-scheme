@@ -1,0 +1,11 @@
+;; -*- Scheme -*-
+((author "Daniel Ziltener")
+ (synopsis "A JSON parser and printer that supports JSON bigger than memory.")
+ (category parsing)
+ (license "BSD")
+ (version "1.6.1")
+ (dependencies srfi-34 srfi-35 srfi-158)
+ (test-dependencies test)
+ (components
+   (extension srfi-180
+              (csc-options "-sJ" "-d0" "-O3"))))

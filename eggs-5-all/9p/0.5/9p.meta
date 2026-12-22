@@ -1,0 +1,8 @@
+((egg "9p.egg")
+ (synopsis "9p networked filesystem protocol implementation.  Includes high-level client code library")
+ (needs iset)
+ (author "Peter Bex")
+ (category net) ; Or io?  It's a filesystem after all
+ (license "BSD")
+ (doc-from-wiki)
+ (files "9p-lolevel.scm" "9p-client.scm" "9p.setup" "9p.html"))

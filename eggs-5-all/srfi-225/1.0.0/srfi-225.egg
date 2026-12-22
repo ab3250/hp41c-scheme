@@ -1,0 +1,66 @@
+((author "John Cowan (spec) and Arvydas Silanskas (implementation)")
+ (maintainer "Peter McGoron")
+ (version "1.0.0")
+ (synopsis "Generic Dictionaries")
+ (category data)
+ (license "MIT")
+ (dependencies r7rs srfi-1 srfi-128 srfi-69 srfi-146)
+ (test-dependencies srfi-64)
+ (components (extension srfi-225
+               (source "srfi/225.sld")
+               (component-dependencies
+                srfi.225.core
+                srfi.225.default-impl
+                srfi.225.indexes
+                srfi.225.alist-impl
+                srfi.225.srfi-69-impl
+                srfi.225.srfi-146-impl
+                srfi.225.srfi-146-hash-impl)
+               (source-dependencies
+                "srfi/225/core-exports.scm"
+                "srfi/225/indexes-exports.scm")
+               (csc-options "-R" "r7rs" "-X" "r7rs"))
+             (extension srfi.225.indexes
+               (source "srfi/225/indexes.sld")
+               (source-dependencies "srfi/225/indexes-exports.scm")
+               (csc-options "-R" "r7rs" "-X" "r7rs"))
+             (extension srfi.225.core
+               (source "srfi/225/core.sld")
+               (source-dependencies
+                "srfi/225/core-exports.scm"
+                "srfi/225/core-impl.scm")
+               (component-dependencies
+                srfi.225.indexes)
+               (csc-options "-R" "r7rs" "-X" "r7rs"))
+             (extension srfi.225.default-impl
+               (source "srfi/225/default-impl.sld")
+               (component-dependencies
+                srfi.225.core srfi.225.indexes)
+               (csc-options "-R" "r7rs" "-X" "r7rs"))
+             (extension srfi.225.alist-impl
+               (source "srfi/225/alist-impl.sld")
+               (component-dependencies
+                srfi.225.core srfi.225.default-impl srfi.225.indexes)
+               (csc-options "-R" "r7rs" "-X" "r7rs"))
+             (extension srfi.225.srfi-69-impl
+               (source "srfi/225/srfi-69-impl.sld")
+               (component-dependencies
+                srfi.225.core
+                srfi.225.default-impl
+                srfi.225.indexes)
+               (csc-options "-R" "r7rs" "-X" "r7rs"))
+             (extension srfi.225.srfi-146-impl
+               (source "srfi/225/srfi-146-impl.sld")
+               (component-dependencies
+                srfi.225.core
+                srfi.225.default-impl
+                srfi.225.indexes)
+               (csc-options "-R" "r7rs" "-X" "r7rs"))
+             (extension srfi.225.srfi-146-hash-impl
+               (source "srfi/225/srfi-146-hash-impl.sld")
+               (component-dependencies
+                srfi.225.core
+                srfi.225.default-impl
+                srfi.225.indexes)
+               (csc-options "-R" "r7rs" "-X" "r7rs"))
+             ))

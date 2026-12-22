@@ -1,0 +1,5 @@
+((author "Moritz Heidkamp") 
+ (synopsis "Syntax and utility functions inspired by Clojure")
+ (category lang-exts)
+ (license "BSD")
+ (test-depends test))

@@ -1,0 +1,12 @@
+;;;; srfi-19.scm
+
+(module srfi-19 ()
+
+(import scheme)
+(import (chicken module))
+(import srfi-19-core)
+(import srfi-19-io)
+(reexport srfi-19-core)
+(reexport srfi-19-io)
+
+) ;module srfi-19

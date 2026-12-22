@@ -1,0 +1,426 @@
+== raw
+
+[[toc:]]
+
+== Description
+
+The raw egg is a reader extension for extended string quasi-literals (ESQLs),
+inspired by [[https://srfi.schemers.org/srfi-109/|SRFI-109]]. Perfect if the
+CHICKEN syntax for
+[[/man/5/Extensions to the standard#multiline-string-constant-with-embedded-expressions|heredoc
+strings]] is not sufficient for your needs.
+
+Henceforth we will refer to these extended string quasi-literals as raw strings,
+even though they are not quite raw. Features include
+
+* multiline literals
+* unquoting
+* custom escape character
+* smart indentation.
+
+Here is a minimal example.
+
+<enscript highlight="scheme">
+(import raw)
+
+(define head
+  #&{
+  <head>
+    <meta charset="utf-8" />
+    <title>a webpage</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>&
+  &})
+
+(define content #&{<p>This is a website.</p>&})
+
+(define main
+  #&{
+  <main>
+    &[content]
+  </main>&
+  &})
+
+(define body
+  #&{
+  <body>
+    &![header]
+    &![main]
+    &![footer]
+  </body>&
+  &})
+
+(define webpage
+  #&{
+  <!doctype html>
+  <html lang="en">
+    &![head]
+    &![body]
+  </html>
+  &})
+
+webpage
+</enscript>
+
+The output should be the following (note how everything indents nicely).
+
+<enscript highlight="html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>a webpage</title>
+  </head>
+  <body>
+    <main>
+      <p>This is a website.</p>
+    </main>
+  </body>
+</html>
+</enscript>
+
+See the [[#Examples]] section for a tutorial covering all features.
+
+== API
+
+<procedure>(raw-read-syntax PORT)</procedure>
+
+Parses a raw string from the port PORT. Suitable for use with
+[[/man/5/Module (chicken read-syntax)#set-read-syntax|set-read-syntax!]] and
+[[/man/5/Module (chicken read-syntax)#set-sharp-read-syntax|set-sharp-read-syntax]].
+
+<procedure>(_raw-post-process TOKEN ...)</procedure>
+<parameter>_raw-post-processor-name</parameter>
+
+Do '''not''' redefine, prefix, shadow, not import, etc., {{_raw-post-process}}.
+If you follow this rule, everything will work fine. See the [[#caveats]] section
+for more information on this API.
+
+== Examples
+
+This is a tutorial. To run the examples remember to first
+
+<enscript highlight="scheme">
+(import raw)
+</enscript>
+
+=== Simple usage
+
+By default, raw strings begin with the hash syntax {{#&}}. Then follows an
+opening curly brace and some text. To end the raw string, use the escape
+character, by default {{&}}, followed by a closing curly brace.
+
+<enscript highlight="scheme">
+; "hello world"
+#&{hello, world&}
+</enscript>
+
+Any character is allowed inside the raw string and will be interpreted literally
+(but see how [[#multiline-strings-and-smart-indentation|smart indentation]]
+works), except the escape character, which can do funny things (like end the raw
+string).
+
+<enscript highlight="scheme">
+; "!@#$%^*()\\\""
+#&{!@#$%^*()\"&}
+</enscript>
+
+Next we will see how to insert a literal escape character, and why this is
+almost never necessary.
+
+=== Dealing with the escape character
+
+You can change the default escape character by including your preference just
+after the hash syntax.
+
+<enscript highlight="scheme">
+; "now the escape is the at sign"
+#&@{now the escape is the at sign@}
+</enscript>
+
+Any escape character is allowed, except the opening brace character. You almost
+certainly don't want an opening brace to be the escape character anyway. Common
+choices are backslash, backtick, at sign, etc.
+
+By choosing a suitable escape character you almost never need to insert a
+literal escape character in your string. But if you want to do so, you can use
+the escape character followed by {{&}}.
+
+<enscript highlight="scheme">
+; "me@example.com"
+#&@{me@&example.com@}
+</enscript>
+
+=== Multiline strings and smart indentation
+
+==== Embedding C code
+
+Suppose that you want to have some C code as a string in your program. Further
+suppose you'd like it to be nicely indented, and you don't want to include
+extraneous whitespace in the string.
+
+With CHICKEN syntax, you would try this.
+
+<enscript highlight="scheme">
+(define my-strlen
+  (foreign-lambda* int ((c-string str)) #<<CCODE
+int n = 0;
+
+while(*(str++))
+	++n;
+
+C_return(n);
+CCODE
+))
+</enscript>
+
+Even in this small example, you can see how ugly our code looks. With raw
+strings, you can do this instead.
+
+<enscript highlight="scheme">
+(define my-strlen
+  (foreign-lambda* int ((c-string str)) #&{
+    int n = 0;
+
+    while(*(str++))
+    	++n;
+
+    C_return(n);&}))
+</enscript>
+
+This is completely equivalent to the previous code in terms of whitespace, even
+the {{++n;}} will be correctly tab-indented.
+
+Of course, for C the advantage is moot since C ignores most whitespace. But if
+you are using Python, or are carefully formatting something, smart indentation
+makes your life easier.
+
+How does it work?
+
+==== Rules
+
+# A newline right after the starting opening curly brace is not included in the
+  string, but it silently activates smart indentation.
+# Indentation characters (spaces or tabs) are read and recorded until the first
+  non-indentation character is encountered. The recorded sequence is called the
+  "indentation sequence".
+# From that point onwards, every newline character must be followed by the
+  indentation sequence or another newline character (otherwise an error will be
+  signaled). The indentation sequence after a newline is ignored.
+
+==== Disabling smart indentation and ignoring newlines
+
+Suppose you want to a raw string that begins with a newline character followed
+by some indentation characters. Smart indentation will give you some trouble.
+
+A escape character followed by a newline character is a no-op. This can be used
+to turn smart indentation off as follows.
+
+<enscript highlight="scheme">
+; "\n    hello"
+#&{&
+
+    hello&}
+</enscript>
+
+We can use this no-op sequence to break long lines too.
+
+<enscript highlight="scheme">
+; "this is a very looooooooooooooooooooooooooooong line"
+#&{
+this is a very &
+looooooooooooooooooooooooooooong &
+line&
+&}
+</enscript>
+
+=== Substituting expressions
+
+You can substitute any Scheme expression that evaluates to a string inside raw
+strings. To do this, we enclose the expression in square brackets, with the
+opening bracket prefixed by the escape character.
+
+<enscript highlight="scheme">
+(define greeting "hello")
+
+; "hello, world"
+#&{&[greeting], &["world"]&}
+</enscript>
+
+You can include S-expressions like this too, but for them a more convenient
+syntax is available: just prefix them with the escape character.
+
+<enscript highlight="scheme">
+; "say aaaaaaaaaa"
+#&{say &(make-string 10 #\a)&}
+</enscript>
+
+This only works if you use parentheses as delimiters for your S-expression.
+
+==== Mutiline expressions
+
+If your expression spans multiple lines it is still substituted literally.
+
+<enscript highlight="scheme">
+(define nums "one\ntwo\nthree\n")
+#&{numbers: &[nums]&}
+</enscript>
+
+This will result in the following.
+
+<enscript>
+numbers: one
+two
+three
+</enscript>
+
+But that is not always what you want! Suppose you are writing a program that
+writes a program (as Schemers often do):
+
+<enscript highlight="scheme">
+(define danger-comment
+  #&{
+  DANGER! Under any circumstances do *not* run:
+
+  (delete-directory "/")
+  #})
+
+(define delete-directory-definition
+  #&{
+  ; This is the definition of delete-directory:
+
+  (define delete-directory
+    &(delete-directory-body))
+
+  ; &[danger-comment]
+  &})
+</enscript>
+
+Then {{delete-directory-definition}} will get expanded to the following
+({{delete-directory-body}} omitted).
+
+<enscript>
+; This is the definition of delete-directory:
+
+(define delete-directory
+  ...)
+
+; DANGER! Under any circumstances do *not* run:
+
+(delete-directory "/")
+</enscript>
+
+Oops! How can we fix this?
+
+Specifically, it would sometimes be nice to have the characters just before the
+substitution up to the previous newline character to be inserted after every
+newline character in the substitution (mouthful, I know). Long story short, we
+can do this by inserting an exclamation mark just after the escape character of
+the substitution.
+
+<enscript highlight="scheme">
+(define delete-directory-definition
+  #&{
+  ; This is the definition of delete-directory:
+
+  (define delete-directory
+    &(delete-directory-body))
+
+  ; &![danger-comment]
+  &})
+</enscript>
+
+This will do the right thing most of the time.
+
+<enscript>
+; This is the definition of delete-directory:
+
+(define delete-directory
+  ...)
+
+; DANGER! Under any circumstances do *not* run:
+; 
+; (delete-directory "/")
+</enscript>
+
+It is still not perfect (there is an extra space in the second line of the
+dangerous comment) but it gets the job done. It is specially good for alignment,
+revisit the example in the [[#description]].
+
+=== Changing the syntax
+
+If you want to stop the reader from processing raw strings, you can use the
+{{set-sharp-read-syntax!}} procedure.
+
+<enscript highlight="scheme">
+(import (chicken read-syntax))
+
+(set-sharp-read-syntax! #\& #f)
+
+; syntax error
+#&{hello, world&}
+</enscript>
+
+If you want to define another starting sequence for raw strings, you can do that
+with the {{raw-read-syntax}} procedure. For example, though much our this syntax
+is taken from SRFI-109, SRFI-109 does not require a leading {{#}} to start an
+extended string quasi-literal: you can start them with {{&}}. We decided against
+that because it makes parsing more complicated since identifiers in Scheme can
+start with {{&}}. However, if you are not using identifiers starting with {{&}},
+you might prefer the shorter syntax:
+
+<enscript highlight="scheme">
+(import (chicken read-syntax))
+
+(set-read-syntax! #\& raw-read-syntax)
+
+; "hello, world"
+&{hello, world&}
+</enscript>
+
+== Caveats
+
+To evaluate substituted expressions in your environment, this egg modifies the
+reader to see a raw string as the procedure {{_raw-post-process}} called with
+suitable tokens. This ''has'' to be done: there is no way to evaluate those
+expressions inside the egg so something must be done in user space. But if this
+procedure is renamed, not imported, shadowed, prefixed, etc., then the extension
+will stop working. The built-in reader extensions get around this by calling
+(undocumented?) low level APIs.
+
+If you still want to rename {{_raw-post-process}}, you have to specify the new
+name by changing the paramenter {{_raw-post-processor-name}}
+
+<enscript highlight="scheme">
+(import (prefix raw r:))
+
+; error: cannot find _raw-post-processor
+; #&{hello, world&}
+
+(r:_raw-post-processor-name 'r:_raw-post-process)
+
+; "hello, world"
+#&{hello, world&}
+</enscript>
+
+Using this method you can even register your own post-processor, though this is
+undocumented and subject to change, refer to the source code for details.
+
+== Author
+
+[[/users/hernan-ibarra-mejia|Hernán Ibarra Mejia]]
+
+== Repository
+
+Development happens in [[https://git.sr.ht/~nagbu/raw|SourceHut]].
+
+== Requirements
+
+None (but testing requires the [[test|test egg]]).
+
+== Version history
+
+; 1.0 : Initial release.
+
+== License
+
+[[https://git.sr.ht/~nagbu/raw/blob/main/COPYING|GPLv3]].

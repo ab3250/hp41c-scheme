@@ -1,0 +1,6 @@
+((synopsis "Convenience procedure for temporarily changing directories")
+ (author "Evan Hanson")
+ (license "BSD")
+ (category lang-exts)
+ (build-dependencies module-declarations)
+ (components (extension with-current-directory (csc-options "-d1" "-O3" "-X" "module-declarations"))))

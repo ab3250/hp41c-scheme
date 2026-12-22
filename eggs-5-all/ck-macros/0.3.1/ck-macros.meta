@@ -1,0 +1,8 @@
+;;;; -*- Scheme -*-
+
+((egg "ck-macros.egg")
+ (synopsis "Composable macros based on the CK abstract machine")
+ (category macros)
+ (author "John Croisant, based on work by Oleg Kiselyov")
+ (license "Public Domain")
+ (test-depends test))

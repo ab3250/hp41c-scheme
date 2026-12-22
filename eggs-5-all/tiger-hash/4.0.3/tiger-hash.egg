@@ -1,0 +1,13 @@
+;;;; tiger-hash.meta  -*- Hen -*-
+
+((synopsis "Tiger/192 Message Digest")
+ (version "4.0.3")
+ (category crypt)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies (message-digest-primitive "4.1.0"))
+ (test-dependencies test message-digest-utils message-digest-type)
+ (components
+  (extension tiger-hash
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") ) ) )

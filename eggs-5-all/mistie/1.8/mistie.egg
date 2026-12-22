@@ -1,0 +1,13 @@
+((synopsis "A programmable filter")
+ (category parsing)
+ (license "BSD")
+ (maintainer "felix winkelmann")
+ (dependencies srfi-1)
+ (author "Dorai Sitaram")
+ (components
+  (extension mistie)
+  (scheme-include mistie-files 
+    (files "xref.mistie" "footnote.mistie" "timestamp.mistie" "scmhilit.mistie" "multipage.mistie" "mistie.scm" "basic.mistie" "plain.mistie"))
+))
+
+

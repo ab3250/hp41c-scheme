@@ -1,0 +1,5 @@
+(use setup-helper-mod)
+
+(setup-shared-extension-module
+ 'cock
+ (extension-version "0.9"))

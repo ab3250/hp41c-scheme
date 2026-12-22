@@ -1,0 +1,74 @@
+;;;; s9fes-char-graphics-shapes.egg  -*- scheme -*-
+;;;; Kon Lovett, Jul '23
+
+((synopsis "Scheme 9 from Empty Space Char Graphics Shapes")
+ (version "1.2.1")
+ (category graphics)
+ (author "Kon Lovett")
+ (license "Public Domain")
+ (cond-expand
+  (chicken-5  (dependencies srfi-1 utf8 record-variants (s9fes-char-graphics "1.16.3")))
+  (chicken-6  (dependencies srfi-1 record-variants (s9fes-char-graphics "1.16.3"))) )
+ (test-dependencies test test-utils)
+ (components
+  (extension s9fes.char-canvas.shape.shape
+    (types-file)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+  (extension s9fes.char-canvas.shape.fpad
+    (types-file)
+    (component-dependencies s9fes.char-canvas.shape.shape)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+  (extension s9fes.char-canvas.shape.jpad
+    (types-file)
+    (component-dependencies s9fes.char-canvas.shape.shape)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+  (extension s9fes.char-canvas.shape.hgroup
+    (types-file)
+    (component-dependencies s9fes.char-canvas.shape.shape)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+ (extension s9fes.char-canvas.shape.vgroup
+    (types-file)
+    (component-dependencies s9fes.char-canvas.shape.shape)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+  (extension s9fes.char-canvas.shape.circle
+    (types-file)
+    (component-dependencies s9fes.char-canvas.shape.shape)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+  (extension s9fes.char-canvas.shape.box
+    (types-file)
+    (component-dependencies s9fes.char-canvas.shape.shape)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+  (extension s9fes.char-canvas.shape.cross
+    (types-file)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+  (extension s9fes.char-canvas.shape.image
+    (types-file)
+    (component-dependencies s9fes.char-canvas.shape.shape)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings")) ) )

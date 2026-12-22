@@ -1,0 +1,13 @@
+((synopsis "A lightweight Qt 5 interface")
+ (category ui)
+ (license "BSD")
+ (dependencies bind protobj matchable miscmacros shell)
+ (author "felix winkelmann")
+ (components
+   (program chicken-compile-qt-extension)
+   (extension
+     qt-light
+       (custom-build "chicken-compile-qt-extension.scm")
+       (csc-options                     ;
+       "-O3" "-d1" "-X" "bind" "-s" "-k" "-emit-link-file" "qt-light.link" "-o" "qt-light.o")
+       )))

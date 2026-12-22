@@ -1,0 +1,11 @@
+;;; typeclass.meta -*- Hen -*-
+
+((synopsis "Type classes")
+ (category lang-exts)
+ (license "MIT")
+ (dependencies matchable)
+ (test-dependencies test)
+ (author "Andre van Tonder")
+ (maintainer "Ivan Raikov")
+ (components (extension typeclass)))
+

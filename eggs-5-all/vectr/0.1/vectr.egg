@@ -1,0 +1,11 @@
+;;; vectr.egg
+
+((author "Andrew Mack")
+ (synopsis "A linear vectr library.")
+ (license "GPLv3")
+ (category data)
+ (components (extension vectr))
+ (dependencies coops)
+ (component-options
+  (csc-options "O3")
+ ))

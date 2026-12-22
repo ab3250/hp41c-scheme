@@ -1,0 +1,5 @@
+(repo git "https://software.mcgoron.com/peter/srfi-259-egg.git")
+
+(uri targz "https://files.mcgoron.com/chicken/srfi-259-egg/{release}.tar.gz")
+(release "0.9.1")
+(release "0.9.0")

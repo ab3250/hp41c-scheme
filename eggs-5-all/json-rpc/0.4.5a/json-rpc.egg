@@ -1,0 +1,33 @@
+((author "Ricardo G. Herdt")
+ (synopsis "A JSON RPC library for R7RS scheme.")
+ (version "0.4.5")
+ (license "MIT")
+ (category net)
+ (dependencies r7rs
+               srfi-1
+               srfi-18
+               srfi-69
+               srfi-180
+               utf8)
+ (test-dependencies r7rs
+                    srfi-18
+                    srfi-64)
+ (component-options
+  (csc-options "-d0" "-O2" "-X" "r7rs" "-R" "r7rs"))
+ (components
+  (extension json-rpc.private
+             (source "json-rpc/private.sld")
+             (source-dependencies "json-rpc/private-impl.scm"))
+  (extension json-rpc.private.compat
+             (source "json-rpc/private/compat.sld")
+             (source-dependencies "json-rpc/private/compat-chicken-impl.scm"))
+  (extension json-rpc.lolevel
+             (source "json-rpc/lolevel.sld")
+             (source-dependencies "json-rpc/lolevel-impl.scm")
+             (component-dependencies json-rpc.private
+                                     json-rpc.private.compat))
+  (extension json-rpc
+             (source "json-rpc.sld")
+             (source-dependencies "json-rpc-impl.scm")
+             (component-dependencies json-rpc.lolevel)
+             (component-dependencies json-rpc.private))))

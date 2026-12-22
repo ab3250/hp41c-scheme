@@ -1,0 +1,60 @@
+;; -*- Hen -*-
+
+((synopsis "Transducers for working with foldable data types.")
+ (version "0.1.0")
+ (license "MIT")
+ (category data)
+ (dependencies srfi-1 srfi-133 srfi-160 check-errors)
+ (test-dependencies test)
+ (author "Jeremy Steward")
+ (components
+  (extension
+   transducers.base
+   (source src/transducers.base.scm)
+   (types-file)
+   (inline-file)
+   (csc-options "-O3" "-d1"))
+
+  (extension
+   transducers.lists
+   (source src/transducers.lists.scm)
+   (component-dependencies transducers.base)
+   (types-file)
+   (inline-file)
+   (csc-options "-O3" "-d1"))
+
+  (extension
+   transducers.vectors
+   (source src/transducers.vectors.scm)
+   (component-dependencies transducers.base)
+   (types-file)
+   (inline-file)
+   (csc-options "-O3" "-d1"))
+
+  (extension
+   transducers.ports
+   (source src/transducers.ports.scm)
+   (component-dependencies transducers.base)
+   (types-file)
+   (inline-file)
+   (csc-options "-O3" "-d1"))
+
+  (extension
+   transducers.numbers
+   (source src/transducers.numbers.scm)
+   (component-dependencies transducers.base)
+   (types-file)
+   (inline-file)
+   (csc-options "-O3" "-d1"))
+
+  (extension
+   transducers
+   (source src/transducers.scm)
+   (component-dependencies transducers.base
+                           transducers.lists
+                           transducers.vectors
+                           transducers.ports
+                           transducers.numbers)
+   (types-file)
+   (inline-file)
+   (csc-options "-O3" "-d1"))))

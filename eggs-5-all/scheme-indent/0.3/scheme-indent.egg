@@ -1,0 +1,8 @@
+((synopsis "A Scheme code indenter")
+ (category tools)
+ (license "BSD")
+ (author "felix winkelmann")
+ (components
+   (program scheme-indent
+     (source "scheme-indent-module.scm")
+     (source-dependencies "scheme-indent.scm"))))

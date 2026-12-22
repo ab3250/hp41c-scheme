@@ -1,0 +1,9 @@
+#!/bin/sh -e
+if pkg-config --exists webkit2gtk-4.0; then
+    "$CHICKEN_CSC" -C "$CFLAGS -DWEBVIEW_GTK=2 $(pkg-config --cflags glib-2.0 gtk+-3.0 webkit2gtk-4.0)" -L "$LDFLAGS $(pkg-config --libs glib-2.0 gtk+-3.0 webkit2gtk-4.0)" "$@"
+elif pkg-config --exists webkitgtk-3.0; then
+    "$CHICKEN_CSC" -C "$CFLAGS -DWEBVIEW_GTK=1 $(pkg-config --cflags glib-2.0 gtk+-3.0 webkitgtk-3.0)" -L "$LDFLAGS $(pkg-config --libs glib-2.0 gtk+-3.0 webkitgtk-3.0)" "$@"
+else
+    echo "Could not find webkit2gtk-4.0 or webkitgtk-3.0 package" >&2
+    exit 1
+fi

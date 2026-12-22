@@ -1,0 +1,17 @@
+;;;; message-digest-primitive.egg  -*- Scheme -*-
+;;;; Kon Lovett, Apr '20
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Message Digest Primitive")
+ (version "4.3.9")
+ (category crypt)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies (check-errors "3.6.0"))
+ (test-dependencies test test-utils)
+ (components
+  (scheme-include types.incl
+   (files "message-digest-primitive.types.scm"))
+  (extension message-digest-primitive
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks")) ) )

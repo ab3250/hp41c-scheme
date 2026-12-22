@@ -1,0 +1,13 @@
+((synopsis "Bindings to the GLFW3 OpenGL window and event management library")
+ (author "Alex Charlton")
+ (maintainer "Adrien (Kooda) Ramos")
+ (category graphics)
+ (license "BSD")
+ (dependencies bind)
+ (foreign-dependencies "glfw")
+ (components
+   (extension glfw3-bindings
+     (custom-build "build"))
+   (extension glfw3
+     (component-dependencies glfw3-bindings)
+     (custom-build "build"))))

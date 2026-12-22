@@ -1,0 +1,14 @@
+[[tags: manual]]
+[[toc:]]
+
+== Page title
+
+=== First section
+
+ [syntax] (function ARGUMENT ...)
+
+Function definition. [[http://example.com/foo|More information]] here.
+
+<macro>(macro-name ARG ...)</macro>
+
+Macro definition.

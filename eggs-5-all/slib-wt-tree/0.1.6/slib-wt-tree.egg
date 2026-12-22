@@ -1,0 +1,13 @@
+((author "Stephen Adams")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (synopsis "Weight-balanced trees")
+ (version "0.1.6")
+ (category data)
+ (license "GPLv2")
+ (dependencies typed-records)
+ (test-dependencies test test-generative srfi-1)
+ (components
+  (extension
+   slib.wt-tree
+   (csc-options "-O3" "-d1")
+   (types-file))))

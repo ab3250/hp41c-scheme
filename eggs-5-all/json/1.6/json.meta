@@ -1,0 +1,8 @@
+;;; json.meta -*- Scheme -*-
+
+((synopsis "A JSON library")
+ (needs packrat)
+ (category parsing)
+ (license "MIT")
+ (author "Tony Garnock-Jones")
+ (files "json.meta" "json.scm" "json.setup"))

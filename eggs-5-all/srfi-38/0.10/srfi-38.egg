@@ -1,0 +1,10 @@
+;;; srfi-38.egg -*- Scheme -*- vim: ft=scheme:
+
+((author "Alex Shinn")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (synopsis "SRFI 38: External representation for data with shared structure")
+ (version "0.10")
+ (license "Public Domain")
+ (category io)
+ (test-dependencies test)
+ (components (extension srfi-38)))

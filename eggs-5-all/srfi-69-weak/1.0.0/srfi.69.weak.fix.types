@@ -1,0 +1,59 @@
+
+(srfi.69.weak.fix#hash-table-key-vector (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-key-vector ((struct hash-table)) vector))
+(srfi.69.weak.fix#hash-table-value-vector (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-value-vector ((struct hash-table)) vector))
+
+(srfi.69.weak.fix#alist->hash-table (#(procedure #:clean #:enforce) srfi.69.weak.fix#alist->hash-table ((list-of pair) #!rest) (struct hash-table)))
+(srfi.69.weak.fix#hash-table->alist (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table->alist ((struct hash-table)) (list-of pair)))
+(srfi.69.weak.fix#hash-table-clean! (#(procedure #:enforce) srfi.69.weak.fix#hash-table-clean! ((struct hash-table)) undefined))
+(srfi.69.weak.fix#hash-table-clear! (#(procedure #:enforce) srfi.69.weak.fix#hash-table-clear! ((struct hash-table)) undefined))
+(srfi.69.weak.fix#hash-table-copy (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-copy ((struct hash-table)) (struct hash-table)))
+(srfi.69.weak.fix#hash-table-delete! (#(procedure #:enforce) srfi.69.weak.fix#hash-table-delete! ((struct hash-table) *) boolean))
+(srfi.69.weak.fix#hash-table-equivalence-function (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-equivalence-function ((struct hash-table)) (procedure (* *) *))
+			  (((struct hash-table)) (##sys#slot #(1) '3)))
+(srfi.69.weak.fix#hash-table-exists? (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-exists? ((struct hash-table) *) boolean))
+(srfi.69.weak.var#hash-table-empty? (#(procedure #:clean #:enforce) srfi.69.weak.var#hash-table-empty? ((struct hash-table)) boolean))
+(srfi.69.weak.var#hash-table-fold (#(procedure #:enforce) srfi.69.weak.var#hash-table-fold ((struct hash-table) (procedure (* * *) *) *) *))
+(srfi.69.weak.fix#hash-table-for-each (#(procedure #:enforce) srfi.69.weak.fix#hash-table-for-each ((struct hash-table) (procedure (* *) . *)) undefined))
+
+(srfi.69.weak.fix#hash-table-has-initial? (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-has-initial? ((struct hash-table)) boolean)
+			 (((struct hash-table)) (##sys#slot #(1) '9)))
+
+(srfi.69.weak.fix#hash-table-hash-function (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-hash-function ((struct hash-table)) (procedure (* fixnum) fixnum))
+			  (((struct hash-table)) (##sys#slot #(1) '4)))
+
+(srfi.69.weak.fix#hash-table-initial (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-initial ((struct hash-table)) *))
+(srfi.69.weak.fix#hash-table-keys (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-keys ((struct hash-table)) list))
+(srfi.69.weak.fix#hash-table-map (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-map ((struct hash-table) (procedure (* *) *)) list))
+
+(srfi.69.weak.fix#hash-table-max-load (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-max-load ((struct hash-table)) float)
+		     (((struct hash-table)) (##sys#slot #(1) '6)))
+
+(srfi.69.weak.fix#hash-table-merge (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-merge ((struct hash-table) (struct hash-table)) (struct hash-table)))
+(srfi.69.weak.fix#hash-table-merge! (#(procedure #:enforce) srfi.69.weak.fix#hash-table-merge! ((struct hash-table) (struct hash-table)) (struct hash-table)))
+
+(srfi.69.weak.fix#hash-table-min-load (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-min-load ((struct hash-table)) float)
+		     (((struct hash-table)) (##sys#slot #(1) '5)))
+
+(srfi.69.weak.fix#hash-table-ref (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-ref ((struct hash-table) * #!optional (procedure () *)) *))
+(srfi.69.weak.fix#hash-table-ref/default (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-ref/default ((struct hash-table) * *) *))
+(srfi.69.weak.fix#hash-table-remove! (#(procedure #:enforce) srfi.69.weak.fix#hash-table-remove! ((struct hash-table) (procedure (* *) *)) undefined))
+(srfi.69.weak.fix#hash-table-set! (#(procedure #:enforce) srfi.69.weak.fix#hash-table-set! ((struct hash-table) * * #!rest) undefined))
+(srfi.69.strong#hash-table-set*! (#(procedure #:enforce) srfi.69.strong#hash-table-set*! ((struct hash-table) #!rest) undefined))
+
+(srfi.69.weak.fix#hash-table-size (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-size ((struct hash-table)) fixnum)
+		 (((struct hash-table)) (##sys#slot #(1) '2)))
+
+(srfi.69.weak.fix#hash-table-update! (#(procedure #:enforce) srfi.69.weak.fix#hash-table-update! ((struct hash-table) * (procedure (*) *) #!optional (procedure () *)) *))
+(srfi.69.weak.fix#hash-table-update!/default (#(procedure #:enforce) srfi.69.weak.fix#hash-table-update!/default ((struct hash-table) * (procedure (*) *) *) *))
+(srfi.69.weak.fix#hash-table-values (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-values ((struct hash-table)) list))
+(srfi.69.weak.fix#hash-table-walk (#(procedure #:enforce) srfi.69.weak.fix#hash-table-walk ((struct hash-table) (procedure (* *) . *)) undefined))
+
+(srfi.69.weak.fix#hash-table-weak-keys (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-weak-keys ((struct hash-table)) boolean)
+		      (((struct hash-table)) (##sys#slot #(1) '7)))
+
+(srfi.69.weak.fix#hash-table-weak-values (#(procedure #:clean #:enforce) srfi.69.weak.fix#hash-table-weak-values ((struct hash-table)) boolean)
+			(((struct hash-table)) (##sys#slot #(1) '8)))
+
+(srfi.69.weak.fix#hash-table? (#(procedure #:pure #:predicate (struct hash-table)) srfi.69.weak.fix#hash-table? (*) boolean))
+
+(srfi.69.weak.fix#make-hash-table (#(procedure #:clean #:enforce) srfi.69.weak.fix#make-hash-table (#!rest) (struct hash-table)))

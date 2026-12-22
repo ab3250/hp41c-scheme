@@ -1,0 +1,9 @@
+;;; freetype.egg -*- Scheme -*-
+
+((synopsis
+  "Freetype2 Interface")
+ (category graphics)
+ (dependencies srfi-1 srfi-13 foreigners matchable)
+ (license "BSD")
+ (author "Alex Shinn")
+ (components (extension freetype (custom-build "build"))))

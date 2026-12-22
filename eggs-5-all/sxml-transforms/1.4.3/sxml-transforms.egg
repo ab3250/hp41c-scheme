@@ -1,0 +1,15 @@
+((synopsis
+   "The SXML transformations (to XML, SXML, and HTML) from the SSAX project at Sourceforge")
+ (author "Oleg Kiselyov")
+ (license "Public Domain")
+ (dependencies srfi-13)
+ (category xml)
+ (components
+   (extension sxml-transforms 
+              (source "chicken/sxml-transforms.scm")
+              (source-dependencies "SSAX/lib/util.scm"
+                                   "SSAX/lib/SXML-tree-trans.scm"
+                                   "SSAX/lib/lookup-def.scm"
+                                   "SSAX/lib/SXML-to-HTML.scm"
+                                   "chicken/xhtml.scm"
+                                   "SSAX/lib/SXML-to-HTML-ext.scm"))))

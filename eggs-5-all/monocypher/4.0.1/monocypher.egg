@@ -1,0 +1,17 @@
+((category crypt)
+ (synopsis "Monocypher cryptographic library")
+ (author "Thomas Chust")
+ (license "BSD-2-Clause")
+ (version "4.0.1")
+ (test-dependencies test)
+ (components
+   (extension monocypher
+     (source-dependencies "monocypher.h")
+     (objects monocypher-impl))
+   (c-object monocypher-impl
+     (source-dependencies "monocypher.h")
+     (cond-expand
+       [unix (csc-options -C -fPIC)]
+       [else]))))
+
+;; vim: set ft=scheme sts=2 sw=2 ts=4 et ai: ;;

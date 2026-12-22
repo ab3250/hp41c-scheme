@@ -1,0 +1,55 @@
+;;;; geo-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Geographic Utilities")
+ (version "1.0.4")
+ (category math)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies vector-lib mathh check-errors)
+ (test-dependencies test)
+ (components
+  (extension geopoint
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension geobox
+    (types-file)
+    (component-dependencies geopoint)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension geopolygon
+    (types-file)
+    (component-dependencies geopoint geobox)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension geopoint-utils
+    (types-file)
+    (component-dependencies geopoint geopolygon)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension geo-utils
+    (types-file)
+    (component-dependencies geopoint)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension geo-dms
+    (types-file)
+    (component-dependencies geopoint)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension geo-globe
+    (types-file)
+    (component-dependencies geopoint geo-utils)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension geo-earth
+    (types-file)
+    (component-dependencies geo-globe)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks-for-toplevel-bindings") ) ) )
+
+#|
+geo-dms.c:404:38: error: use of undeclared identifier 'stub253'
+t3=(*a=C_CLOSURE_TYPE|2,a[1]=(C_word)stub253,a[2]=((C_word)li5),tmp=(C_word)a,a+=3,tmp);
+                                     ^
+geo-dms.c:1372:38: error: use of undeclared identifier 'stub253'
+t3=(*a=C_CLOSURE_TYPE|2,a[1]=(C_word)stub253,a[2]=((C_word)li7),tmp=(C_word)a,a+=3,tmp);
+                                     ^
+geo-dms.c:1846:38: error: use of undeclared identifier 'stub253'
+t3=(*a=C_CLOSURE_TYPE|2,a[1]=(C_word)stub253,a[2]=((C_word)li3),tmp=(C_word)a,a+=3,tmp);
+                                     ^
+3 errors generated.
+|#

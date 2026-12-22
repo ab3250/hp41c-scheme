@@ -1,0 +1,10 @@
+((synopsis "A pure Chicken Markdown parser")
+ (author "Moritz Heidkamp")
+ (category parsing)
+ (license "BSD")
+ (depends (comparse "0.2.2")
+          clojurian
+          latch
+          sxml-transforms
+          char-set-literals
+          fancypants))

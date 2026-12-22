@@ -1,0 +1,16 @@
+;;; futures.egg -*- Scheme -*-
+
+((synopsis "Concurrent evaluation of expressions")
+ (version "2.0.2")
+ (author "Felix Winkelman")
+ (maintainer "Kon Lovett")
+ (category hell)
+ (license "BSD")
+ (dependencies srfi-18)
+ (test-dependencies test test-utils)
+ (components
+  (extension futures
+    (types-file)
+    (csc-options "-O3" "-d1"
+                 "-strict-types"
+                 "-no-procedure-checks") ) ) )

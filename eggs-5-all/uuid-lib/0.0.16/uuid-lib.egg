@@ -1,0 +1,30 @@
+;;;; uuid-lib.egg  -*- Scheme -*-
+
+((synopsis "OSF DCE 1.1 UUID")
+ (version "0.0.16")
+ (category crypt)
+ (license "BSD") ;oh, that's rich
+ (author "Kon Lovett")
+ (dependencies record-variants)
+ (test-dependencies test test-utils)
+ (platform (or linux macosx))
+ (cond-expand
+  (linux
+    (component-options
+      (csc-options
+       "-L" "-luuid"
+       "-O3" "-d1" "-strict-types"
+       "-no-procedure-checks") ) )
+  (macosx
+    (component-options
+      (csc-options
+       "-O3" "-d1" "-strict-types"
+       "-no-procedure-checks") ) )
+  (else
+    (component-options
+      (csc-options
+       "-L" "-luuid"
+       "-O3" "-d1" "-strict-types"
+       "-no-procedure-checks") ) ) )
+ (components
+  (extension uuid-lib (types-file)) ) )

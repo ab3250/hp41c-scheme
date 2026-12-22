@@ -1,0 +1,3 @@
+<span class="symbol">int</span> main<span class="paren1">(<span class="default"><span class="symbol">void</span></span>)</span> <span class="paren1">{<span class="default">
+  <span class="symbol">return</span> 1;
+</span>}</span>

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- An atom feed example -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <content type="xhtml">
+      <!-- Here we switch to a different namespace -->
+      <div xmlns="http://www.w3.org/1999/xhtml">
+        <p>I'm invincible!</p>
+      </div>
+    </content>
+  </entry>
+</feed>

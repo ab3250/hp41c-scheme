@@ -1,0 +1,7 @@
+((license "BSD")
+ (category crypt)
+ (author "Alaric Snell-Pym")
+ (synopsis "A self-contained implementation of the AES / Rijndael encryption algorithm")
+ (version "1.5")
+ (test-dependencies crypto-tools)
+ (components (extension aes (csc-options "-O2" "-d1"))))

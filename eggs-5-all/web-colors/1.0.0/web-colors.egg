@@ -1,0 +1,14 @@
+((synopsis "Parse and write HTML/CSS color strings")
+ (category parsing)
+ (author "John Croisant")
+ (license "BSD")
+ (dependencies srfi-13)
+ (test-dependencies srfi-1 test)
+ (components
+  (extension web-colors
+    (types-file)
+    (source-dependencies
+     "lib/misc.scm"
+     "lib/names.scm"
+     "lib/parse.scm"
+     "lib/write.scm"))))

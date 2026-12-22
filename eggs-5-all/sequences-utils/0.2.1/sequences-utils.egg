@@ -1,0 +1,15 @@
+((synopsis "(More) Generic sequence operators")
+ (version "0.2.1")
+ (author "Kon Lovett")
+ (category data)
+ (license "BSD")
+ (dependencies srfi-1 sequences)
+ (test-dependencies srfi-1 test)
+ (components
+  (extension sequences.utils
+    (types-file)
+    (csc-options
+      "-O3" "-d1"
+      "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings") ) ) )

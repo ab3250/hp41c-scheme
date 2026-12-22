@@ -1,0 +1,10 @@
+((synopsis "Gemtext to SXML")
+ (author "Idiomdrottning")
+ (category web)
+ (license "BSD 1-clause")
+ (dependencies clojurian acetone anaphora html-parser strse match-generics brev-separate srfi-1)
+ (components
+  (program geminih-cmd
+	   (install-name geminih)
+	   (source "geminih-cmd.scm"))
+  (extension geminih)))

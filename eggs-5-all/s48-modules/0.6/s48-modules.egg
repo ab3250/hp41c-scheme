@@ -1,0 +1,7 @@
+((synopsis "basic Scheme48 module syntax")
+ (author "felix")
+ (license "BSD")
+ (category misc)
+ (dependencies srfi-1)
+ (test-dependencies test)
+ (components (extension s48-modules)))

@@ -1,0 +1,21 @@
+((author "Peter McGoron")
+ (version "2.0.0")
+ (synopsis "Combinator based pattern matching")
+ (category lang-exts)
+ (license "BSD 0-clause")
+ (dependencies r7rs srfi-225)
+ (components (extension nitrate
+               (source "lib/nitrate.sld")
+               (source-dependencies "lib/nitrate.scm")
+               (csc-options "-R" "r7rs" "-X" "r7rs"))
+             (extension nitrate.complex
+               (source "lib/nitrate/complex.sld")
+               (source-dependencies "lib/nitrate/complex.sld")
+               (component-dependencies nitrate)
+               (csc-options "-R" "r7rs" "-X" "r7rs"))
+             (extension nitrate.rational
+               (source "lib/nitrate/rational.sld")
+               (source-dependencies "lib/nitrate/rational.sld")
+               (component-dependencies nitrate)
+               (csc-options "-R" "r7rs" "-X" "r7rs"))
+ ))

@@ -1,0 +1,34 @@
+image: freebsd/latest
+packages:
+  - rsync
+  - wget
+sources:
+  - https://git.sr.ht/~evhan/dust
+secrets:
+  - 6026e7c6-ed80-411e-b4e1-5ed1dbeee131
+environment:
+  DUST_CSC_OPTIONS: -static -L -static -L -lssl -L -lcrypto
+  DUST_HOME: /home/build/.dust
+  DEPLOY_HOST: chicken@foldling.org
+  DEPLOY_PATH: dust
+  RSYNC_RSH: ssh -q -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+tasks:
+  - bootstrap: |
+      sudo wget -q https://foldling.org/dust/dust-amd64-bsd-freebsd -O /bin/dust
+      sudo chmod +x /bin/dust
+      dust install 5.2.0
+  - build: |
+      eval $(dust env)
+      cd dust
+      chicken-install
+      rm dust
+      CSC_OPTIONS=${DUST_CSC_OPTIONS} chicken-install
+  - test: |
+      eval $(dust env)
+      dust switch master
+      csi < /dev/null
+      hash dust
+      dust install master ./path
+      path/bin/csi < /dev/null
+  - deploy: |
+      rsync dust/dust ${DEPLOY_HOST}:${DEPLOY_PATH}/dust-amd64-bsd-freebsd

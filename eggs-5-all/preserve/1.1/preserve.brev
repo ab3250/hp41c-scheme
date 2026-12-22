@@ -1,0 +1,9 @@
+(import (chicken time))
+
+(define-closure
+  (now 0 rez '())
+  ((preserve time procedure) . args)
+  (when (> (current-seconds) (+ time now))
+    (set! now (current-seconds))
+    (receive result (apply procedure args) (set! rez result)))
+  (apply values rez))

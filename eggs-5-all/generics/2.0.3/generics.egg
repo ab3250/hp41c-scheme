@@ -1,0 +1,14 @@
+((synopsis "an implementation of generic functions and a lot of helpers")
+ (category lang-exts)
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (dependencies simple-cells)
+ (author "Juergen Lorenz")
+ (version "2.0.3")
+ (component-options
+   (csc-options "-d0" "-O3"))
+ (components
+   (extension generic-helpers)
+   (extension generic-functions
+     (component-dependencies generic-helpers))))
+

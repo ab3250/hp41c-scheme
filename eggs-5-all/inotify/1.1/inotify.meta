@@ -1,0 +1,6 @@
+((synopsis "Bindings to inotify")
+ (author "Vasilij Schneidermann")
+ (license "MIT")
+ (category io)
+ (test-depends test)
+ (foreign-depends "linux"))

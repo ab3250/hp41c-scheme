@@ -1,0 +1,13 @@
+((author "John Cowan & Wolfgang Corcoran-Mathe")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (synopsis "SRFI-196: Range Objects")
+ (version "1.0.1")
+ (dependencies srfi-1 srfi-133 typed-records utf8)
+ (category data)
+ (test-dependencies test test-generative utf8)
+ (license "MIT")
+ (components
+  (extension
+   srfi-196
+   (types-file)
+   (csc-options "-O3" "-d1"))))

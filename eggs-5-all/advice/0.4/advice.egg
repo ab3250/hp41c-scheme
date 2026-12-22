@@ -1,0 +1,9 @@
+;;; advice.egg -*- Scheme -*-
+
+((synopsis "'advise' functionality")
+ (category misc)
+ (license "BSD")
+ (author "felix winkelmann")
+ (dependencies srfi-1)
+ (test-dependencies test)
+ (components (extension advice)))

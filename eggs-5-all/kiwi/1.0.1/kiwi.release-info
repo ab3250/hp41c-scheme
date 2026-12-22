@@ -1,0 +1,8 @@
+(repo git "https://depp.brause.cc/{egg-name}.git")
+(uri targz "https://depp.brause.cc/{egg-name}/releases/{egg-name}-{egg-release}.tar.gz")
+
+(release "0.1")
+(release "0.2")
+(release "0.3")
+(release "1.0")
+(release "1.0.1")

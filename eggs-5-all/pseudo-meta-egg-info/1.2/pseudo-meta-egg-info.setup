@@ -1,0 +1,3 @@
+;;;; pseudo-meta-egg-info.setup -*- Scheme -*-
+
+(standard-extension "pseudo-meta-egg-info" "1.1")

@@ -1,0 +1,9 @@
+;;; ioctl.egg -*- Scheme -*-
+
+((synopsis "ioctl system call interface")
+ (category io)
+ (license "BSD")
+ (author "Alex Shinn")
+ (dependencies foreigners)
+ (components (extension ioctl))
+)

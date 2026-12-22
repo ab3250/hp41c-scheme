@@ -1,0 +1,14 @@
+((synopsis "Unsafe operations")
+ (category data)  ;;XXX ?
+ (license "BSD")
+ (author "felix winkelmann")
+ (components 
+    (extension chicken.unsafe.flonum
+               (source "unsafe-flonum.scm")       
+               (inline-file))
+    (extension chicken.unsafe.char
+               (source "unsafe-char.scm")       
+               (inline-file))
+    (extension unsafe.srfi-4
+               (source "unsafe-srfi-4.scm")       
+               (inline-file))))

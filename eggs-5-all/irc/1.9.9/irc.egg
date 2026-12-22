@@ -1,0 +1,9 @@
+;;; irc.egg -*- Scheme -*-
+
+((synopsis "A simple IRC client")
+ (license "BSD")
+ (category net)
+ (dependencies matchable regex srfi-1)
+ (author "felix winkelmann")
+ (components (extension irc (csc-options "-O3" "-d1"))))
+

@@ -1,0 +1,9 @@
+;;; vector-lib.egg -*- Scheme -*- vim: ft=scheme:
+
+((synopsis "Port of the SRFI-43 reference implementation")
+ (license "BSD")
+ (author "Taylor Campbell")
+ (maintainer "The CHICKEN Team")
+ (category data)
+ (test-dependencies test)
+ (components (extension vector-lib)))

@@ -1,0 +1,8 @@
+;;; protobj.egg
+
+((synopsis "A prototype-delegation object model")
+ (license "LGPL-2.1")
+ (author "Neil van Dyke")
+ (category oop)
+ (test-dependencies test)
+ (components (extension protobj)))

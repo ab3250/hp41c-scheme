@@ -1,0 +1,14 @@
+;;;; dynamic-import.egg  -*- Scheme -*-
+;;;; Kon Lovett, Feb '22
+
+((synopsis "Dynamic Import")
+ (version "0.0.1")
+ (category misc)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-1)
+ (test-dependencies test srfi-1)
+ (components
+  (extension dynamic-import
+    (types-file)
+    (csc-options "-O4" "-d1" "-strict-types" "-no-procedure-checks") ) ) )

@@ -1,0 +1,16 @@
+;;;; sequences.meta -*- Scheme -*-
+
+((synopsis "Generic sequence operators")
+ (category data)
+ (author "felix winkelmann")
+ (license "BSD")
+ (test-dependencies test srfi-1)
+ (dependencies fast-generic srfi-42)
+ (components (extension sequences
+                        (source "sequences-module.scm")
+                        (source-dependencies "sequences.scm"))
+             (extension sequence-comprehensions
+                        (component-dependencies sequences)))
+             
+ )
+

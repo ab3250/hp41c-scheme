@@ -1,0 +1,6 @@
+((synopsis "dwimmy sort")
+ (author "Idiomdrottning")
+ (category lang-exts)
+ (license "BSD 1-clause")
+ (dependencies brev-separate sequences srfi-1 match-generics)
+ (components (extension dwim-sort)))

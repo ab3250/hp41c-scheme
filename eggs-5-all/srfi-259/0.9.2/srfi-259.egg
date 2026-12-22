@@ -1,0 +1,11 @@
+((author "Peter McGoron")
+ (version "0.9.2")
+ (synopsis "Tagged procedures with type safety")
+ (category data)
+ (license "MIT")
+ (dependencies r7rs integer-map)
+ (test-dependencies test)
+ (components (extension srfi-259
+               (source "srfi-259.sld")
+               (source-dependencies "lowlevel.scm")
+               (csc-options "-R" "r7rs" "-X" "r7rs" "-O3"))))

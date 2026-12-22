@@ -1,0 +1,7 @@
+((synopsis
+   "Command-line argument handling, on top of SRFI 37")
+ (author "Jim Ursetto")
+ (dependencies srfi-1 srfi-13 srfi-37)
+ (license "BSD")
+ (category misc)
+ (components (extension args)))

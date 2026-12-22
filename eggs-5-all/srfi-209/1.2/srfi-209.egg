@@ -1,0 +1,10 @@
+((synopsis "SRFI 209: Enums and enum sets")
+ (category data)
+ (author "John Cowan and Wolfgang Corcoran-Mathe")
+ (license "MIT")
+ (version "1.2")
+ (maintainer "Wolfgang Corcoran-Mathe")
+ (dependencies srfi-1 srfi-69 srfi-113 srfi-128 srfi-178)
+ (test-dependencies test)
+ (components
+  (extension srfi-209)))

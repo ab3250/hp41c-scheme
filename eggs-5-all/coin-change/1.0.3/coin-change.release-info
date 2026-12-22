@@ -1,0 +1,5 @@
+(repo git "https://git.sr.ht/~siiky/coin-change")
+(uri targz "https://git.sr.ht/~siiky/coin-change/archive/{egg-release}.tar.gz")
+(release "1.0.0")
+(release "1.0.1")
+(release "1.0.2")

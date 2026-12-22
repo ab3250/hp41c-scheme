@@ -1,0 +1,10 @@
+((category data)
+ (synopsis "SRFI-179: Nonempty Intervals and Generalized Arrays (Updated)")
+ (author "Bradley Lucier")
+ (maintainer "Diego A. Mundo")
+ (license "MIT")
+ (dependencies srfi-1 srfi-133 srfi-160)
+ (test-dependencies test srfi-1 srfi-133 srfi-160)
+ (components
+  (extension srfi-179
+             (csc-options -O3))))

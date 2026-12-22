@@ -1,0 +1,16 @@
+;;; srfi-45.egg -*- Scheme -*- vim: ft=scheme:
+
+((synopsis "SRFI-45: Primitives for Expressing Iterative Lazy Algorithms")
+ (version "4.0.2")
+ (category lang-exts)
+ (author "André van Tonder, for Chicken 4 by Kon Lovett, for Chicken 5 by [[Sergey Goldgaber]]")
+ (maintainer "Kon Lovett")
+ (dependencies check-errors)
+ (test-dependencies test)
+ (license "BSD")
+ (components
+  (extension srfi-45
+    (types-file)
+    (csc-options
+      ;"-disable-interrupts" ;C4 ??
+      "-O3" "-d1" "-no-procedure-checks") ) ) )

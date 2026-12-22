@@ -1,0 +1,38 @@
+((synopsis "Lab supplies for CHICKEN development")
+ (license "BSD")
+ (category tools)
+ (author "Evan Hanson")
+ (build-dependencies module-declarations)
+ (dependencies
+  ;; Disabled until patches are accepted upsteam:
+  ; (compile-file "0.1")
+  ; (markdown-svnwiki "0.2.2")
+  ; (schematic "0.3.1")
+  (srfi-1 "0.2")
+  (srfi-13 "0.2")
+  (srfi-14 "0.2")
+  (srfi-69 "0.3")
+  (vector-lib "2.0")
+  (with-current-directory "1.0.0"))
+ (component-options
+  (csc-options "-d3" "-O0" "-X" "module-declarations"))
+ (components
+  (extension beaker
+   (modules)
+   (source "lib/beaker.scm"))
+  (extension beaker.egg.info
+   (source "lib/beaker/egg/info.scm"))
+  (extension beaker.interactive
+   (source "lib/beaker/interactive.scm"))
+  (extension beaker.repository
+   (source "lib/beaker/repository.scm"))
+  (extension beaker.system
+   (source "lib/beaker/system.scm")
+   (component-dependencies beaker.egg.info beaker.repository))
+  ;; See `dependencies` above.
+  ; (extension beaker.wiki
+  ;  (source "lib/beaker/wiki.scm")
+  ;  (component-dependencies beaker.egg.info))
+  (program chicken-clean
+   (linkage static)
+   (component-dependencies beaker.interactive))))

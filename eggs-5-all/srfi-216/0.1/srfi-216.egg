@@ -1,0 +1,12 @@
+;;;; SPDX-FileCopyrightText: 2021 Vasilij Schneidermann <mail@vasilij.de>
+;;;;
+;;;; SPDX-License-Identifier: MIT
+
+((synopsis "SRFI 216: SICP Prerequisites")
+ (author "Vladimir Nikishkin, Vasilij Schneidermann")
+ (license "MIT")
+ (category lang-exts)
+ (dependencies srfi-18)
+ (test-dependencies test)
+ (components (extension srfi-216
+                        (source-dependencies "srfi-216-impl.scm"))))

@@ -1,0 +1,7 @@
+;;; binary-search.egg -*- Scheme -*- vim: ft=scheme:
+
+((synopsis "Binary search algorithm")
+ (category data)
+ (license "BSD")
+ (author "The CHICKEN Team")
+ (components (extension binary-search (types-file (predefined)))))

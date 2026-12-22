@@ -1,0 +1,9 @@
+((synopsis "Hodge podge of macros and combinators")
+ (author "Idiomdrottning")
+ (category lang-exts)
+ (license "BSD 1-clause")
+ (dependencies matchable
+	       miscmacros srfi-1 srfi-69)
+ (test-dependencies srfi-13)
+ (components
+  (extension brev-separate)))

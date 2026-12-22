@@ -1,0 +1,46 @@
+;;;; condition-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "SRFI 12 Condition Utilities")
+ (version "2.3.1")
+ (category misc)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies srfi-1 srfi-69 check-errors)
+ (test-dependencies test test-utils)
+ (components
+  (extension condition-utils-support
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension condition-utils
+    (types-file)
+    (component-dependencies condition-utils-support)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension exn-condition
+    (types-file)
+    (component-dependencies condition-utils-support condition-utils)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension standard-conditions.memo
+    (types-file)
+    (component-dependencies condition-utils)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension http-client-conditions.memo
+    (types-file)
+    (component-dependencies condition-utils)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension intarweb-conditions.memo
+    (types-file)
+    (component-dependencies condition-utils)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension standard-conditions
+    (types-file)
+    (component-dependencies standard-conditions.memo)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension http-client-conditions
+    (types-file)
+    (component-dependencies http-client-conditions.memo)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") )
+  (extension intarweb-conditions
+    (types-file)
+    (component-dependencies intarweb-conditions.memo)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks") ) ) )

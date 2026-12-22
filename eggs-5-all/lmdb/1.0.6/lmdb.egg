@@ -1,0 +1,28 @@
+((category db)
+ (synopsis "Bindings to LMDB")
+ (author "Thomas Chust")
+ (license "OpenLDAP")
+ (version "1.0.6")
+ (dependencies
+   srfi-1)
+ (test-dependencies
+   test)
+ (components
+   (extension lmdb
+     (source-dependencies "lmdb.h")
+     (objects mdb-impl midl-impl)
+     (cond-expand
+       [unix (csc-options -L -pthread)]
+       [else]))
+   (c-object mdb-impl
+     (source-dependencies "lmdb.h" "midl.h")
+     (cond-expand
+       [unix (csc-options -C -fPIC -C -pthread)]
+       [else]))
+   (c-object midl-impl
+     (source-dependencies "midl.h")
+     (cond-expand
+       [unix (csc-options -C -fPIC -C -pthread)]
+       [else]))))
+
+;; vim: set ai et ts=4 sts=2 sw=2 ft=scheme: ;;

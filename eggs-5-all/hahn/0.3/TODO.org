@@ -1,0 +1,471 @@
+* TODO Changelog
+* TODO Repository
+* TODO License
+* DONE =thunk=-form
+  CLOSED: [2012-08-17 Fri 14:05]
+  #+BEGIN_SRC scheme
+    (define-syntax thunk
+      (lambda (expression rename compare)
+        (let ((body (cdr expression))
+              (%lambda (rename 'lambda)))
+          `(,%lambda () ,@body))))
+    
+    (with-output-to-string (thunk (display 2)))
+    
+  #+END_SRC
+* DONE Footer: created by =cock=
+  CLOSED: [2012-08-17 Fri 14:06]
+* DONE TOC-header on wiki
+  CLOSED: [2012-08-17 Fri 14:06]
+* TODO =parse-procedure=, &c. should be more than stubs.
+  There's a lot of boilerplate work to be done there that we could
+  specialize for e.g. wiki and latex.
+* TODO =pre-post-order=
+  A better mechanism would be to transform the code into some
+  intermediate S-expression representation; that way, each driver is
+  simply a ruleset.
+* TODO =svnwiki= driver
+  I've started a [[https://wiki.call-cc.org/users/peter-danenberg][sandbox]].
+
+  #+BEGIN_SRC scheme :tangle test-wiki.scm :shebang #!/usr/bin/env chicken-scheme
+    (use cock-parse debug stack)
+    
+    (let ((docexprs
+           (parse-files ;; "~/prg/scm/aima-chicken/aima-core.scm"
+                        "test-parse.scm")))
+      (wiki-write-docexprs docexprs))
+    
+  #+END_SRC
+* TODO Markup
+  Instead of using strings (which will be given verbatim), can't we
+  have some sort of ad-hoc s-expression-based markup? E.g.:
+
+  #+BEGIN_SRC scheme
+    @(This is (em some) (_ markup).
+      (arg "Argument"))
+  #+END_SRC
+
+  Meh; we have no good way to differentiate argument lists. Fuck it:
+  let's go [[http://wiki.call-cc.org/eggref/4/lowdown][markdown]].
+
+  (See the defunct [[https://wiki.call-cc.org/eggref/4/multidoc][multidoc]], by the way.)
+
+  It's going to be a pain-in-the-ass to distinguish between intra- and
+  inter-document links, isn't it? How I wish I could defer to the
+  renderer.
+* TODO Keyword-arguments to procedures
+  See [[http://api.call-cc.org/doc/spiffy/start-server][start-server]].
+* TODO Long signature get cut off in =case-lambda=.
+* CANCELED URLs, bold, monospace, &c.
+  CLOSED: [2012-08-17 Fri 14:07]
+  - CLOSING NOTE [2012-08-17 Fri 14:07] \\
+    See [[Markup]].
+* TODO =@NB=
+* TODO =@TODO=
+* TODO References
+* DONE Style
+  CLOSED: [2012-08-17 Fri 14:07]
+  Keep e.g. =@to= to one word (the type?), something more descriptive
+  in the procedure description.
+* TODO Inherit unspecified parameters from other procedures.
+* DONE Shoot: even scalars can have parameters.
+  CLOSED: [2012-08-17 Fri 14:07]
+  This happens when we simply rename functions. Have to catch this
+  case.
+* TODO Syntax parameters
+  It's a little more complicated: have to be able to specify optional
+  parameters, &c.
+* TODO Parameter-defaults
+  E.g.:
+
+  #+BEGIN_SRC scheme
+    (arg "Some argument" default: 'china)
+  #+END_SRC
+
+  Useful for e.g. parameters and case lambda. (We already do this for
+  parameters, thank the gods.)
+* TODO Figure out how to doc from =.setup=.
+* DONE [[http://emacswiki.org/emacs/CompileCommand#toc7][Compile in different directory]].
+  CLOSED: [2012-08-17 Fri 14:07]
+* TODO =@example=
+  Everything should be able to take examples, even modules; examples
+  should be as fundamental as source-code.
+* TODO Doubling up functions
+  See e.g. [[http://api.call-cc.org/doc/posix#def:call-with-output-pipe][call-with-{input,output}-pipe]].
+* DONE [[http://tex.stackexchange.com/questions/11525/generating-pdf-without-any-intermediary-files-stdin-stdout][XeTeX from stdin]]
+  CLOSED: [2012-08-07 Tue 19:14]
+* TODO Modules
+  The modules themselves have docs? Shit. That's a lot of source-code.
+
+  You know what, though? We can't do this, I believe as long as we
+  rely on the reader: the reader will have finished parsing the thing
+  before we can backtrack and read the contained expressions.
+
+  We'd have to parse the file ourselves, looking for e.g. =doc=-forms;
+  unless, of course, we did a dirty hack and read the embedded
+  expressions in through a string port.
+
+  At that point, though, why aren't we just parsing the god-damn
+  thing?
+
+  Interesting things to do with modules: list of exports; oh, shit:
+  should the exports link to the docs? We have a table of contents;
+  but, yeah: maybe. We'd have to check which objects we have
+  documentation for.
+
+  Could we do a table and pluck a description from the docs?
+
+  Can't do the string-port hack, by the way; since, by the time we see
+  the expressions, the docs have been stripped. We do have parsed
+  docexprs inside of the module; good luck, however, determining which
+  expressions they're associated with.
+
+  Yeah: to descend into modules, we're going to have to parse the
+  source. =@= has some preëxisting reader that maps it to =#f=, but we
+  can disable that.
+
+  #+BEGIN_SRC scheme
+    (use debug miscmacros ports test)
+    
+    (test
+     '((test) @)
+     (with-input-from-string
+         "@(test)"
+       (lambda ()
+         (do ((expression (read) (read))
+              (expressions '() (cons expression expressions)))
+             ((eof-object? expression) expressions)))))
+  #+END_SRC
+
+  Turns out we don't need to disable it. Real modules have to wait for
+  a /bona fide/ parser. How difficult would that be, btw? Scan for
+  =@=, keeping track of parents; don't descend into
+  lists-following-=@=; ignore symbols. =@= tokenizes itself.
+
+  #+BEGIN_SRC scheme
+    (use debug
+         define-record-and-printer
+         stack)
+    
+    (define-record-and-printer docexpr doc expr)
+    
+    (with-input-from-file "cock-parse.scm"
+      (lambda ()
+        (let read-next ((expression (read))
+                        (parents '())
+                        (docexprs '())
+                        (docexpr? #f))
+          (debug (when (and (pair? expression)
+                            (not (eof-object? expression)))
+                   (car expression))
+                 (if (pair? parents) (car parents))
+                 docexprs
+                 docexpr?)
+          (if (eof-object? expression)
+              docexprs
+              (if docexpr?
+                  (if (pair? expression)
+                      (read-next (cdr expression)
+                                 parents
+                                 (cons (make-docexpr (car parents)
+                                                     expression))
+                                 #f)
+                      (read-next (read)
+                                 parents
+                                 docexprs
+                                 #f))
+                  (if (eq? expression '@)
+                      (read-next (read)
+                                 parents
+                                 docexprs
+                                 #t)
+                      (if (pair? expression)
+                          (read-next (cdr expression)
+                                     (cons expression parents)
+                                     docexprs
+                                     #f)
+                          (read-next (read)
+                                     parents
+                                     docexprs
+                                     #f))))))))
+  #+END_SRC
+* DONE Use [[http://wiki.call-cc.org/man/4/Non-standard%2520read%2520syntax#multiline-string-constant-with-embedded-expressions][embedded expressions]] instead of string-templates.
+  CLOSED: [2012-08-17 Fri 14:08]
+  - CLOSING NOTE [2012-08-17 Fri 14:08] \\
+    Messy
+  Holy shit: is it the case that we don't have to escape backslashes?
+
+  #+BEGIN_SRC scheme
+    (use debug)
+    
+    (define (test-template test)
+      #<#EOF
+      #{test}
+    EOF
+    )
+    
+    (debug (test-template "harro"))
+  #+END_SRC
+
+  Hmm: kind of ugly, though; that's ok, isn't it?
+* DONE =cock-bin=
+  CLOSED: [2012-08-06 Mon 17:18]
+  #+BEGIN_SRC scheme :mkdirp yes :tangle bin/cock-org.scm :shebang #!/usr/bin/env chicken-scheme
+    (use alist-lib args cock-parse debug usage)
+    
+    (define options
+      (list (args:make-option (l latex) #:none "Output to LaTeX" (set! arg #t))
+            (args:make-option (h ? help) #:none "Help" (set! arg #t))))
+    
+    (define usage
+      (make-usage
+       (lambda (program)
+         (format #t "Usage: ~a [OPTIONS]... FILE...~%" program)
+         (print (args:usage options)))))
+    
+    (receive (options files)
+      (args:parse (command-line-arguments) options)
+      (cond ((alist-ref/default options 'help #f) (usage))
+            ((null? files) (usage 1))
+            (else (tex-write-docexprs (apply parse-files files)))))
+    
+  #+END_SRC
+* TODO Line-numbers are pretty meaningless.
+  Not only do they not correspond to the file, they're even
+  inconsistent within the function; since they go through =pp=.
+* DONE Binary
+  CLOSED: [2012-08-17 Fri 14:08]
+  Initially, let's parse individual files; but let's quickly follow up
+  with something for eggs that reads name, email, &c. from there:
+  possibly converts =includes= into sections.
+
+  What should the actual name of the includes section be, though; fuck
+  it: maybe do the include and look for =@(heading ...)=; yes.
+
+  Maybe all we have to do is parse the metadata and cat the .scm files
+  into cock; how do we control the order of the files, though, if not
+  for =include=? But then we have to scour everything for =include=.
+
+  If only we could depend upon Chicken to do the stitching.
+* TODO Classes?
+  Maybe this can be an extension.
+* DONE Source at end?
+  CLOSED: [2012-08-17 Fri 14:08]
+* TODO Types from the Chicken wiki
+  See [[https://wiki.call-cc.org/edit-help][here]]:
+
+  - read
+  - parameter
+  - record
+  - string
+  - class
+  - method
+  - constant
+  - setter
+  - syntax
+  - type
+
+  Records are a really good idea; have to know: =defstruct=,
+  =define-record=, =define-record-type=, &c.
+* TODO Define an intermediate long-hand.
+  If this, for instance, is our long-hand:
+
+  #+BEGIN_SRC scheme
+    (define (procedure a)
+      @(description: "Do something."
+        parameters: ((a "Thing to do"))
+        to: "Thing done")
+      (void))
+  #+END_SRC
+
+  we can come up with any number of short-hands that reduce to it.
+* TODO =read=
+  It looks like read optionally [[http://wiki.call-cc.org/eggref/4/lazy-ffi#read-syntax][takes parameters]]; it appears as though
+  a =@to= is necessary. Initial parameter should be something
+  describing the read-form; e.g. =#~string=, =#~(item ...)=.
+* TODO Ability to suppress internally documented functions.
+  Let's use =@internal=. Or: instead of =@<identifier>=, we should
+  reuse the keyword mechanism? Principle of least surprise? Would look
+  like: =internal:=. All the asperands are alien, I think.
+
+  On the other hand, how would you document keywords? No, we have to
+  resort to something noisy.
+
+  #+BEGIN_SRC scheme
+    (define (procedure a)
+      @("Procedure does something."
+        (a "Parameter")
+        ;; If we do this, we can't document keywords named `to:'.
+        (to: "Another thing")
+        ;; That's why we settled on this:
+        (@to "Another thing")
+        @internal)
+      'b)
+  #+END_SRC
+
+  Or, fuck it: just use naked symbols:
+
+  #+BEGIN_SRC scheme
+    (define (procedure a)
+      @("Procedure does something."
+        (a "Parameter")
+        ;; Don't see how we can get around this one.
+        (@to "Another thing")
+        internal)
+      'b)
+    
+    (define (procedure a)
+      @("Procedure does something."
+        (parameters
+         (a "Parameter"))
+        ;; Don't see how we can get around this one.
+        (to "Another thing")
+        internal)
+      'b)
+    
+    (define (procedure a)
+      @("Procedure does something."
+        (a "Parameter")
+        ;; Don't see how we can get around this one.
+        to: "Another thing"
+        internal:)
+      'b)
+    
+    ;;; If we're going keyword-heavy:
+    
+    (define (procedure a)
+      ;; `description:' already fucks up the indentation.
+      @(description: "Procedure does something."
+                     parameters:))
+    
+    (define (procedure a)
+      @("Procedure does something."
+        parameters: '((a "Parameter"))
+        to: "Another thing"
+        internal: #t))
+    
+  #+END_SRC
+* TODO Get metadata from egg.
+  Authors, &c.
+* TODO Test parse module.
+  #+BEGIN_SRC scheme :tangle test-parse.scm :shebang #!/usr/bin/env chicken-scheme
+    (include "cock-parse")
+    (import cock-parse)
+    (use debug defstruct)
+    
+    @(title "Test parse")
+    @(heading "Harro thar!")
+    
+    (module just-a-little-module
+      @("Little modules do work sometimes.")
+      (x y procedure tex-procedure-to))
+    
+    (+ 2 2)
+    
+    (define x
+      @("x is often the neighbor of y.")
+      2)
+    
+    (define y
+      @("y is often the neighbor of x")
+      (make-parameter 3))
+    
+    (define (procedure a b)
+      @("Do something."
+        (a "Thing to do")
+        (b "Some adjunct thing")
+        (@to "Thing done"))
+      (void))
+    
+    (define (tex-procedure-to special-parameters)
+      @("Was, are we wirklich?"
+        (special-parameters "Very special")
+        (@to "There procedure thither"))
+      (alist-ref/default special-parameters '@to '("unspecified")))
+    
+    (define-syntax harro
+      @("Tharths; tharths very thither."
+        (x "An opacity")
+        (... "Other opacities")
+        (@to "Clairvoyance"))
+      (lambda (e r c) 2))
+    
+    (set-sharp-read-syntax!
+     @("Registers a shared library."
+       (library "The library to register"))
+     #\&
+     void)
+    
+    (set-read-syntax!
+        @("Registers a shared library."
+          (library "The library to register"))
+     #\&
+     void)
+    
+    (set-parameterized-read-syntax!
+     @("Registers a shared library."
+       (library "The library to register"))
+     #\&
+     void)
+    
+    (defstruct a
+      @("This is for reals."
+        (b "Yes")
+        (c "No")
+        (d "Maybe"))
+      b c d)
+    
+    (define-record a
+      @("This is for reals."
+        (b "Yes")
+        (c "No")
+        (d "Maybe"))
+      b c d)
+    
+    (define-record-type a
+      @("This is for reals."
+        (b "Yes")
+        (c "No")
+        (d "Maybe"))
+      (make-a b c d)
+      a?
+      (b a-b set-a-b!)
+      (c a-c set-a-c!)
+      (d a-d set-a-d!))
+    
+    (tex-write-docexprs (parse-file "test-parse.scm"))
+    
+  #+END_SRC
+
+  #+BEGIN_SRC makefile :tangle test-parse.mk :shebang #!/usr/bin/unexpand -t 4
+    all: test-parse.scm test-parse.mk
+        CHICKEN_SCHEME_OPTIONS='-X cock' ./test-parse.scm > test-parse.tex && \
+        xelatex -shell-escape test-parse && \
+        xelatex -shell-escape test-parse && \
+        xelatex -shell-escape test-parse && \
+        evince test-parse.pdf
+    
+    test-parse.scm:
+        org-tangle TODO.org
+    
+    test-parse.mk:
+        org-tangle TODO.org
+    
+  #+END_SRC
+* TODO Records
+* TODO Multiple authors (maintainer, &c.)
+  [[http://tex.stackexchange.com/questions/9594/adding-more-than-one-author-with-different-affiliation][Using footnotes]] and [[http://tex.stackexchange.com/questions/4805/whats-the-correct-use-of-author-when-multiple-authors][using \texttt{\char`\\ and}]].
+* TODO Test the embedded reader-macro with compiled code.
+  #+BEGIN_SRC scheme :tangle test-compiled.scm :shebang #!/usr/bin/env chicken-scheme
+    (use cock)
+    
+    @(test "This should be a noöp.")
+    
+  #+END_SRC
+
+  [[http://wiki.call-cc.org/man/4/faq#why-does-define-reader-ctornot-work-in-my-compiled-program][Readers in compiled code]].
+
+  #+BEGIN_SRC sh :tangle test-compiled.sh :shebang #!/usr/bin/env bash
+    CHICKEN_SCHEME_OPTIONS="-X cock" ./test-compiled.scm
+    
+  #+END_SRC

@@ -1,0 +1,16 @@
+;;;; chui.egg -*- Scheme -*-
+;
+; source: https://chiselapp.com/user/kiatoa/repository/mattsgui
+
+((version "0.1")
+ (author "Matt Welland")
+ (maintainer "Matt Welland")
+ (license "BSD")
+ (category ui)
+ (dependencies srfi-1 srfi-18 srfi-69 base64 regex matchable typed-records)
+ ; (test-dependencies test)
+ (components
+   (extension chui
+     (source-dependencies
+       "chui.scm" "layout.scm" "widgets.scm" "style.scm"
+       "tree-atlas-data.scm"))))

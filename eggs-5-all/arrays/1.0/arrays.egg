@@ -1,0 +1,13 @@
+((synopsis
+   "Functional arrays and sets")
+ (category lang-exts)
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (author "[[Juergen Lorenz]]")
+ (version "1.0")
+ (components
+   (extension arrays
+     (modules array-handlers arrays array-sets)))
+)
+
+

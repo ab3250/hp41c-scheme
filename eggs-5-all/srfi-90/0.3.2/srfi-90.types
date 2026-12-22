@@ -1,0 +1,71 @@
+;from srfi.69.hash.types + srfi.69.weak.var.types
+
+(srfi-90#eq?-hash (#(procedure #:clean #:enforce) srfi-90#eq?-hash (* #!optional fixnum fixnum) fixnum))
+(srfi-90#equal?-hash (#(procedure #:clean #:enforce) srfi-90#equal?-hash (* #!optional fixnum fixnum) fixnum))
+(srfi-90#eqv?-hash (#(procedure #:clean #:enforce) srfi-90#eqv?-hash (* #!optional fixnum fixnum) fixnum))
+(srfi-90#hash (#(procedure #:clean #:enforce) srfi-90#hash (* #!optional fixnum fixnum) fixnum))
+(srfi-90#hash-by-identity (#(procedure #:clean #:enforce) srfi-90#hash-by-identity (* #!optional fixnum fixnum) fixnum))
+
+;;XXX if we want to hardcode hash-default-bound here, we could rewrite the 1-arg case...
+;     (applies to all hash-functions)
+(srfi-90#keyword-hash (#(procedure #:clean #:enforce) srfi-90#keyword-hash (* #!optional fixnum fixnum) fixnum))
+
+(srfi-90#number-hash (#(procedure #:clean #:enforce) srfi-90#number-hash (number #!optional fixnum fixnum) fixnum))
+(srfi-90#object-uid-hash (#(procedure #:clean #:enforce) srfi-90#object-uid-hash (* #!optional fixnum fixnum) fixnum))
+(srfi-90#symbol-hash (#(procedure #:clean #:enforce) srfi-90#symbol-hash (symbol #!optional fixnum fixnum) fixnum))
+(srfi-90#string-hash (#(procedure #:clean #:enforce) srfi-90#string-hash (string #!optional fixnum fixnum fixnum fixnum) fixnum))
+(srfi-90#string-hash-ci (#(procedure #:clean #:enforce) srfi-90#string-hash-ci (string #!optional fixnum fixnum fixnum fixnum) fixnum))
+(srfi-90#string-ci-hash (#(procedure #:clean #:enforce) srfi-90#string-ci-hash (string #!optional fixnum fixnum fixnum fixnum) fixnum))
+
+(srfi-90#alist->hash-table (#(procedure #:clean #:enforce) srfi-90#alist->hash-table ((list-of pair) #!rest) (struct hash-table)))
+(srfi-90#hash-table->alist (#(procedure #:clean #:enforce) srfi-90#hash-table->alist ((struct hash-table)) (list-of pair)))
+(srfi-90#hash-table-clear! (#(procedure #:enforce) srfi-90#hash-table-clear! ((struct hash-table)) undefined))
+(srfi-90#hash-table-copy (#(procedure #:clean #:enforce) srfi-90#hash-table-copy ((struct hash-table)) (struct hash-table)))
+(srfi-90#hash-table-delete! (#(procedure #:enforce) srfi-90#hash-table-delete! ((struct hash-table) *) boolean))
+(srfi-90#hash-table-equivalence-function (#(procedure #:clean #:enforce) srfi-90#hash-table-equivalence-function ((struct hash-table)) (procedure (* *) *))
+			  (((struct hash-table)) (##sys#slot #(1) '3)))
+(srfi-90#hash-table-exists? (#(procedure #:clean #:enforce) srfi-90#hash-table-exists? ((struct hash-table) *) boolean))
+(srfi-90#hash-table-fold (#(procedure #:enforce) srfi-90#hash-table-fold ((struct hash-table) (procedure (* * *) *) *) *))
+(srfi-90#hash-table-for-each (#(procedure #:enforce) srfi-90#hash-table-for-each ((struct hash-table) (procedure (* *) . *)) undefined))
+
+(srfi-90#hash-table-has-initial? (#(procedure #:clean #:enforce) srfi-90#hash-table-has-initial? ((struct hash-table)) boolean)
+			 (((struct hash-table)) (##sys#slot #(1) '9))) ;XXX might return other than #t
+
+(srfi-90#hash-table-hash-function (#(procedure #:clean #:enforce) srfi-90#hash-table-hash-function ((struct hash-table)) (procedure (* fixnum) fixnum))
+			  (((struct hash-table)) (##sys#slot #(1) '4)))
+
+(srfi-90#hash-table-initial (#(procedure #:clean #:enforce) srfi-90#hash-table-initial ((struct hash-table)) *))
+(srfi-90#hash-table-keys (#(procedure #:clean #:enforce) srfi-90#hash-table-keys ((struct hash-table)) list))
+(srfi-90#hash-table-map (#(procedure #:clean #:enforce) srfi-90#hash-table-map ((struct hash-table) (procedure (* *) *)) list))
+
+(srfi-90#hash-table-max-load (#(procedure #:clean #:enforce) srfi-90#hash-table-max-load ((struct hash-table)) float)
+		     (((struct hash-table)) (##sys#slot #(1) '6)))
+
+(srfi-90#hash-table-merge (#(procedure #:clean #:enforce) srfi-90#hash-table-merge ((struct hash-table) (struct hash-table)) (struct hash-table)))
+(srfi-90#hash-table-merge! (#(procedure #:enforce) srfi-90#hash-table-merge! ((struct hash-table) (struct hash-table)) (struct hash-table)))
+
+(srfi-90#hash-table-min-load (#(procedure #:clean #:enforce) srfi-90#hash-table-min-load ((struct hash-table)) float)
+		     (((struct hash-table)) (##sys#slot #(1) '5)))
+
+(srfi-90#hash-table-ref (#(procedure #:clean #:enforce) srfi-90#hash-table-ref ((struct hash-table) * #!optional (procedure () *)) *))
+(srfi-90#hash-table-ref/default (#(procedure #:clean #:enforce) srfi-90#hash-table-ref/default ((struct hash-table) * *) *))
+(srfi-90#hash-table-remove! (#(procedure #:enforce) srfi-90#hash-table-remove! ((struct hash-table) (procedure (* *) *)) undefined))
+(srfi-90#hash-table-set! (#(procedure #:enforce) srfi-90#hash-table-set! ((struct hash-table) * *) undefined))
+
+(srfi-90#hash-table-size (#(procedure #:clean #:enforce) srfi-90#hash-table-size ((struct hash-table)) fixnum)
+		 (((struct hash-table)) (##sys#slot #(1) '2)))
+
+(srfi-90#hash-table-update! (#(procedure #:enforce) srfi-90#hash-table-update! ((struct hash-table) * (procedure (*) *) #!optional (procedure () *)) *))
+(srfi-90#hash-table-update!/default (#(procedure #:enforce) srfi-90#hash-table-update!/default ((struct hash-table) * (procedure (*) *) *) *))
+(srfi-90#hash-table-values (#(procedure #:clean #:enforce) srfi-90#hash-table-values ((struct hash-table)) list))
+(srfi-90#hash-table-walk (#(procedure #:enforce) srfi-90#hash-table-walk ((struct hash-table) (procedure (* *) . *)) undefined))
+
+(srfi-90#hash-table-weak-keys (#(procedure #:clean #:enforce) srfi-90#hash-table-weak-keys ((struct hash-table)) boolean)
+		      (((struct hash-table)) (##sys#slot #(1) '7)))
+
+(srfi-90#hash-table-weak-values (#(procedure #:clean #:enforce) srfi-90#hash-table-weak-values ((struct hash-table)) boolean)
+			(((struct hash-table)) (##sys#slot #(1) '8)))
+
+(srfi-90#hash-table? (#(procedure #:pure #:predicate (struct hash-table)) srfi-90#hash-table? (*) boolean))
+
+(srfi-90#make-hash-table (#(procedure #:clean #:enforce) srfi-90#make-hash-table (#!rest) (struct hash-table)))

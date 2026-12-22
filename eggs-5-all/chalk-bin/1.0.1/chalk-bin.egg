@@ -1,0 +1,18 @@
+((author "Diego A. Mundo")
+ (synopsis "Generate in-source documentation")
+ (category doc-tools)
+ (license "BSD")
+ (dependencies getopt-long matchable svnwiki-sxml srfi-1)
+ ;; TODO: This seems to fail in C6 due to -inline-global, no idea why...
+ ;; (component-options (csc-options -O3))
+ (components
+  (extension chalk.functor)
+  (extension chalk.svnwiki
+             (component-dependencies chalk.functor))
+  (extension chalk.org
+             (component-dependencies chalk.functor))
+  (extension chalk.markdown
+             (component-dependencies chalk.functor))
+  (program chalk-bin
+           (install-name chalk)
+           (component-dependencies chalk.org chalk.svnwiki chalk.markdown))))

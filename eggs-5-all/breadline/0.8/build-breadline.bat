@@ -1,0 +1,2 @@
+@echo off
+"%CHICKEN_CSC%" -C "%READLINE_CFLAGS%" -L "%READLINE_LDLIBS%" %*

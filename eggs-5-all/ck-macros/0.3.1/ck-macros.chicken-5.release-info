@@ -1,0 +1,5 @@
+(repo git "https://gitlab.com/jcroisant/ck-macros.git")
+(uri targz "https://gitlab.com/jcroisant/ck-macros/-/archive/{egg-release}/ck-macros-{egg-release}.tar.gz")
+(release "0.2.0")
+(release "0.3.0")
+(release "0.3.1")

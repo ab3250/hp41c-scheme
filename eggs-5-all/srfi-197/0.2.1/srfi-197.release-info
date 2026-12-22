@@ -1,0 +1,5 @@
+(repo git "https://git.sr.ht/~dieggsy/{egg-name}")
+(uri targz "https://git.sr.ht/~dieggsy/{egg-name}/archive/{egg-release}.tar.gz")
+(release "0.2.1")
+(release "0.2.0")
+(release "0.1")

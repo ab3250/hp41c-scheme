@@ -1,0 +1,31 @@
+;;;; srfi-19 -*- scheme -*-
+
+;;; Dutch bundle
+
+(
+  ;; weekday abbreviations
+  (sun . "zo") (mon . "ma") (tue . "di") (wed . "wo")
+  (thu . "do") (fri . "vr") (sat . "za")
+
+  ;; long weekdays
+  (sunday . "zondag") (monday . "maandag") (tuesday . "dinsdag")
+  (wednesday . "woensdag") (thursday . "donderdag") (friday . "vrijdag")
+  (saturday . "zaterdag")
+
+  ;; month abbrevs
+  (jan . "jan") (feb . "feb") (mar . "maa") (apr . "apr")
+  (may . "mei") (jun . "jun") (jul . "jul") (aug . "aug")
+  (sep . "sep") (oct . "okt") (nov . "nov") (dec . "dec")
+
+  ;; long month
+  (january . "januari") (february . "februari") (march . "maart") (april . "april")
+  (may-long . "mei") (june . "juni") (july . "juli") (august . "augustus")
+  (september . "september") (october . "oktober") (november . "november") (december . "december")
+
+  (pm . "PM") (am . "AM")
+
+  (date-time . "~a ~d ~b ~Y ~H:~M:~S~z")
+  (date . "~d-~m-~y")
+  (time . "~H:~M:~S")
+  (separator . ".")
+)

@@ -1,0 +1,9 @@
+;;; awful-sql-de-lite.meta -*- scheme -*-
+
+((egg "awful-sql-de-lite.egg")
+ (synopsis "sql-de-lite support for awful")
+ (author "Mario Domenech Goulart")
+ (license "BSD")
+ (category web)
+ (depends (awful "0.40.0") sql-de-lite)
+ (files "awful-sql-de-lite.release-info" "awful-sql-de-lite.meta" "awful-sql-de-lite.scm" "awful-sql-de-lite.setup"))

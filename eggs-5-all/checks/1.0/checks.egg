@@ -1,0 +1,9 @@
+((synopsis
+   "easy to use procondition and postcondition checks of procedures")
+ (category lang-exts)
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (author "[[/users/juergen-lorenz|Juergen Lorenz]]")
+ (version "1.0")
+ (components (extension checks)))
+

@@ -1,0 +1,12 @@
+;;;; dollar.setup  -*- Scheme -*-
+
+
+(compile -s -O3 -d0 -JS dollar.scm)
+(compile -s -O3 -d0 dollar.import.scm)
+
+(install-extension
+ 'dollar
+ '("dollar.so" "dollar.import.so")
+ '((version "2.0.4")
+   (import-only)))
+

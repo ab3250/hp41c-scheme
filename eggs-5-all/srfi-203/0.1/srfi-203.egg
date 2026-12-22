@@ -1,0 +1,12 @@
+;;;; SPDX-FileCopyrightText: 2021 Vasilij Schneidermann <mail@vasilij.de>
+;;;;
+;;;; SPDX-License-Identifier: BSD-3-Clause
+
+((synopsis "SRFI 203: A Simple Picture Language in the Style of SICP")
+ (author "Vasilij Schneidermann")
+ (license "BSD")
+ (category lang-exts)
+ (dependencies)
+ (components (extension srfi-203
+                        (source-dependencies "srfi-203-impl.scm"
+                                             "rogers.scm"))))

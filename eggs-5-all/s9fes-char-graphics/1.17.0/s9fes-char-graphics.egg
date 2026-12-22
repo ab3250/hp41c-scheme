@@ -1,0 +1,44 @@
+;;;; s9fes-char-graphics.egg  -*- scheme -*-
+;;;; Kon Lovett, Jul '23
+
+((synopsis "Scheme 9 from Empty Space Char Graphics")
+ (version "1.17.0")
+ (category graphics)
+ (author "Kon Lovett")
+ (license "Public Domain")
+ (dependencies srfi-1 utf8 format record-variants)
+ (test-dependencies test test-utils)
+ (components
+  (extension s9fes.draw-tree
+    (types-file)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+  (extension s9fes.char-canvas.rect
+    (types-file)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+  (extension s9fes.char-canvas
+    (types-file)
+    (component-dependencies s9fes.char-canvas.rect)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+  (extension s9fes.char-plot
+    (types-file)
+    (component-dependencies s9fes.char-canvas)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings"))
+  (extension s9fes.char-canvas.block
+    (types-file)
+    (component-dependencies s9fes.char-canvas.rect s9fes.char-canvas)
+    (csc-options
+      "-O3" "-d1" "-strict-types"
+      "-no-procedure-checks-for-toplevel-bindings"
+      "-no-procedure-checks-for-usual-bindings")) ) )

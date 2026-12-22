@@ -1,0 +1,3 @@
+(repo git "https://code.more-magic.net/{egg-name}")
+(uri targz "https://code.more-magic.net/{egg-name}/snapshot/{egg-name}-{egg-release}.tar.gz")
+(release "2.0")

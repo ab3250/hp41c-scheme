@@ -1,0 +1,7 @@
+((synopsis "uri-match integration for spiffy")
+ (dependencies uri-match spiffy uri-common intarweb)
+ (author "Moritz Heidkamp")
+ (maintainer "Vasilij Schneidermann")
+ (category web)
+ (license "BSD")
+ (components (extension spiffy-uri-match (csc-options "-O2"))))

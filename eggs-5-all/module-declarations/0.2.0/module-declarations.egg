@@ -1,0 +1,6 @@
+((synopsis "Module declarations")
+ (author "Evan Hanson")
+ (license "BSD")
+ (category lang-exts)
+ (dependencies matchable srfi-1)
+ (components (extension module-declarations (modules))))

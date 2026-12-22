@@ -1,0 +1,18 @@
+;;;; timed-resource.egg  -*- scheme -*-
+
+((synopsis "Resource w/ Timeout")
+ (version "2.3.4")
+ (category hell)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies
+  record-variants
+	check-errors
+	thread-utils
+	srfi-1 srfi-18
+	synch miscmacros)
+ (test-dependencies test srfi-18)
+ (components
+  (extension timed-resource
+    (types-file)
+    (csc-options "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks")) ) )

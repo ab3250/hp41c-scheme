@@ -1,0 +1,17 @@
+;;; -*- scheme -*-
+
+((synopsis "Generate static HTML manual from wiki docs")
+ (dependencies regex matchable svnwiki-sxml srfi-1
+               uri-generic chicken-doc-html)
+ (category doc-tools)
+ (license "BSD")
+ (author "Jim Ursetto")
+ (components 
+   (data manual-labor-support 
+         (files "manual-labor-support"))        
+   (extension manual-labor (source "manual-labor-mod.scm"))
+   (program manual-labor-cmd
+            (install-name manual-labor)
+            (source "manual-labor-cmd.scm")
+            (component-dependencies manual-labor))))
+

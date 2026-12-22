@@ -1,0 +1,11 @@
+;; -*- Scheme -*-
+((synopsis "A more convenient HTTP library")
+ (author "Peter Bex")
+ (category web)
+ (license "BSD")
+ (dependencies srfi-1 srfi-13 srfi-14 defstruct uri-common base64)
+ (test-dependencies test)
+ (components (extension intarweb
+                        (csc-options "-O3" "-d0")
+                        (source-dependencies "intarweb.scm"
+                                             "header-parsers.scm"))))

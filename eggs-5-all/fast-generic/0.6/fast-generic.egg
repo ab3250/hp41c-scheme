@@ -1,0 +1,15 @@
+;; -*- Scheme -*-
+
+
+((synopsis "fast-generic functions")
+ (author "felix winkelmann")
+ (license "BSD")
+ (category lang-exts)
+ (dependencies srfi-1 matchable )
+ (components (extension fast-generic-compile-time)
+             (extension fast-generic
+                        (component-dependencies fast-generic-compile-time)))
+ )
+             
+
+

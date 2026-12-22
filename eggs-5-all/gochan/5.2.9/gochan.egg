@@ -1,0 +1,11 @@
+;;-*- scheme -*-
+((author "Adellica AS")
+ (synopsis "golang channels in CHICKEN")
+ (license "BSD")
+ (dependencies matchable srfi-18 queues)
+ (test-dependencies test srfi-1)
+ (category hell)
+ (components
+  (extension gochan
+	     (source "chicken-module5.scm")
+             (source-dependencies "gochan.scm" "gochan-record-printer.scm"))))

@@ -1,0 +1,9 @@
+;; -*- scheme -*-
+
+(compile -s -O3 -d1 -j breadcrumbs breadcrumbs.scm)
+(compile -s -O3 -d1 breadcrumbs.import.scm)
+
+(install-extension
+ 'breadcrumbs
+ '("breadcrumbs.so" "breadcrumbs.import.so")
+ '((version "1.2")))

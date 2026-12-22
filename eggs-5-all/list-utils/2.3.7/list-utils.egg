@@ -1,0 +1,20 @@
+;;;; list-utils.egg  -*- scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "list-utils")
+ (version "2.3.7")
+ (category data)
+ (author "Kon Lovett")
+ (license "BSD")
+ (dependencies utf8 srfi-1 check-errors)
+ (test-dependencies test)
+ (components
+  (extension list-utils
+    (types-file)
+    (csc-options
+      "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks"))
+  (extension comma-list-utils
+    (types-file)
+    (component-dependencies list-utils)
+    (csc-options
+      "-O3" "-d1" "-strict-types" "-no-procedure-checks" "-no-bound-checks")) ) )

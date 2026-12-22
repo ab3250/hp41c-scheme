@@ -1,0 +1,10 @@
+;;; simple-md5.meta -*- scheme -*-
+
+((synopsis "Computes MD5 (RFC1321) checksums")
+ (author "Colin Plumb, packaged for Chicken by Peter Bex")
+ (license "Public Domain")
+ (maintainer "Peter Bex")
+ (dependencies memory-mapped-files srfi-13)
+ (test-dependencies test)
+ (category crypt)
+ (components (extension simple-md5)))

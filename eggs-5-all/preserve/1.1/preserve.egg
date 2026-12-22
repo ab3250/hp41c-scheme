@@ -1,0 +1,6 @@
+((synopsis "Cache a procedure for a set time")
+ (author "Idiomdrottning")
+ (category lang-exts)
+ (license "Public Domain")
+ (dependencies brev-separate)
+ (components (extension preserve)))

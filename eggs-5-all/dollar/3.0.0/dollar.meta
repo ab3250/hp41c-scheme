@@ -1,0 +1,8 @@
+;;;; dollar.meta  -*- Scheme -*-
+
+((category ffi)
+ (author "[[felix winkelmann]] and [[kon lovett]]")
+ (license "BSD")
+ (doc-from-wiki)
+ (synopsis "FFI convenience macro")
+ (files "dollar.release-info" "dollar.meta" "dollar.scm" "dollar.setup" "tests/run.scm" "tests/t1.scm") )

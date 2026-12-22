@@ -1,0 +1,43 @@
+;;;; condition-utils.egg  -*- Scheme -*-
+;;;; Kon Lovett, Jul '18
+
+((synopsis "SRFI 12 Condition Utilities")
+ (version "2.1.0")
+ (category misc)
+ (author "[[kon lovett]]")
+ (license "BSD")
+ (dependencies
+  (srfi-1 "0.1")
+  (srfi-69 "0.1")
+  (check-errors "3.1.0"))
+ (test-dependencies test)
+ (components
+  (extension condition-utils-support
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks") )
+  (extension condition-utils
+    #;(inline-file)
+    (types-file)
+    (component-dependencies condition-utils-support)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks") )
+  (extension exn-condition
+    #;(inline-file)
+    (types-file)
+    (component-dependencies condition-utils-support condition-utils)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks") )
+  (extension standard-conditions
+    #;(inline-file)
+    (types-file)
+    (component-dependencies condition-utils)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks") )
+  (extension http-client-conditions
+    #;(inline-file)
+    (types-file)
+    (component-dependencies condition-utils)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks") )
+  (extension intarweb-conditions
+    #;(inline-file)
+    (types-file)
+    (component-dependencies condition-utils)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks") ) ) )

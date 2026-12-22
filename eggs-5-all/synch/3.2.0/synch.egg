@@ -1,0 +1,46 @@
+;;;; synch.egg  -*- Scheme -*-
+;;;; Kon Lovett, Dec '18
+;;;; Kon Lovett, Jul '18
+
+((synopsis "Synchronization Forms")
+ (category hell)
+ (author "[[kon lovett]]")
+ (license "BSD")
+ (version "3.2.0")
+ (dependencies
+  (check-errors "3.1.0")
+  (srfi-18 "0.1"))
+ (test-dependencies test srfi-18)
+ (components
+  (extension synch-object
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension synch-params
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension synch-open
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-no-argc-checks" "-no-bound-checks" "-no-procedure-checks") )
+  (extension synch-dynexn
+    #;(inline-file)
+    (types-file)
+    (component-dependencies synch-object synch-params)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension synch-exn
+    #;(inline-file)
+    (types-file)
+    (component-dependencies synch-object synch-params)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension synch-dyn
+    #;(inline-file)
+    (types-file)
+    (component-dependencies synch-object synch-params)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") )
+  (extension synch
+    #;(inline-file)
+    (types-file)
+    (component-dependencies synch-open synch-dyn synch-params)
+    (csc-options "-O3" "-d1" "-local" "-no-procedure-checks-for-toplevel-bindings") ) ) )

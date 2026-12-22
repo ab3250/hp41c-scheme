@@ -1,0 +1,10 @@
+;;; awful-postgresql.meta -*- scheme -*-
+
+((egg "awful-postgresql.egg")
+ (synopsis "Postgresql support for awful")
+ (author "Mario Domenech Goulart")
+ (license "BSD")
+ (category web)
+ (depends (awful "0.40.0") postgresql)
+ (files "awful-postgresql.release-info" "awful-postgresql.scm" "awful-postgresql.meta" "awful-postgresql.setup"))
+

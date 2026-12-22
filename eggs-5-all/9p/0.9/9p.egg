@@ -1,0 +1,12 @@
+((synopsis "9p networked filesystem protocol implementation.  Includes high-level client and server code library")
+ (author "Peter Bex")
+ (category net)
+ (license "BSD")
+ (dependencies iset srfi-1 srfi-13 srfi-18 srfi-69)
+ (components
+  (extension 9p-lolevel (source "9p-lolevel.scm"))
+  (extension 9p-server (source "9p-server.scm"))
+  (extension 9p-server-vfs (source "9p-server-vfs.scm"))
+  (extension 9p-client (source "9p-client.scm")))
+ (version "0.9"))
+

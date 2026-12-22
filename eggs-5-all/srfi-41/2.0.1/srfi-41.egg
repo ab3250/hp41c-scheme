@@ -1,0 +1,48 @@
+;;;; srfi-41.egg  -*- Scheme -*-
+;;;; Kon Lovett, Feb '19
+
+((synopsis "SRFI 41 (Streams)")
+ ;(date "2009-04-02")
+ (version "2.0.1")
+ (category data)
+ (author "Philip L. Bewig, for CHICKEN by [[kon lovett]]")
+ (license "BSD")
+ (dependencies
+	(check-errors "3.1.0")
+	(record-variants "1.0"))
+ (test-dependencies check-errors)
+ (components
+  (extension streams-primitive
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-inline-limit" "50" "-no-procedure-checks") )
+  (extension streams-derived
+    #;(inline-file)
+    (types-file)
+    (csc-options "-O3" "-d1" "-local" "-inline-limit" "50" "-no-procedure-checks") )
+  (extension streams
+    #;(inline-file)
+    (types-file)
+    (component-dependencies streams-primitive streams-derived)
+    (csc-options "-O3" "-d1" "-local") )
+  (extension srfi-41
+    #;(inline-file)
+    (types-file)
+    (component-dependencies streams-primitive streams-derived)
+    (csc-options "-O3" "-d1" "-local") )
+  (extension streams-utils
+    #;(inline-file)
+    (types-file)
+    (component-dependencies streams)
+    (csc-options "-O3" "-d1" "-inline-limit" "50" "-local") )
+  (extension streams-math
+    #;(inline-file)
+    (types-file)
+    (component-dependencies streams-utils)
+    (csc-options "-O3" "-d1" "-inline-limit" "50" "-local") )
+  #; ;example only
+  (extension streams-queue
+    #;(inline-file)
+    (types-file)
+    (component-dependencies streams)
+    (csc-options "-O3" "-d1" "-inline-limit" "50" "-local") ) ) )

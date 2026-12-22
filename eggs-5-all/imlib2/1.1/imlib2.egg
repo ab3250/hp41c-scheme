@@ -1,0 +1,9 @@
+;;; imlib2.meta -*- Hen -*-
+
+((synopsis "Chicken bindings for the Imlib2 image library")
+ (author "Peter Bex")
+ (maintainer "Vasilij Schneidermann")
+ (dependencies foreigners)
+ (category graphics)
+ (license "BSD")
+ (components (extension imlib2 (custom-build "build-imlib2"))))

@@ -1,0 +1,8 @@
+;;;; dollar.egg  -*- Scheme -*-
+
+((category ffi)
+ (author "felix winkelmann and kon lovett")
+ (license "BSD")
+ (synopsis "FFI convenience macro")
+ (test-dependencies shell)
+ (components (extension dollar (csc-options -O3 -d0))))

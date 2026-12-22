@@ -1,0 +1,14 @@
+.git
+.gitignore
+.github
+Dockerfile
+
+.aider*
+*~
+*.import.scm
+*.so
+*.link
+*.static.o
+*.build.sh
+*.install.sh
+schematra-web

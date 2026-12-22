@@ -1,0 +1,10 @@
+;;;; premodules.egg -*- Scheme -*-
+
+((synopsis "Converting a premodule into module, test and doc files")
+ (category doc-tools)
+ (version "0.2")
+ (license "BSD")
+ (dependencies simple-tests)
+ (author "Juergen Lorenz")
+ (components (extension premodules
+                        (csc-options "-O2" "-d0"))))

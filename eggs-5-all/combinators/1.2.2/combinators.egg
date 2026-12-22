@@ -1,0 +1,27 @@
+;;;; combinators.meta  -*- Hen -*-
+
+((category data)
+ (author "[[kon lovett]]")
+ (license "Public Domain")
+ (synopsis "Combinators")
+ (dependencies srfi-1)
+ (test-dependencies test)
+ (version "1.2.2")
+ (components
+  (extension uni-combinators
+             (csc-options -optimize-level 3))
+  (extension bi-combinators
+             (csc-options -optimize-level 3))
+  (extension tri-combinators
+             (csc-options -optimize-level 3))
+  (extension section-combinators
+             (csc-options -optimize-level 3))
+  #;(extension generic-section-combinators
+             (csc-options -optimize-level 3))
+  (extension logical-combinators
+             (csc-options -optimize-level 3))
+  (extension sort-combinators
+             (csc-options -optimize-level 3)
+             (component-dependencies bi-combinators))
+  (extension stack-combinators
+             (csc-options -optimize-level 3))))

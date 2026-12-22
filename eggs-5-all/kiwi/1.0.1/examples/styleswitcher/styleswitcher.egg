@@ -1,0 +1,7 @@
+((synopsis "styleswitcher example")
+ (author "Vasilij Schneidermann")
+ (license "zlib")
+ (category ui)
+ (dependencies kiwi sdl2)
+ (components (program styleswitcher
+                      (csc-options "-m" "example"))))

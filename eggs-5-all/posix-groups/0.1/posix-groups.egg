@@ -1,0 +1,8 @@
+;;; posix-groups.egg -*- Scheme -*- vim: ft=scheme:
+
+((synopsis "Access POSIX group information")
+ (category os)
+ (license "BSD")
+ (author "The CHICKEN Team")
+ (platform unix)
+ (components (extension posix-groups (types-file))))

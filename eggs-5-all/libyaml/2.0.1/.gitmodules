@@ -1,0 +1,3 @@
+[submodule "git/github/pantoniou/libfyaml"]
+	path = git/github/pantoniou/libfyaml
+	url = https://github.com/pantoniou/libfyaml

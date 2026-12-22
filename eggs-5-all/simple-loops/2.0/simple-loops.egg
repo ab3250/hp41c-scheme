@@ -1,0 +1,10 @@
+;;;; simple-loops.egg -*- Scheme -*-
+
+((synopsis "Some simple looping macros")
+ (category lang-exts)
+ (version "2.0")
+ (license "BSD")
+ (test-dependencies simple-tests)
+ (author "Juergen Lorenz")
+ (components (extension simple-loops
+                        (csc-options "-O3" "-d0"))))
