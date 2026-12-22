@@ -1,5 +1,5 @@
 ;;;; hp41/user.scm -- functions written in Scheme
-;;;; hp41c-scheme v0.5.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 ;;;
 ;;; A Scheme file imports this library and adds functions with it:
 ;;;
@@ -15,9 +15,10 @@
           take-added-functions)                 ; for the loader
 
   (import (scheme base)
-          (scheme inexact)
           (hp41 number)
+          (hp41 math)
           (hp41 stack)
+          (hp41 machine)
           (hp41 words))
 
   (begin
@@ -38,7 +39,8 @@
         (error "a function name must be a symbol, like 'cube" name))
       (let ((name (word->name (symbol->string name))))
         (set! added
-              (cons (cons name (explain-errors name procedure)) added))))
+              (cons (cons name (on-stack (explain-errors name procedure)))
+                    added))))
 
     ;; Turn a mistake in your code, such as an unbound variable, into a
     ;; message on the display instead of a crash.
@@ -49,20 +51,12 @@
                                         (error->string e)))))
           (procedure s))))
 
-    ;; Scheme's sin, sqrt and so on may return a float, a complex
-    ;; number, infinity or "not a number".
-    (define (result->hp value)
-      (cond ((or (not (number? value)) (not (real? value)) (nan? value))
-             (fail "DATA ERROR"))
-            ((infinite? value) (fail "OUT OF RANGE"))
-            (else (exact->hp (exact value)))))
-
     (define (add-one-number name procedure)
       (add name
            (lambda (s)
              (stack-apply-1
               s
-              (lambda (x) (result->hp (procedure (hp->exact x))))))))
+              (lambda (x) (real->hp (procedure (hp->exact x))))))))
 
     ;; The procedure gets y first, then x.
     (define (add-two-number name procedure)
@@ -71,10 +65,10 @@
              (stack-apply-2
               s
               (lambda (y x)
-                (result->hp (procedure (hp->exact y) (hp->exact x))))))))
+                (real->hp (procedure (hp->exact y) (hp->exact x))))))))
 
     (define (add-constant name value)
-      (let ((number (result->hp value)))
+      (let ((number (real->hp value)))
         (add name (lambda (s) (stack-push s number)))))
 
     ;; For anything else: the procedure gets the whole stack and must

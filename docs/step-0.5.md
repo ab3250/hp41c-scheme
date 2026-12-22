@@ -22,6 +22,8 @@ Click the buttons or use the PC keyboard:
 
 ## One variable
 
+This page describes the first window. Step 0.6 gave it more keys and new colors.
+
 Everything so far has been values that never change. A window has to remember something
 between clicks, so it owns one variable, `calc`. Every button does the same two things:
 
@@ -54,6 +56,6 @@ Each button gets `(lambda () (press (button-key button)))`. The lambda remembers
 
 1. Change a color in `style-sheet`, then run `make window` again.
 2. Make the `c` key on the PC keyboard run CLST. It is one new pair in `key-names`.
-3. Swap the `CLx` and `CLST` buttons by editing only `hp41/keymap.scm`.
+3. Swap two buttons by editing only `hp41/keymap.scm`.
 
-<sub>v0.5.0 · made by Claude AI</sub>
+<sub>v0.6.0 · made by Claude AI</sub>

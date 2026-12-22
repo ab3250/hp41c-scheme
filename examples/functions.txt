@@ -1,5 +1,5 @@
 # examples/functions.txt -- functions written as key presses
-# hp41c-scheme v0.4.0 -- made by Claude AI
+# hp41c-scheme v0.7.0 -- made by Claude AI
 #
 # Load with:  load examples/functions.txt
 
@@ -21,4 +21,16 @@ end
 
 lbl volume        # volume of a sphere: 4/3 pi r^3.  Uses cube, above
   cube 3.141592654 * 4 * 3 /
+end
+
+lbl addtax        # adds tax.  Store the rate first: 7 sto 01
+  rcl 01 % +
+end
+
+lbl dist          # distance between two points: x1 y1 x2 y2 on the stack
+  sto 02          # y2
+  rdn sto 03      # x2
+  rdn rcl 02 - x^2
+  x<>y rcl 03 - x^2
+  + sqrt
 end

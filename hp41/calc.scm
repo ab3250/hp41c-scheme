@@ -1,5 +1,5 @@
 ;;;; hp41/calc.scm -- what each key does
-;;;; hp41c-scheme v0.5.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.0 -- made by Claude AI
 ;;;
 ;;; The whole calculator is one value.  Pressing a key gives you the
 ;;; next calculator:
@@ -16,34 +16,44 @@
 
   (export new-calc calc?
           calc-press calc-end-entry
-          calc-stack calc-display calc-message
-          calc-entering?
+          calc-enter-number calc-answer
+          calc-machine calc-stack calc-display calc-message
+          calc-entering? calc-asking? calc-wants-letter?
           calc-key? calc-function calc-function-names calc-added-names
           calc-add-function calc-can-add?)
 
   (import (scheme base)
+          (scheme char)
           (hp41 number)
           (hp41 stack)
-          (hp41 display))
+          (hp41 machine)
+          (hp41 functions))
 
   (begin
 
     ;;; --- The calculator ----------------------------------------------
 
     (define-record-type calc
-      (make-calc stack entry message added)
+      (make-calc machine entry prompt message added)
       calc?
-      (stack   calc-stack)
+      (machine calc-machine)
       (entry   calc-entry)              ; the number being typed, or #f
+      (prompt  calc-prompt)             ; the question being asked, or #f
       (message calc-message)            ; an error to show, or #f
       (added   calc-added))             ; functions loaded from files
 
-    (define new-calc (make-calc empty-stack #f #f '()))
+    (define new-calc (make-calc new-machine #f #f #f '()))
 
-    ;; The calculator after a key: a new stack, entry and message.  The
-    ;; loaded functions always carry over.
-    (define (next c stack entry message)
-      (make-calc stack entry message (calc-added c)))
+    (define (calc-stack c) (machine-stack (calc-machine c)))
+
+    ;; The calculator after a key.  At most one of entry, prompt and
+    ;; message is in use.  Loaded functions always carry over.
+    (define (next c machine entry prompt message)
+      (make-calc machine entry prompt message (calc-added c)))
+
+    ;; Nothing going on: just show X.
+    (define (at-rest c machine)
+      (next c machine #f #f #f))
 
     (define (calc-entering? c)
       (and (calc-entry c) #t))
@@ -173,69 +183,48 @@
                           (stack-push (calc-stack c) (exact->hp 0))))
              (entry   (edit (or typing? blank-entry))))
         (if entry
-            (next c (stack-set-x stack (entry->hp-so-far entry)) entry #f)
-            (next c (stack-clear-x stack) #f #f))))
+            (next c
+                  (with-stack (calc-machine c)
+                              (stack-set-x stack (entry->hp-so-far entry)))
+                  entry #f #f)
+            (at-rest c (with-stack (calc-machine c)
+                                   (stack-clear-x stack))))))
 
     ;; Stop typing.  The value is already in X, so there is only the
     ;; range left to check: entry->hp raises an error if it is too big.
     (define (finish-entry c)
       (when (calc-entry c)
         (entry->hp (calc-entry c)))
-      (next c (calc-stack c) #f (calc-message c)))
+      (next c (calc-machine c) #f (calc-prompt c) (calc-message c)))
 
     ;;; --- Functions ---------------------------------------------------
 
-    (define one (exact->hp 1))
-
-    (define (one-number operation)
-      (lambda (s) (stack-apply-1 s operation)))
-
-    (define (two-number operation)
-      (lambda (s) (stack-apply-2 s operation)))
-
-    ;; The dispatch table: a key's name, and a procedure from stack to
-    ;; stack.  To build in a new function, add a line here.
-    (define functions
-      (list (cons 'enter stack-enter)
-            (cons 'clx   stack-clear-x)
-            (cons 'clst  stack-clear)
-            (cons 'x<>y  stack-swap)
-            (cons 'rdn   stack-roll-down)
-            (cons 'r^    stack-roll-up)
-            (cons 'lastx stack-recall-last-x)
-            (cons 'chs   stack-change-sign)
-            (cons '+     (two-number hp+))
-            (cons '-     (two-number hp-))
-            (cons '*     (two-number hp*))
-            (cons '/     (two-number hp/))
-            (cons '1/x   (one-number (lambda (x) (hp/ one x))))
-            (cons 'x^2   (one-number (lambda (x) (hp* x x))))))
-
     ;; Find a function by name, or #f.  Built-in ones come first.
     (define (calc-function c name)
-      (let ((found (or (assq name functions)
-                       (assq name (calc-added c)))))
-        (and found (cdr found))))
+      (or (builtin-function name)
+          (let ((found (assq name (calc-added c))))
+            (and found (cdr found)))))
 
     ;; Loaded functions, oldest first.
     (define (calc-added-names c)
       (reverse (map car (calc-added c))))
 
     (define (calc-function-names c)
-      (append (map car functions) (calc-added-names c)))
+      (append builtin-names (calc-added-names c)))
 
     ;; Loaded functions may replace each other, but not these.
     (define reserved '(eex back load help quit lbl end))
 
     (define (calc-can-add? name)
-      (not (or (assq name functions) (memq name reserved))))
+      (not (or (memq name builtin-names) (memq name reserved))))
 
     ;; A calculator with one more function.  An old one of the same name
     ;; is dropped, so you can edit a file and load it again.
     (define (calc-add-function c name procedure)
       (unless (calc-can-add? name)
         (error "name is built in" name))
-      (make-calc (calc-stack c) (calc-entry c) (calc-message c)
+      (make-calc (calc-machine c) (calc-entry c) (calc-prompt c)
+                 (calc-message c)
                  (cons (cons name procedure)
                        (remove-name name (calc-added c)))))
 
@@ -246,14 +235,92 @@
 
     (define (press-function c name)
       (let ((function (calc-function c name)))
-        (if function
-            (next c (function (calc-stack c)) #f #f)
+        (cond (function
+               (at-rest c (function (calc-machine c))))
+              ((find-asking name)
+               (with-prompt c (make-prompt name "" #f)))
+              (else (with-message c "NONEXISTENT")))))
+
+    ;;; --- Asking for a number -----------------------------------------
+
+    ;; STO is not finished until you say where.  A prompt remembers what
+    ;; you have answered so far.
+    (define-record-type prompt
+      (make-prompt name digits letter?)
+      prompt?
+      (name    prompt-name)
+      (digits  prompt-digits)           ; "0" while waiting for the 5
+      (letter? prompt-letter?))         ; was "." pressed, for STO . Y ?
+
+    (define (with-prompt c p)
+      (next c (calc-machine c) #f p #f))
+
+    (define (calc-asking? c)
+      (and (calc-prompt c) #t))
+
+    (define (calc-wants-letter? c)
+      (and (calc-prompt c) (prompt-letter? (calc-prompt c))))
+
+    ;; A key pressed while a prompt is showing.  Keys that make no sense
+    ;; here are ignored.
+    (define (press-answer c key)
+      (let* ((p      (calc-prompt c))
+             (name   (prompt-name p))
+             (digits (prompt-digits p))
+             (asking (find-asking name)))
+        (cond ((and (symbol? key) (memq key '(x y z t l)))
+               (if (asking-stack? asking) (answer c key) c))
+              ((eq? key 'back)
+               (cond ((prompt-letter? p)
+                      (with-prompt c (make-prompt name "" #f)))
+                     ((string=? digits "") (at-rest c (calc-machine c)))
+                     (else
+                      (with-prompt c (make-prompt name (drop-last digits)
+                                                  #f)))))
+              ((prompt-letter? p) c)
+              ((digit-key? key)
+               (let ((digits (add-char digits key)))
+                 (if (= (string-length digits) (asking-width asking))
+                     (answer c (string->number digits))
+                     (with-prompt c (make-prompt name digits #f)))))
+              ((not (string=? digits "")) c)
+              ((and (eqv? key #\.) (asking-stack? asking))
+               (with-prompt c (make-prompt name "" #t)))
+              ((combine-names name key)
+               => (lambda (name)
+                    (with-prompt c (make-prompt name "" #f))))
+              (else c))))
+
+    ;; We have the whole answer, so run the function.
+    (define (answer c place)
+      (at-rest c (run-asking (find-asking (prompt-name (calc-prompt c)))
+                             (calc-machine c)
+                             place)))
+
+    ;; Answer with a whole word at once, for the terminal: "5" or "y".
+    (define (calc-answer c word)
+      (let* ((asking (find-asking (prompt-name (calc-prompt c))))
+             (place  (argument-word->place asking word)))
+        (if place
+            (try c (lambda (c) (answer c place)))
             (with-message c "NONEXISTENT"))))
+
+    ;; "STO __", "STO 0_", "STO ST _"
+    (define (prompt->string p)
+      (let ((blanks (- (asking-width (find-asking (prompt-name p)))
+                       (string-length (prompt-digits p)))))
+        (string-append (string-map char-upcase
+                                   (symbol->string (prompt-name p)))
+                       " "
+                       (if (prompt-letter? p)
+                           "ST _"
+                           (string-append (prompt-digits p)
+                                          (make-string blanks #\_))))))
 
     ;;; --- Pressing a key ----------------------------------------------
 
     (define (with-message c text)
-      (next c (calc-stack c) #f text))
+      (next c (calc-machine c) #f #f text))
 
     (define (digit-key? key)
       (and (char? key) (char<=? #\0 key #\9)))
@@ -261,10 +328,12 @@
     (define (calc-key? c key)
       (or (digit-key? key)
           (and (memv key '(#\. eex back)) #t)
+          (and (find-asking key) #t)
           (and (calc-function c key) #t)))
 
     (define (press-key c key)
-      (cond ((digit-key? key)
+      (cond ((calc-prompt c) (press-answer c key))
+            ((digit-key? key)
              (press-entry-key c (lambda (e) (type-digit e key))))
             ((eqv? key #\.) (press-entry-key c type-point))
             ((eq? key 'eex) (press-entry-key c type-eex))
@@ -278,25 +347,45 @@
                  (press-function c 'clx)))
             (else (press-function (finish-entry c) key))))
 
-    ;; Take a step.  If it fails, keep the old stack and show why.
+    ;; Take a step.  If it fails, keep the old machine and show why.
     (define (try c step)
       (guard (e ((hp-error? e) (with-message c (hp-error-message e))))
         (step c)))
 
+    ;; Remove an error, or a notice such as YES, from the display.
+    (define (clear-message c)
+      (next c (with-notice (calc-machine c) #f)
+            (calc-entry c) (calc-prompt c) #f))
+
     ;; Any key clears a message.  The back key does only that.
     (define (calc-press c key)
-      (if (and (calc-message c) (eq? key 'back))
-          (next c (calc-stack c) #f #f)
-          (try c (lambda (c) (press-key c key)))))
+      (let ((clear (clear-message c)))
+        (if (and (eq? key 'back)
+                 (or (calc-message c) (machine-notice (calc-machine c))))
+            clear
+            (try clear (lambda (c) (press-key c key))))))
 
     ;; Finish a number without pressing a function.  The next digit
     ;; starts a new number.
     (define (calc-end-entry c)
       (try c finish-entry))
 
+    ;; Enter a whole number at once, for the terminal.  Unlike typing on
+    ;; the keypad, extra digits are rounded instead of ignored.
+    (define (calc-enter-number c text)
+      (try (clear-message c)
+           (lambda (c)
+             (let ((m (calc-machine (finish-entry c))))
+               (at-rest c (with-stack m (stack-push (machine-stack m)
+                                                    (string->hp text))))))))
+
     ;;; --- What to show ------------------------------------------------
 
     (define (calc-display c)
-      (cond ((calc-message c))
-            ((calc-entry c) => entry->string)
-            (else (hp->display (stack-x (calc-stack c))))))))
+      (let ((m (calc-machine c)))
+        (cond ((calc-message c))
+              ((calc-prompt c) => prompt->string)
+              ((calc-entry c)
+               => (lambda (entry) (show-typed m (entry->string entry))))
+              ((machine-notice m))
+              (else (show-number m (stack-x (machine-stack m)))))))))

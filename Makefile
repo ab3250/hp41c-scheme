@@ -1,9 +1,9 @@
-# hp41c-scheme v0.5.0 -- made by Claude AI
+# hp41c-scheme v0.7.0 -- made by Claude AI
 # -R r7rs loads the r7rs egg, so files can use define-library.
 CSC  = csc -X r7rs -R r7rs
 CSI  = csi -R r7rs
 
-NAMES = number stack display calc words keystrokes user loader terminal keymap
+NAMES = number math stack display machine functions calc words keystrokes user loader terminal keymap
 LIBS  = $(NAMES:%=hp41.%.so)
 
 # Function files for `make run` and `make window` to load, for example:
@@ -21,11 +21,14 @@ hp41.%.so: hp41/%.scm
 
 # A library must be built after the ones it imports.
 hp41.stack.so:      hp41.number.so
+hp41.math.so:       hp41.number.so
 hp41.display.so:    hp41.number.so
 hp41.words.so:      hp41.number.so
-hp41.calc.so:       hp41.stack.so hp41.display.so
+hp41.machine.so:    hp41.stack.so hp41.display.so
+hp41.functions.so:  hp41.machine.so hp41.math.so
+hp41.calc.so:       hp41.functions.so
 hp41.keystrokes.so: hp41.calc.so hp41.words.so
-hp41.user.so:       hp41.stack.so hp41.words.so
+hp41.user.so:       hp41.machine.so hp41.math.so hp41.words.so
 hp41.loader.so:     hp41.keystrokes.so hp41.user.so
 hp41.terminal.so:   hp41.loader.so
 
@@ -41,7 +44,9 @@ window: $(LIBS) hp41.window.so
 test: $(LIBS)
 	$(CSI) -s tests/run.scm
 	$(CSI) -s tests/stack.scm
+	$(CSI) -s tests/math.scm
 	$(CSI) -s tests/calc.scm
+	$(CSI) -s tests/memory.scm
 	$(CSI) -s tests/loader.scm
 	$(CSI) -s tests/keymap.scm
 
