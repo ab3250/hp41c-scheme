@@ -18,11 +18,12 @@ Click the buttons or use the PC keyboard:
 | `+ - * /` | arithmetic | `l` | LASTx |
 | Down, Up | roll down, roll up | digits, `.` | digits, `.` |
 
-**Load functions...** opens a text or Scheme function file, and each function gets a button.
+The **Functions** button (or `f`) opens a menu of the functions you have loaded. **Load
+functions...** at the bottom of the menu opens a text or Scheme function file.
 
 ## One variable
 
-This page describes the first window. Step 0.6 gave it more keys and new colors.
+This page describes the first window. Step 0.6 gave it more keys.
 
 Everything so far has been values that never change. A window has to remember something
 between clicks, so it owns one variable, `calc`. Every button does the same two things:
@@ -58,4 +59,4 @@ Each button gets `(lambda () (press (button-key button)))`. The lambda remembers
 2. Make the `c` key on the PC keyboard run CLST. It is one new pair in `key-names`.
 3. Swap two buttons by editing only `hp41/keymap.scm`.
 
-<sub>v0.6.0 · made by Claude AI</sub>
+<sub>v0.7.3 · made by Claude AI</sub>
