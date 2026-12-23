@@ -3,7 +3,8 @@
 Install the gtk4 egg once, if you haven't, then start the calculator:
 
 ```sh
-(cd gtk4-egg/gtk4-egg && chicken-install -s)
+git clone https://github.com/ab3250/gtk4-egg /tmp/gtk4-egg
+(cd /tmp/gtk4-egg && chicken-install -s)
 make window
 make window FILES="examples/functions.txt examples/functions.scm"
 ```
