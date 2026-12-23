@@ -1,5 +1,5 @@
 ;;;; hp41/program.scm -- programs as data
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 ;;;
 ;;; A program is a vector of steps.  Because it is data, we can show it,
 ;;; edit it, save it and run it one step at a time.  This library does
@@ -18,7 +18,9 @@
           insert-step delete-step
           add-program new-program remove-program
           read-programs program->lines memory->text
-          label-word->target)
+          label-word->target
+          memory-programs add-unnamed
+          step->data data->step)
 
   (import (scheme base)
           (hp41 number)
@@ -215,6 +217,11 @@
             (with-programs m (append programs (list program)) current
                            (memory-line m)))))
 
+    ;; Add a program without a name, and go to it.
+    (define (add-unnamed m program)
+      (let ((m (new-program m)))
+        (with-program m program 0)))
+
     ;; GTO . . starts a new, empty program.
     (define (new-program m)
       (let ((programs (remove-empty (memory-programs m))))
@@ -263,6 +270,49 @@
             (string-append text (car rest) "\n")
             (loop (cdr rest)
                   (string-append text "  " (car rest) "\n")))))
+
+    ;;; --- Programs as lists, for remembering ----------------------------
+
+    ;; (number "1.5"), (text "Hi"), (call sin), (ask sto 5), (gto 1)
+    (define (step->data step)
+      (let ((kind (step-kind step)))
+        (case kind
+          ((lbl gto xeq) (list kind (step-argument step)))
+          ((ask) (list kind (step-name step) (step-argument step)))
+          (else  (list kind (step-name step))))))
+
+    ;; Raises an error for anything that is not a good step.
+    (define (data->step data)
+      (define (bad) (error "not a program step" data))
+      (define (check good? step) (if good? (step) (bad)))
+      (let ((kind  (car data))
+            (value (cadr data)))
+        (case kind
+          ((number)  (check (and (string? value) (number-word? value))
+                            (lambda () (number-step value))))
+          ((text)    (check (string? value) (lambda () (text-step value))))
+          ((call)    (check (or (builtin-function value)
+                                (find-question value))
+                            (lambda () (call-step value))))
+          ((control) (check (control-name? value)
+                            (lambda () (control-step value))))
+          ((lbl gto xeq)
+           (check (or (symbol? value)
+                      (and (exact-integer? value) (<= 0 value 99)))
+                  (lambda () (jump-step kind value))))
+          ((ask)
+           (let ((asking (find-asking value))
+                 (place  (list-ref data 2)))
+             (check (and asking (good-place? asking place))
+                    (lambda () (ask-step value place)))))
+          (else (bad)))))
+
+    (define (good-place? asking place)
+      (argument-word->place asking
+                            (cond ((symbol? place) (symbol->string place))
+                                  ((exact-integer? place)
+                                   (number->string place))
+                                  (else ""))))
 
     ;;; --- Text to programs --------------------------------------------
 

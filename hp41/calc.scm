@@ -1,5 +1,5 @@
 ;;;; hp41/calc.scm -- what each key does
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 ;;;
 ;;; The whole calculator is one value.  Pressing a key gives you the
 ;;; next calculator:
@@ -31,7 +31,8 @@
           calc-add-programs calc-programs-text calc-program-lines
           calc-editing? calc-line-text
           calc-running? calc-paused? calc-tick calc-resume calc-stop
-          calc-beep? calc-clear-beep)
+          calc-beep? calc-clear-beep
+          calc-memory calc-assignments calc-add-program calc-rebuild)
 
   (import (scheme base)
           (scheme char)
@@ -206,11 +207,21 @@
                                           check-name)))
         (if (null? programs)
             c
-            (loop (with-memory
-                   (with-added c (remove-key (program-name (car programs))
-                                             (calc-added c)))
-                   (add-program (calc-memory c) (car programs)))
-                  (cdr programs)))))
+            (loop (calc-add-program c (car programs)) (cdr programs)))))
+
+    ;; Add one program that has a name.
+    (define (calc-add-program c program)
+      (let ((name (program-name program)))
+        (check-name name)
+        (with-memory (with-added c (remove-key name (calc-added c)))
+                     (add-program (calc-memory c) program))))
+
+    ;; The same functions, with everything else as it was remembered.
+    (define (calc-rebuild c machine memory user? assignments)
+      (make-calc machine memory #f #f #f
+                 (make-setup (calc-added c) user? assignments)))
+
+    (define (calc-assignments c) (setup-assignments (calc-setup c)))
 
     ;; All your programs, ready to save in a file.
     (define (calc-programs-text c)
@@ -582,9 +593,9 @@
             (else (fail "NONEXISTENT"))))
 
     (define (finish-lbl c target)
-      (if (calc-can-add? target)
-          (perform c (jump-step 'lbl target))
-          (fail "NAME IS BUILT IN")))
+      (cond ((not (calc-can-add? target)) (fail "NAME IS BUILT IN"))
+            ((calc-function c target)     (fail "NAME IS IN USE"))
+            (else (perform c (jump-step 'lbl target)))))
 
     ;; Give the whole name at once, for the terminal and the menu.
     (define (calc-answer-name c text)

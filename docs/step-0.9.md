@@ -21,8 +21,8 @@ To change a program: `SHIFT GTO ALPHA CM ALPHA`, then `PRGM`. `SST` and `SHIFT B
 up. New steps go in after the line you see, and `←` deletes it. `SHIFT GTO . .` starts another
 program. `XEQ ALPHA CLP ALPHA`, then a name, deletes a whole one.
 
-**Save your work.** Programs are forgotten when you quit. Use **Save programs...** in the
-Functions menu, or `save my.txt` in the terminal. Load the file next time.
+Since step 1.0 your programs are remembered when you quit. To share them or keep a copy, use
+**Save programs...** in the Functions menu, or `save my.txt` in the terminal.
 
 ## The new steps
 
@@ -106,6 +106,5 @@ thing: it is just another calculator.
   ignores one error, does nothing yet.
 - Programs can call each other 1,000 deep, not 6.
 - A program has one name, on its first line. There is no limit on its size.
-- BEEP rings the bell of the terminal you started from, and flashes the display.
 
-<sub>v0.9.0 · made by Claude AI</sub>
+<sub>v1.0.0 · made by Claude AI</sub>

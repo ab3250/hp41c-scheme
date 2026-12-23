@@ -1,5 +1,5 @@
 ;;;; hp41/stack.scm -- the four-level RPN stack
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 ;;;
 ;;;     T   top
 ;;;     Z
@@ -15,7 +15,7 @@
 
 (define-library (hp41 stack)
 
-  (export stack? empty-stack
+  (export stack? empty-stack make-stack
           stack-x stack-y stack-z stack-t   ; look at the registers
           stack-last-x stack-lift?
           stack-push                        ; a number arrives

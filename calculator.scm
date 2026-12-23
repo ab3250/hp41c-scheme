@@ -1,7 +1,7 @@
 ;;;; calculator.scm -- start the terminal calculator (make run)
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 ;;;
-;;; Function files named on the command line are loaded first.
+;;; Options: --dir FOLDER, --help, and function files to load.
 
 (import (scheme base)
         (scheme process-context)

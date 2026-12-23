@@ -1,5 +1,5 @@
 ;;;; tests/keymap.scm -- tests for (hp41 keymap)
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 
 (import (scheme base)
         (test)
@@ -67,11 +67,13 @@
   (test "no name" #f (keyname->key "")))
 
 (test-group "PC keyboard in ALPHA mode"
-  (test "letter" #\C (keyname->char "c"))
-  (test "digit" #\7 (keyname->char "KP_7"))
-  (test "greater" #\> (keyname->char "greater"))
-  (test "space" #\space (keyname->char "space"))
-  (test "Return types nothing" #f (keyname->char "Return")))
+  (test "letter" #\C (code->char 99))
+  (test "digit" #\7 (code->char 55))
+  (test "ampersand" #\& (code->char 38))
+  (test "space" #\space (code->char 32))
+  (test "quote" #f (code->char 34))
+  (test "Return" #f (code->char 13))
+  (test "Shift" #f (code->char 0)))
 
 (test-group "stack letters"
   (test "five buttons have one" '(l t x y z)

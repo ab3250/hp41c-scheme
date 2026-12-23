@@ -4,8 +4,8 @@ An HP-41C style calculator in CHICKEN Scheme 5.4 and GTK 4, built one small step
 The calculator is written in R7RS Scheme.
 It imitates the calculator's behavior. It does not emulate the processor or use HP's ROMs.
 
-**Version 0.9.0:** a programmable calculator with the full keypad, in a GTK 4 window or a
-terminal. Write programs on the keypad or in a file, add functions in Scheme, and put them on
+**Version 1.0.0:** a programmable calculator with the full keypad, in a GTK 4 window or a
+terminal. It remembers everything when you quit. Write programs on the keypad or in a file, add functions in Scheme, and put them on
 any key.
 
 ![The calculator window](docs/window-0.9.png)
@@ -15,13 +15,14 @@ any key.
 ```sh
 chicken-install r7rs test   # once, if you don't have the eggs (may need root)
 make test                   # build and run the tests
-make window                 # the GTK window (needs the gtk4 egg)
+make window                 # the GTK window (needs the gtk4 egg 1.3)
 make run                    # the same calculator in a terminal
 make window FILES="examples/functions.txt examples/functions.scm"
 make repl                   # try the Scheme code interactively
 ```
 
-To change the colors, `cp examples/my-style.css .` and edit your copy. Git leaves it alone.
+Your programs, functions, settings and colors are kept in `~/.config/hp41c-scheme`. Use
+`make window DIR=folder` for another folder.
 
 ## Steps
 
@@ -34,6 +35,7 @@ To change the colors, `cp examples/my-style.css .` and edit your copy. Git leave
 - [x] [0.7 Registers, flags, statistics and display formats](docs/step-0.7.md)
 - [x] [0.8 USER, ALPHA, XEQ and ASN](docs/step-0.8.md)
 - [x] [0.9 Programs with tests, jumps and loops](docs/step-0.9.md)
-- [ ] 1.0 Saved state and AppImage
+- [x] [1.0 Remember everything](docs/step-1.0.md)
+- [ ] 1.1 AppImage
 
-<sub>v0.9.0 · made by Claude AI</sub>
+<sub>v1.0.0 · made by Claude AI</sub>

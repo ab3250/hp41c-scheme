@@ -72,6 +72,6 @@ Nothing changes in the machine until the answer is complete, so cancelling is fr
 
 - There are always 100 registers, with no SIZE to set, and no indirect addressing yet.
 - Flags 28 (point or comma) and 29 (separate thousands) work. Others are just switches for you.
-- Everything is forgotten when you quit. Saving comes in step 1.0.
+- Since step 1.0 everything is remembered when you quit.
 
-<sub>v0.8.0 · made by Claude AI</sub>
+<sub>v1.0.0 · made by Claude AI</sub>
