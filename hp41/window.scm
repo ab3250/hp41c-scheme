@@ -1,5 +1,5 @@
 ;;;; hp41/window.scm -- the GTK 4 window
-;;;; hp41c-scheme v0.7.3 -- made by Claude AI
+;;;; hp41c-scheme v0.7.4 -- made by Claude AI
 ;;;
 ;;; The window owns one variable, `calc`.  A click or a key press
 ;;; replaces it with the next calculator and redraws the display.
@@ -52,15 +52,15 @@
         background: #57504a; font-size: 18px; font-weight: bold;
       }
       window.calculator button.operator {
-        background: #6b5a33; font-size: 18px; font-weight: bold;
+        background: #706d69; font-size: 18px; font-weight: bold;
       }
       window.calculator button.enter { background: #d9a441; color: #1b1815; }
       window.calculator button.shift {
         background: #b9bfa6; color: #1d2118; font-size: 12px;
       }
       window.calculator button.loaded { color: #f0c573; }
-      window.calculator button.digit:hover,
-      window.calculator button.operator:hover { background: #7d7263; }
+      window.calculator button.digit:hover    { background: #655d56; }
+      window.calculator button.operator:hover { background: #85817c; }
       window.calculator button.enter:hover    { background: #ebbd66; }
       window.calculator button.shift:hover    { background: #cdd3ba; }
 

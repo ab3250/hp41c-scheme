@@ -1,5 +1,5 @@
 ;;;; hp41/user.scm -- functions written in Scheme
-;;;; hp41c-scheme v0.7.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.4 -- made by Claude AI
 ;;;
 ;;; A Scheme file imports this library and adds functions with it:
 ;;;
@@ -12,6 +12,7 @@
 
   (export add-one-number add-two-number add-constant add-stack-function
           fail                                  ; (fail "DATA ERROR")
+          pi                                    ; 3.14159...
           take-added-functions)                 ; for the loader
 
   (import (scheme base)

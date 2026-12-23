@@ -58,6 +58,7 @@
     (test "fact" "3628800" (shown c "10 fact"))
     (test "fact too big" "OUT OF RANGE" (shown c "70 fact"))
     (test "fact of a fraction" "DATA ERROR" (shown c "1.5 fact"))
+    (test "pi in a Scheme file" "4.188790205" (shown c "1 ball"))
     (test "hypot" "5" (shown c "3 4 hypot"))
     (test "stack function keeps Y" "10" (shown c "100 10 more x<>y -"))
     (test "LASTx is saved" "27" (shown c "27 cuberoot lastx"))))
@@ -116,6 +117,9 @@
         (shown (code "(add-one-number 'f (lambda (x) 'oops))") "1 f"))
   (test "square root of a negative" "DATA ERROR"
         (shown (code "(import (scheme inexact)) (add-one-number 'f sqrt)") "-4 f"))
+  (test "your own pi wins" "3"
+        (shown (code "(define pi 3) (add-one-number 'f (lambda (x) (* pi x)))")
+               "1 f"))
   (test "not a stack" "f: did not return a stack"
         (shown (code "(add-stack-function 'f (lambda (s) 1))") "f"))
   (test "found while loading" "unbound variable: nosuch"

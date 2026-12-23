@@ -42,6 +42,12 @@ Your procedure gets ordinary Scheme numbers and returns one. The calculator roun
 result to ten digits, moves the stack and saves LASTx. You can use loops, `if`, other
 procedures and any egg.
 
+`pi` is ready to use in your code, because `(hp41 user)` provides it:
+
+```scheme
+(add-one-number 'ball (lambda (r) (* 4/3 pi r r r)))
+```
+
 For full control, `add-stack-function` hands you the whole stack. See `more` in
 `examples/functions.scm`.
 
@@ -79,4 +85,4 @@ stack to stack at this step, and from machine to machine since step 0.7. That is
    and try `-8 cuberoot`. What happens, and why?
 3. Text functions cannot call themselves. Why would that be useless without tests and jumps?
 
-<sub>v0.7.0 · made by Claude AI</sub>
+<sub>v0.7.4 · made by Claude AI</sub>
