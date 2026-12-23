@@ -1,5 +1,5 @@
 ;;;; hp41/calc.scm -- what each key does
-;;;; hp41c-scheme v0.7.0 -- made by Claude AI
+;;;; hp41c-scheme v0.8.0 -- made by Claude AI
 ;;;
 ;;; The whole calculator is one value.  Pressing a key gives you the
 ;;; next calculator:
@@ -15,10 +15,12 @@
 (define-library (hp41 calc)
 
   (export new-calc calc?
-          calc-press calc-end-entry
-          calc-enter-number calc-answer
+          calc-press calc-end-entry calc-run
+          calc-enter-number calc-answer calc-answer-name
           calc-machine calc-stack calc-display calc-message
           calc-entering? calc-asking? calc-wants-letter?
+          calc-wants-text? calc-wants-name? calc-wants-key?
+          calc-user? calc-assigned
           calc-key? calc-function calc-function-names calc-added-names
           calc-add-function calc-can-add?)
 
@@ -34,22 +36,37 @@
     ;;; --- The calculator ----------------------------------------------
 
     (define-record-type calc
-      (make-calc machine entry prompt message added)
+      (make-calc machine entry prompt message setup)
       calc?
       (machine calc-machine)
       (entry   calc-entry)              ; the number being typed, or #f
-      (prompt  calc-prompt)             ; the question being asked, or #f
+      (prompt  calc-prompt)             ; what we are waiting for, or #f
       (message calc-message)            ; an error to show, or #f
-      (added   calc-added))             ; functions loaded from files
+      (setup   calc-setup))
 
-    (define new-calc (make-calc new-machine #f #f #f '()))
+    ;; How you have arranged your calculator.  No key press can lose it.
+    (define-record-type setup
+      (make-setup added user? assignments)
+      setup?
+      (added       setup-added)         ; functions loaded from files
+      (user?       setup-user?)         ; is USER mode on?
+      (assignments setup-assignments))  ; (key . function name) pairs
+
+    (define new-calc
+      (make-calc new-machine #f #f #f (make-setup '() #f '())))
 
     (define (calc-stack c) (machine-stack (calc-machine c)))
+    (define (calc-added c) (setup-added (calc-setup c)))
+    (define (calc-user? c) (setup-user? (calc-setup c)))
 
     ;; The calculator after a key.  At most one of entry, prompt and
-    ;; message is in use.  Loaded functions always carry over.
+    ;; message is in use.
     (define (next c machine entry prompt message)
-      (make-calc machine entry prompt message (calc-added c)))
+      (make-calc machine entry prompt message (calc-setup c)))
+
+    (define (with-setup c setup)
+      (make-calc (calc-machine c) (calc-entry c) (calc-prompt c)
+                 (calc-message c) setup))
 
     ;; Nothing going on: just show X.
     (define (at-rest c machine)
@@ -213,7 +230,8 @@
       (append builtin-names (calc-added-names c)))
 
     ;; Loaded functions may replace each other, but not these.
-    (define reserved '(eex back load help quit lbl end))
+    (define reserved
+      '(eex back load help quit lbl end xeq asn user alpha prgm catalog))
 
     (define (calc-can-add? name)
       (not (or (memq name builtin-names) (memq name reserved))))
@@ -223,15 +241,16 @@
     (define (calc-add-function c name procedure)
       (unless (calc-can-add? name)
         (error "name is built in" name))
-      (make-calc (calc-machine c) (calc-entry c) (calc-prompt c)
-                 (calc-message c)
-                 (cons (cons name procedure)
-                       (remove-name name (calc-added c)))))
+      (with-setup c (make-setup (cons (cons name procedure)
+                                      (remove-key name (calc-added c)))
+                                (calc-user? c)
+                                (setup-assignments (calc-setup c)))))
 
-    (define (remove-name name table)
+    ;; A table of pairs without the one for this key.
+    (define (remove-key key table)
       (cond ((null? table) '())
-            ((eq? (car (car table)) name) (cdr table))
-            (else (cons (car table) (remove-name name (cdr table))))))
+            ((eqv? (car (car table)) key) (cdr table))
+            (else (cons (car table) (remove-key key (cdr table))))))
 
     (define (press-function c name)
       (let ((function (calc-function c name)))
@@ -256,10 +275,10 @@
       (next c (calc-machine c) #f p #f))
 
     (define (calc-asking? c)
-      (and (calc-prompt c) #t))
+      (prompt? (calc-prompt c)))
 
     (define (calc-wants-letter? c)
-      (and (calc-prompt c) (prompt-letter? (calc-prompt c))))
+      (and (calc-asking? c) (prompt-letter? (calc-prompt c))))
 
     ;; A key pressed while a prompt is showing.  Keys that make no sense
     ;; here are ignored.
@@ -317,6 +336,124 @@
                            (string-append (prompt-digits p)
                                           (make-string blanks #\_))))))
 
+    ;;; --- Asking for a name: XEQ and ASN ------------------------------
+
+    ;; XEQ ALPHA c u b e ALPHA runs cube.  ASN takes a name the same way.
+    (define-record-type naming
+      (make-naming verb text alpha?)
+      naming?
+      (verb   naming-verb)              ; xeq or asn
+      (text   naming-text)              ; "CUB" so far
+      (alpha? naming-alpha?))           ; has ALPHA been pressed?
+
+    ;; ASN has its name and waits for the key to put it on.
+    (define-record-type assigning
+      (make-assigning name)
+      assigning?
+      (name assigning-name))            ; #f clears the key
+
+    (define (calc-wants-name? c) (naming? (calc-prompt c)))
+    (define (calc-wants-key? c) (assigning? (calc-prompt c)))
+
+    ;; Are letters wanted right now, for a name or the ALPHA register?
+    (define (calc-wants-text? c)
+      (let ((p (calc-prompt c)))
+        (or (writing? p)
+            (and (naming? p) (naming-alpha? p)))))
+
+    (define (press-name c key)
+      (let* ((p    (calc-prompt c))
+             (verb (naming-verb p))
+             (text (naming-text p)))
+        (define (now text alpha?)
+          (with-prompt c (make-naming verb text alpha?)))
+        (cond ((not (naming-alpha? p))
+               (case key
+                 ((alpha) (now "" #t))
+                 ((back)  (at-rest c (calc-machine c)))
+                 (else c)))
+              ((char? key) (now (add-char text key) #t))
+              ((eq? key 'alpha) (finish-name c text))
+              ((not (eq? key 'back)) c)
+              ((string=? text "") (now "" #f))
+              (else (now (drop-last text) #t)))))
+
+    ;; The name is complete.  An empty one cancels XEQ, and tells ASN to
+    ;; clear a key.
+    (define (finish-name c text)
+      (let ((name   (string->symbol (string-downcase text)))
+            (empty? (string=? text ""))
+            (verb   (naming-verb (calc-prompt c))))
+        (cond ((and empty? (eq? verb 'xeq)) (at-rest c (calc-machine c)))
+              (empty? (with-prompt c (make-assigning #f)))
+              ((eq? verb 'xeq) (press-function c name))
+              ((or (calc-function c name) (find-asking name))
+               (with-prompt c (make-assigning name)))
+              (else (with-message c "NONEXISTENT")))))
+
+    ;; Give the whole name at once, for the terminal and the menu.
+    (define (calc-answer-name c text)
+      (try c (lambda (c) (finish-name c text))))
+
+    ;; Run a function by name, whatever is going on.
+    (define (calc-run c name)
+      (try (clear-message c)
+           (lambda (c) (press-function (finish-entry c) name))))
+
+    ;;; --- USER mode ---------------------------------------------------
+
+    ;; The function you put on this key, or #f.
+    (define (calc-assigned c key)
+      (let ((found (assv key (setup-assignments (calc-setup c)))))
+        (and found (cdr found))))
+
+    (define (press-assign c key)
+      (cond ((eq? key 'back) (at-rest c (calc-machine c)))
+            ((memv key '(user alpha prgm catalog)) c)
+            (else
+             (assign (at-rest c (calc-machine c))
+                     key
+                     (assigning-name (calc-prompt c))))))
+
+    (define (assign c key name)
+      (let* ((setup (calc-setup c))
+             (rest  (remove-key key (setup-assignments setup))))
+        (with-setup c (make-setup (setup-added setup)
+                                  (setup-user? setup)
+                                  (if name
+                                      (cons (cons key name) rest)
+                                      rest)))))
+
+    (define (toggle-user c)
+      (let ((setup (calc-setup c)))
+        (with-setup c (make-setup (setup-added setup)
+                                  (not (setup-user? setup))
+                                  (setup-assignments setup)))))
+
+    ;;; --- ALPHA mode --------------------------------------------------
+
+    ;; Writing in the ALPHA register.  The first letter replaces what was
+    ;; there before.
+    (define-record-type writing
+      (make-writing fresh?)
+      writing?
+      (fresh? writing-fresh?))
+
+    (define (press-text c key)
+      (let* ((m    (calc-machine c))
+             (text (machine-alpha m)))
+        (define (now text)
+          (next c (with-alpha m text) #f (make-writing #f) #f))
+        (cond ((char? key)
+               (now (if (writing-fresh? (calc-prompt c))
+                        (string key)
+                        (add-char text key))))
+              ((eq? key 'alpha) (at-rest c m))
+              ((eq? key 'clx) (now ""))
+              ((and (eq? key 'back) (not (string=? text "")))
+               (now (drop-last text)))
+              (else c))))
+
     ;;; --- Pressing a key ----------------------------------------------
 
     (define (with-message c text)
@@ -327,13 +464,24 @@
 
     (define (calc-key? c key)
       (or (digit-key? key)
-          (and (memv key '(#\. eex back)) #t)
+          (and (memv key '(#\. eex back xeq asn user alpha)) #t)
           (and (find-asking key) #t)
           (and (calc-function c key) #t)))
 
     (define (press-key c key)
-      (cond ((calc-prompt c) (press-answer c key))
-            ((digit-key? key)
+      (let ((waiting (calc-prompt c)))
+        (cond ((prompt? waiting)    (press-answer c key))
+              ((naming? waiting)    (press-name c key))
+              ((assigning? waiting) (press-assign c key))
+              ((writing? waiting)   (press-text c key))
+              ((eq? key 'user)      (toggle-user c))
+              ((and (calc-user? c) (calc-assigned c key))
+               => (lambda (name) (press-function (finish-entry c) name)))
+              (else (press-own-key c key)))))
+
+    ;; What the key does when nothing changes its meaning.
+    (define (press-own-key c key)
+      (cond ((digit-key? key)
              (press-entry-key c (lambda (e) (type-digit e key))))
             ((eqv? key #\.) (press-entry-key c type-point))
             ((eq? key 'eex) (press-entry-key c type-eex))
@@ -345,6 +493,10 @@
              (if (calc-entry c)
                  (press-entry-key c type-back)
                  (press-function c 'clx)))
+            ((memq key '(xeq asn))
+             (with-prompt (finish-entry c) (make-naming key "" #f)))
+            ((eq? key 'alpha)
+             (with-prompt (finish-entry c) (make-writing #t)))
             (else (press-function (finish-entry c) key))))
 
     ;; Take a step.  If it fails, keep the old machine and show why.
@@ -381,10 +533,33 @@
 
     ;;; --- What to show ------------------------------------------------
 
+    (define (waiting->string p m)
+      (cond ((prompt? p) (prompt->string p))
+            ((naming? p)
+             (string-append (if (eq? (naming-verb p) 'xeq) "XEQ " "ASN ")
+                            (if (naming-alpha? p)
+                                (last-part (naming-text p))
+                                "_")
+                            "_"))
+            ((assigning? p)
+             (if (assigning-name p)
+                 (string-append
+                  "ASN "
+                  (last-part (string-upcase
+                              (symbol->string (assigning-name p))))
+                  " _")
+                 "ASN _"))
+            (else (string-append (last-part (machine-alpha m)) "_"))))
+
+    ;; The end of a long text, which is where you are typing.
+    (define (last-part text)
+      (let ((size (string-length text)))
+        (substring text (max 0 (- size 12)) size)))
+
     (define (calc-display c)
       (let ((m (calc-machine c)))
         (cond ((calc-message c))
-              ((calc-prompt c) => prompt->string)
+              ((calc-prompt c) => (lambda (p) (waiting->string p m)))
               ((calc-entry c)
                => (lambda (entry) (show-typed m (entry->string entry))))
               ((machine-notice m))

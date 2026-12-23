@@ -1,5 +1,5 @@
 ;;;; examples/functions.scm -- functions written in Scheme
-;;;; hp41c-scheme v0.7.4 -- made by Claude AI
+;;;; hp41c-scheme v0.8.0 -- made by Claude AI
 ;;;
 ;;; Load with:  load examples/functions.scm
 

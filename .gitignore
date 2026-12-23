@@ -2,3 +2,4 @@
 *.o
 *.import.scm
 eggs-5-all/
+my-style.css

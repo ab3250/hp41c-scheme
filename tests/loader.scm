@@ -1,5 +1,5 @@
 ;;;; tests/loader.scm -- tests for functions loaded from files
-;;;; hp41c-scheme v0.7.0 -- made by Claude AI
+;;;; hp41c-scheme v0.8.0 -- made by Claude AI
 
 (import (scheme base)
         (scheme file)

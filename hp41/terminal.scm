@@ -1,5 +1,5 @@
 ;;;; hp41/terminal.scm -- use the calculator from a terminal
-;;;; hp41c-scheme v0.7.0 -- made by Claude AI
+;;;; hp41c-scheme v0.8.0 -- made by Claude AI
 ;;;
 ;;; You type words separated by spaces, such as "3 4 +".  Each word is
 ;;; a key or a whole number.
@@ -24,6 +24,9 @@
     (define (press-word c word)
       (let ((name (word->name word)))
         (cond ((calc-asking? c) (press-answer c name))
+              ((calc-wants-name? c)
+               (calc-answer-name c (if (string=? word "\"\"") "" word)))
+              ((calc-wants-key? c) (press-assign c word name))
               ((calc-key? c name) (calc-press c name))
               ((number-word? word)
                (calc-enter-number c word))
@@ -36,16 +39,47 @@
           (calc-press c name)
           (calc-answer c (symbol->string name))))
 
+    ;; The key after "asn cube".  Digits and the point are characters.
+    (define (press-assign c word name)
+      (let ((key (if (and (= (string-length word) 1)
+                          (string->number (string-append word "0")))
+                     (string-ref word 0)
+                     name)))
+        (if (calc-key? c key)
+            (calc-press c key)
+            (calc-run c name))))                ; NONEXISTENT
+
+    ;; "alpha Hello there": the rest of the line goes into ALPHA.
+    (define (press-text c words)
+      (let loop ((c (calc-press c 'alpha)) (words words) (space? #f))
+        (if (null? words)
+            (calc-press c 'alpha)
+            (loop (press-all (if space? (calc-press c #\space) c)
+                             (string->list (car words)))
+                  (cdr words)
+                  #t))))
+
+    (define (press-all c keys)
+      (if (null? keys)
+          c
+          (press-all (calc-press c (car keys)) (cdr keys))))
+
     ;; Run every word on the line.  Stop at an error, so that later
     ;; words do not go on with the wrong numbers.
     (define (press-line c line)
       (let loop ((c c) (words (split-words line)))
-        (if (null? words)
-            (calc-end-entry c)
-            (let ((next (press-word c (car words))))
-              (if (calc-message next)
-                  next
-                  (loop next (cdr words)))))))
+        (cond ((null? words) (calc-end-entry c))
+              ((and (word-is? (car words) "alpha")
+                    (not (calc-wants-name? c)))
+               (press-text c (cdr words)))
+              (else
+               (let ((next (press-word c (car words))))
+                 (if (calc-message next)
+                     next
+                     (loop next (cdr words))))))))
+
+    (define (word-is? word name)
+      (string=? (string-downcase word) name))
 
     ;;; --- The loop ----------------------------------------------------
 
@@ -67,10 +101,11 @@
                 (calc-function-names c))
       (newline)
       (say "Memory: 5 sto 1, rcl 1, sto + 1.  Display: fix 2, sci 4, all.")
-      (say "Also: back, help, quit, load FILE"))
+      (say "Your keys: asn cube ln, then user.  Text: alpha Hello, aview.")
+      (say "Also: xeq NAME, back, help, quit, load FILE"))
 
     (define (command? words name)
-      (string=? (string-downcase (car words)) name))
+      (word-is? (car words) name))
 
     ;; Load files one after another.  A file with a mistake in it is
     ;; reported and skipped, and the calculator carries on without it.
@@ -89,10 +124,10 @@
 
     ;; files: names of function files to load before starting
     (define (run-terminal files)
-      (say "HP-41C style calculator, v0.7.0.  Type help or quit.")
+      (say "HP-41C style calculator, v0.8.0.  Type help or quit.")
       (let loop ((c (load-files new-calc files)))
         (show c)
-        (display "> ")
+        (display (if (calc-user? c) "USER> " "> "))
         (flush-output-port)
         (let ((line (read-line)))
           (if (eof-object? line)

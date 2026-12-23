@@ -1,5 +1,5 @@
 ;;;; hp41/window.scm -- the GTK 4 window
-;;;; hp41c-scheme v0.7.4 -- made by Claude AI
+;;;; hp41c-scheme v0.8.0 -- made by Claude AI
 ;;;
 ;;; The window owns one variable, `calc`.  A click or a key press
 ;;; replaces it with the next calculator and redraws the display.
@@ -12,6 +12,7 @@
   (import (scheme base)
           (scheme char)
           (gtk4)
+          (scheme file)
           (only (chicken process-context) current-directory)
           (hp41 machine)
           (hp41 words)
@@ -52,7 +53,7 @@
         background: #57504a; font-size: 18px; font-weight: bold;
       }
       window.calculator button.operator {
-        background: #706d69; font-size: 18px; font-weight: bold;
+        background: #484643; font-size: 18px; font-weight: bold;
       }
       window.calculator button.enter { background: #d9a441; color: #1b1815; }
       window.calculator button.shift {
@@ -60,7 +61,7 @@
       }
       window.calculator button.loaded { color: #f0c573; }
       window.calculator button.digit:hover    { background: #655d56; }
-      window.calculator button.operator:hover { background: #85817c; }
+      window.calculator button.operator:hover { background: #5a5754; }
       window.calculator button.enter:hover    { background: #ebbd66; }
       window.calculator button.shift:hover    { background: #cdd3ba; }
 
@@ -80,12 +81,31 @@
       .legend.later { opacity: 0.4; }
       .legend.lit   { background: #b9bfa6; color: #1d2118; }
 
-      /* The five keys that pick a stack letter, after STO and a point. */
-      window.calculator button.letter { background: #b9bfa6; color: #1d2118; }
+      /* USER, PRGM and ALPHA. */
+      window.calculator button.mode {
+        font-size: 11px; font-weight: bold; min-height: 24px;
+      }
+      window.calculator grid button.on {
+        background: #d9a441; color: #1b1815;
+      }
+
+      /* Keys that type a letter just now.  The word grid makes this rule
+         stronger than the ones for each kind of key, in my-style.css
+         too. */
+      window.calculator grid button.letter {
+        background: #b9bfa6; color: #1d2118;
+      }
       window.calculator button label.letter {
         font-size: 14px; font-weight: normal;
       }
-      window.calculator button.letter:hover { background: #cdd3ba; }")
+
+      /* Your own functions, on their keys in USER mode. */
+      window.calculator button label.assigned {
+        color: #f0c573; font-size: 12px; font-weight: normal;
+      }
+      .legend.assigned { color: #f0c573; }
+      .legend.assigned.lit { background: #f0c573; color: #1d2118; }
+      window.calculator grid button.letter:hover { background: #cdd3ba; }")
 
     ;;; --- Small helpers -----------------------------------------------
 
@@ -107,17 +127,50 @@
         (gtk-widget-set-hexpand button #t)
         button))
 
-    ;; A key's label, and its stack letter if it has one.  A GTK stack
-    ;; shows one of its children at a time but is always as big as the
-    ;; largest.  So changing the label never changes the size of the
-    ;; button, and the window stays still.
-    (define (make-label-stack label letter)
-      (let ((labels        (gtk-stack-new))
-            (letter-label  (gtk-label-new (or letter label))))
-        (when letter (gtk-widget-add-css-class letter-label "letter"))
-        (gtk-stack-add-titled labels (gtk-label-new label) "key" "key")
-        (gtk-stack-add-titled labels letter-label "letter" "letter")
+    ;; All of a button's labels: its name, its two letters, and `own`
+    ;; for a function of yours.  A GTK stack shows one of its children at
+    ;; a time but is always as big as the largest.  So changing the label
+    ;; never changes the size of the button, and the window stays still.
+    (define (make-label-stack button own)
+      (let ((labels (gtk-stack-new)))
+        (define (add name label css-class)
+          (when css-class (gtk-widget-add-css-class label css-class))
+          (gtk-stack-add-titled labels label name name))
+        (define (letter shifted?)
+          (let ((char (button-text button shifted?)))
+            (gtk-label-new (cond ((not char) (button-label button #f))
+                                 ((char=? char #\space) "space")
+                                 (else (string char))))))
+        (define (letter-class shifted?)
+          (and (button-text button shifted?) "letter"))
+        (add "key" (gtk-label-new (button-label button #f)) #f)
+        (add "letter" (letter #f) (letter-class #f))
+        (add "shifted letter" (letter #t) (letter-class #t))
+        (add "assigned" own "assigned")
         labels))
+
+    ;; A label that is cut short with ... if it doesn't fit.
+    (define (make-short-label)
+      (let ((label (gtk-label-new "")))
+        (set-property! label 'ellipsize "end")
+        (set-property! label 'max-width-chars 1)
+        label))
+
+    ;; If there is a file my-style.css in this folder, it is added at the
+    ;; end, where it wins over the same rule above.  Git ignores that
+    ;; file, so your changes are safe when you pull.
+    (define (whole-style-sheet)
+      (if (file-exists? "my-style.css")
+          (string-append style-sheet
+                         (call-with-input-file "my-style.css" read-all))
+          style-sheet))
+
+    (define (read-all port)
+      (let loop ((text ""))
+        (let ((more (read-string 4096 port)))
+          (if (eof-object? more)
+              text
+              (loop (string-append text more))))))
 
     ;; Add or remove a CSS class.
     (define (set-css-class! widget name on?)
@@ -155,8 +208,9 @@
       (define loaded-scroll (gtk-scrolled-window-new))
       (define hint (gtk-label-new "No functions loaded yet"))
       (define loaded-names '())         ; functions that have a button
-      (define keypad '())               ; (button widget labels legend)
-      (define shown-mode #f)            ; how the keypad looks now
+      (define keypad '())               ; (button widget labels own legend)
+      (define shown-state #f)           ; how the keypad looks now
+      (define news "")                  ; the last thing we loaded
 
       ;;; Showing
 
@@ -171,7 +225,18 @@
           (show-level level-y "Y" 'y)
           (gtk-label-set-text level-x (calc-display calc))
           ;; A long message is cut short: hover to read all of it.
-          (gtk-widget-set-tooltip-text level-x (calc-message calc))))
+          (gtk-widget-set-tooltip-text level-x (calc-message calc))
+          (gtk-label-set-text status (or (advice) news))))
+
+      ;; What to do next, when the calculator is waiting for a name or
+      ;; a key.
+      (define (advice)
+        (case (keypad-mode)
+          ((name) "Press ALPHA to spell it, or pick from Functions")
+          ((text) (and (calc-wants-name? calc)
+                       "Spell the name, then press ALPHA"))
+          ((assign) "Now press the key to put it on")
+          (else #f)))
 
       ;;; Pressing
 
@@ -179,59 +244,126 @@
       ;; chooses which key the next button sends.
       (define (press key)
         (cond ((eq? key 'shift) (set-shift! (not shifted?)))
-              (else
-               (set! calc (calc-press calc key))
-               (set! shifted? #f)
-               (show-keypad)
-               (show-calc))))
+              ((eq? key 'catalog)
+               (set-shift! #f)
+               (gtk-popover-popup menu))
+              (else (now (calc-press calc key)))))
+
+      ;; Replace the calculator and show the new one.
+      (define (now next)
+        (set! calc next)
+        (set! shifted? #f)
+        (show-keypad)
+        (show-calc))
+
+      ;; A function picked from the menu answers XEQ or ASN, if one of
+      ;; them is waiting for a name.  Otherwise it runs.
+      (define (pick name)
+        (now (if (calc-wants-name? calc)
+                 (calc-answer-name calc (symbol->string name))
+                 (calc-run calc name))))
 
       (define (set-shift! on?)
         (unless (eq? on? shifted?)
           (set! shifted? on?)
           (show-keypad)))
 
-      ;; What the buttons should look like depends on this.  Remember
-      ;; what they show now, so that most presses redraw nothing.
+      ;; What the calculator is waiting for decides what the keys do.
       (define (keypad-mode)
-        (cond ((calc-wants-letter? calc) 'letters)
-              (shifted? 'shifted)
+        (cond ((calc-wants-letter? calc) 'letters)      ; STO . _
+              ((calc-wants-text? calc)   'text)         ; ALPHA
+              ((calc-wants-name? calc)   'name)         ; XEQ __
+              ((calc-wants-key? calc)    'assign)       ; ASN CUBE _
               (else 'normal)))
 
+      ;; Redraw the buttons, but only if something about them changed.
       (define (show-keypad)
-        (unless (eq? shown-mode (keypad-mode))
-          (set! shown-mode (keypad-mode))
-          (gtk-label-set-text annunciator
-                              (if (eq? shown-mode 'shifted) "SHIFT" ""))
-          (for-each show-button keypad)))
+        (let ((state (list (keypad-mode) shifted? (calc-user? calc))))
+          (unless (equal? state shown-state)
+            (set! shown-state state)
+            (gtk-label-set-text
+             annunciator
+             (string-append (if (calc-user? calc) " USER" "")
+                            (if shifted? " SHIFT" "")
+                            (if (calc-wants-text? calc) " ALPHA" "")))
+            (for-each show-button keypad))))
 
-      ;; The key a button sends right now, or #f for none.
+      ;; The key or character a button sends right now, or #f for none.
       (define (current-key button)
-        (if (and (calc-wants-letter? calc)
-                 (not (eq? (button-key button #f) 'back)))
-            (button-letter button)
-            (button-key button shifted?)))
+        (let* ((key  (button-key button shifted?))
+               (back (and (eq? (button-key button #f) 'back) key)))
+          (case (keypad-mode)
+            ((letters) (or back (button-letter button)))
+            ((text)    (or back
+                           (and (memv key '(alpha shift)) key)
+                           (button-text button shifted?)))
+            ((name)    (or back (and (eq? key 'alpha) key)))
+            ((assign)  (and (not (memv key '(user prgm alpha catalog))) key))
+            (else      (and (or (not (key-note key)) (assigned key)) key)))))
 
-      ;; Make a button match the keypad's mode.  A key that is a string
-      ;; is a note about a function not built yet.
+      ;; The function you put on this key, if USER mode is on.
+      (define (assigned key)
+        (and (calc-user? calc) (calc-assigned calc key)))
+
+      ;; Which of its labels a button shows: see make-label-stack.
+      (define (current-label button)
+        (case (keypad-mode)
+          ((letters) (if (button-letter button) "letter" "key"))
+          ((text)    (if shifted? "shifted letter" "letter"))
+          (else      (if (assigned (button-key button #f))
+                         "assigned"
+                         "key"))))
+
+      ;; Is this mode button lit?
+      (define (on? key)
+        (or (and (eq? key 'user) (calc-user? calc))
+            (and (eq? key 'alpha) (calc-wants-text? calc))))
+
+      ;; Make a button match the keypad.
       (define (show-button entry)
         (let* ((button   (list-ref entry 0))
                (widget   (list-ref entry 1))
                (labels   (list-ref entry 2))
-               (legend   (list-ref entry 3))
+               (own      (list-ref entry 3))
+               (legend   (list-ref entry 4))
                (key      (current-key button))
-               (letters? (eq? shown-mode 'letters)))
-          (gtk-stack-set-visible-child-name labels
-                                            (if letters? "letter" "key"))
-          (gtk-widget-set-sensitive widget (and key (not (string? key))))
-          (gtk-widget-set-tooltip-text widget (if (string? key) key #f))
+               (first    (button-key button #f))
+               (second   (button-key button #t))
+               (mine     (assigned first))
+               (mine-too (and (not (eqv? first second)) (assigned second))))
+          (when mine (gtk-label-set-text own (symbol->string mine)))
+          (gtk-stack-set-visible-child-name labels (current-label button))
+          (gtk-widget-set-sensitive widget (and key #t))
+          (gtk-widget-set-tooltip-text
+           widget
+           (if mine
+               (symbol->string mine)
+               (key-note (button-key button shifted?))))
+          (set-css-class! widget "on" (on? first))
           (set-css-class! widget "letter"
-                          (and letters? (button-letter button)))
+                          (and (memq (keypad-mode) '(letters text))
+                               (or (char? key) (button-letter button))
+                               key))
+          (show-legend legend button mine-too)
           (set-css-class! legend "lit"
-                          (and (eq? shown-mode 'shifted)
-                               (built? (button-key button #t))
-                               (not (eq? key 'shift))))))
+                          (and shifted? key (memq (keypad-mode)
+                                                  '(normal assign))
+                               (not (eqv? first second))))))
 
-      (define (built? key) (not (string? key)))
+      ;; The small print: the shifted function, or yours if you put one
+      ;; there.
+      (define (show-legend legend button mine)
+        (let ((note (key-note (button-key button #t))))
+          (gtk-label-set-text legend
+                              (if mine
+                                  (symbol->string mine)
+                                  (button-label button #t)))
+          ;; A long name of your own must not widen the keypad.
+          (set-property! legend 'max-width-chars (if mine 8 -1))
+          (gtk-widget-set-tooltip-text legend
+                                       (if mine (symbol->string mine) note))
+          (set-css-class! legend "assigned" mine)
+          (set-css-class! legend "later" (and note (not mine)))))
 
       ;; Is this one of Ctrl+something or Alt+something?  Leave those
       ;; to GTK.
@@ -242,24 +374,51 @@
       ;; Returning #t tells GTK that we have dealt with the key.
       (define (key-pressed controller keyval keycode state)
         (let ((name (or (gdk-keyval-name keyval) "")))
-          (cond ((get-property menu 'visible) #f) ; the menu wants its keys
-                ((shortcut? state) #f)
-                ((string=? name "f") (gtk-popover-popup menu) #t)
-                ;; In "STO __", x means the X register.
-                ((or (and (calc-asking? calc) (keyname->letter name))
-                     (keyname->key name))
-                 => (lambda (key) (press key) #t))
-                (else #f))))
+          (if (or (get-property menu 'visible)  ; the menu wants its keys
+                  (shortcut? state))
+              #f
+              (let ((key (pc-key name)))
+                (cond (key (press key) #t)
+                      ((and (string=? name "f") (eq? (keypad-mode) 'normal))
+                       (gtk-popover-popup menu)
+                       #t)
+                      (else #f))))))
+
+      ;; What a key on the PC keyboard means just now, or #f.
+      (define (pc-key name)
+        (define (is? . names) (member name names))
+        (case (keypad-mode)
+          ((text)
+           (cond ((is? "Return" "KP_Enter" "Escape") 'alpha)
+                 ((is? "BackSpace") 'back)
+                 ((is? "Delete") 'clx)
+                 (else (keyname->char name))))
+          ((name)
+           (cond ((is? "Return" "KP_Enter") 'alpha)
+                 ((is? "BackSpace" "Escape") 'back)
+                 ((keyname->char name)
+                  => (lambda (letter)       ; no need to press ALPHA first
+                       (press 'alpha)
+                       letter))
+                 (else #f)))
+          (else
+           (or (and (is? "Escape") (calc-waiting?) 'back)
+               ;; In "STO __", x means the X register.
+               (and (calc-asking? calc) (keyname->letter name))
+               (keyname->key name)))))
+
+      (define (calc-waiting?)
+        (or (calc-asking? calc) (calc-wants-key? calc)))
 
       ;;; Loading functions
 
       (define (load-file file)
         (guard (e ((error-object? e)
-                   (gtk-label-set-text
-                    status (string-append file ": " (error->string e)))))
+                   (set! news (string-append file ": " (error->string e)))))
           (set! calc (load-functions calc file))
-          (gtk-label-set-text status (string-append "Loaded " file))
-          (add-loaded-buttons)))
+          (set! news (string-append "Loaded " file))
+          (add-loaded-buttons))
+        (show-calc))
 
       (define (choose-file)
         (gtk-file-open window
@@ -279,7 +438,7 @@
                                 (make-button (symbol->string name) "loaded"
                                              (lambda ()
                                                (gtk-popover-popdown menu)
-                                               (press name)))
+                                               (pick name)))
                                 (modulo place 4) (quotient place 4) 1 1)
                (set! loaded-names (cons name loaded-names)))))
          (calc-added-names calc))
@@ -301,39 +460,28 @@
           screen))
 
       ;; The key is looked up when you click, not now, because it
-      ;; depends on SHIFT.
+      ;; depends on SHIFT, USER and ALPHA.
       (define (make-key button)
-        (let* ((letter (button-letter button))
-               (labels (make-label-stack
-                        (button-label button #f)
-                        (and letter
-                             (string-upcase (symbol->string letter)))))
-               (legend (make-legend button))
+        (let* ((own    (make-short-label))
+               (labels (make-label-stack button own))
+               (legend (gtk-label-new (button-label button #t)))
                (cell   (gtk-box-new 'vertical 1))
                (widget (make-button
                         ""
                         (symbol->string (button-style button))
                         (lambda ()
                           (let ((key (current-key button)))
-                            (when (and key (built? key))
-                              (press key)))))))
-          (gtk-button-set-child widget labels)
-          (gtk-box-append* cell legend widget)
-          (set! keypad (cons (list button widget labels legend) keypad))
-          cell))
-
-      ;; The small print above a key: what it does after SHIFT.
-      (define (make-legend button)
-        (let* ((key    (button-key button #t))
-               (legend (gtk-label-new (if (eq? key 'shift)
-                                          " "
-                                          (button-label button #t)))))
+                            (when key (press key)))))))
           (gtk-widget-add-css-class legend "legend")
           (gtk-widget-set-halign legend 'center)
-          (unless (built? key)
-            (gtk-widget-add-css-class legend "later")
-            (gtk-widget-set-tooltip-text legend key))
-          legend))
+          (set-property! legend 'ellipsize "end")
+          ;; USER, PRGM and ALPHA have no small print.
+          (gtk-widget-set-visible legend
+                                  (not (eq? (button-style button) 'mode)))
+          (gtk-button-set-child widget labels)
+          (gtk-box-append* cell legend widget)
+          (set! keypad (cons (list button widget labels own legend) keypad))
+          cell))
 
       (define (build-keys)
         (let ((grid (make-grid 7)))
@@ -380,7 +528,7 @@
       (define (build-window)
         (let ((box  (gtk-box-new 'vertical 10))
               (keys (gtk-event-controller-key-new)))
-          (gtk-load-css style-sheet)
+          (gtk-load-css (whole-style-sheet))
           (gtk-widget-add-css-class window "calculator")
           (gtk-window-set-title window "HP-41C style calculator")
           (gtk-window-set-resizable window #f)

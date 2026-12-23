@@ -1,5 +1,5 @@
 ;;;; hp41/user.scm -- functions written in Scheme
-;;;; hp41c-scheme v0.7.4 -- made by Claude AI
+;;;; hp41c-scheme v0.8.0 -- made by Claude AI
 ;;;
 ;;; A Scheme file imports this library and adds functions with it:
 ;;;

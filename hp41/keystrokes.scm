@@ -1,5 +1,5 @@
 ;;;; hp41/keystrokes.scm -- functions written as key presses
-;;;; hp41c-scheme v0.7.0 -- made by Claude AI
+;;;; hp41c-scheme v0.8.0 -- made by Claude AI
 ;;;
 ;;; A text file holds functions like this:
 ;;;
