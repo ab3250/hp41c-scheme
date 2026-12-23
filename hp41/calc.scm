@@ -1,5 +1,5 @@
 ;;;; hp41/calc.scm -- what each key does
-;;;; hp41c-scheme v1.0.0 -- made by Claude AI
+;;;; hp41c-scheme v1.1.0 -- made by Claude AI
 ;;;
 ;;; The whole calculator is one value.  Pressing a key gives you the
 ;;; next calculator:

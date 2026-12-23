@@ -1,4 +1,4 @@
-# hp41c-scheme v1.0.0 -- made by Claude AI
+# hp41c-scheme v1.1.0 -- made by Claude AI
 # -R r7rs loads the r7rs egg, so files can use define-library.
 CSC  = csc -X r7rs -R r7rs
 CSI  = csi -R r7rs
@@ -15,7 +15,7 @@ FILES =
 DIR =
 OPTIONS = $(if $(DIR),--dir "$(DIR)")
 
-.PHONY: all run window test repl clean
+.PHONY: all run window executable test repl clean
 
 all: $(LIBS)
 
@@ -56,6 +56,11 @@ gtk4-egg-1.3:
 window: $(LIBS) hp41.window.so
 	@$(CSI) -s window.scm $(OPTIONS) $(FILES)
 
+# One file that runs without CHICKEN or GTK installed: an AppImage.
+# The first time, this downloads the tools that pack it.
+executable: $(LIBS) hp41.window.so
+	packaging/make-appimage.sh
+
 test: $(LIBS)
 	$(CSI) -s tests/run.scm
 	$(CSI) -s tests/stack.scm
@@ -74,4 +79,5 @@ repl: $(LIBS)
 	@csi -q -R "(hp41 number)" -R "(hp41 stack)" -R "(hp41 display)" -R "(hp41 calc)"
 
 clean:
-	rm -f *.so *.import.scm *.o
+	rm -f *.so *.import.scm *.o *.AppImage
+	rm -rf packaging/AppDir packaging/hp41c packaging/build.log

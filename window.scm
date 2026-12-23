@@ -1,5 +1,5 @@
 ;;;; window.scm -- start the calculator window (make window)
-;;;; hp41c-scheme v1.0.0 -- made by Claude AI
+;;;; hp41c-scheme v1.1.0 -- made by Claude AI
 ;;;
 ;;; Options: --dir FOLDER, --help, and function files to load.
 

@@ -4,7 +4,7 @@ An HP-41C style calculator in CHICKEN Scheme 5.4 and GTK 4, built one small step
 The calculator is written in R7RS Scheme.
 It imitates the calculator's behavior. It does not emulate the processor or use HP's ROMs.
 
-**Version 1.0.0:** a programmable calculator with the full keypad, in a GTK 4 window or a
+**Version 1.1.0:** a programmable calculator with the full keypad, in a GTK 4 window or a
 terminal. It remembers everything when you quit. Write programs on the keypad or in a file, add functions in Scheme, and put them on
 any key.
 
@@ -18,6 +18,7 @@ make test                   # build and run the tests
 make window                 # the GTK window (needs the gtk4 egg 1.3)
 make run                    # the same calculator in a terminal
 make window FILES="examples/functions.txt examples/functions.scm"
+make executable             # pack everything into one file, an AppImage
 make repl                   # try the Scheme code interactively
 ```
 
@@ -36,6 +37,6 @@ Your programs, functions, settings and colors are kept in `~/.config/hp41c-schem
 - [x] [0.8 USER, ALPHA, XEQ and ASN](docs/step-0.8.md)
 - [x] [0.9 Programs with tests, jumps and loops](docs/step-0.9.md)
 - [x] [1.0 Remember everything](docs/step-1.0.md)
-- [ ] 1.1 AppImage
+- [x] [1.1 One file that runs anywhere](docs/step-1.1.md)
 
-<sub>v1.0.0 · made by Claude AI</sub>
+<sub>v1.1.0 · made by Claude AI</sub>

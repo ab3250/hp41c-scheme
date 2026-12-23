@@ -1,5 +1,5 @@
 ;;;; tests/state.scm -- remembering everything
-;;;; hp41c-scheme v1.0.0 -- made by Claude AI
+;;;; hp41c-scheme v1.1.0 -- made by Claude AI
 
 (import (scheme base)
         (scheme file)

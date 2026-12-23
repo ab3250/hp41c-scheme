@@ -1,5 +1,5 @@
 ;;;; hp41/functions.scm -- the built-in functions
-;;;; hp41c-scheme v1.0.0 -- made by Claude AI
+;;;; hp41c-scheme v1.1.0 -- made by Claude AI
 ;;;
 ;;; Three dispatch tables: functions that only use the stack, functions
 ;;; that use the rest of the machine, and functions that ask for a

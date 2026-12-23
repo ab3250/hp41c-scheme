@@ -1,5 +1,5 @@
 ;;;; hp41/machine.scm -- everything the calculator remembers
-;;;; hp41c-scheme v1.0.0 -- made by Claude AI
+;;;; hp41c-scheme v1.1.0 -- made by Claude AI
 ;;;
 ;;; The stack, 100 storage registers, 56 flags and the display format.
 ;;; Every function on the calculator takes one machine and returns the

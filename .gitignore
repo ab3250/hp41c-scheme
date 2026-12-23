@@ -3,3 +3,8 @@
 *.import.scm
 eggs-5-all/
 my-style.css
+packaging/tools/
+packaging/AppDir/
+packaging/hp41c
+packaging/build.log
+*.AppImage

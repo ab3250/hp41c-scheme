@@ -1,5 +1,5 @@
 ;;;; hp41/store.scm -- the folder where everything is kept
-;;;; hp41c-scheme v1.0.0 -- made by Claude AI
+;;;; hp41c-scheme v1.1.0 -- made by Claude AI
 ;;;
 ;;;     ~/.config/hp41c-scheme/
 ;;;       functions/      your .txt and .scm files, loaded at every start
@@ -38,6 +38,7 @@
     (define usage
       "Usage: [--dir FOLDER] [FILE ...]
   --dir FOLDER   keep everything in FOLDER, not ~/.config/hp41c-scheme
+  --terminal     no window, use the terminal (only in the AppImage)
   --help         show this
   FILE           also load this function file, .txt or .scm")
 
