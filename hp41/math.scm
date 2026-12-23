@@ -1,5 +1,5 @@
 ;;;; hp41/math.scm -- SIN, LOG, Y^X and friends
-;;;; hp41c-scheme v0.7.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.4 -- made by Claude AI
 ;;;
 ;;; Scheme's own sin, log and so on work in floating point, which is
 ;;; good for about 16 digits.  We need 10, so there is room to spare,
@@ -14,7 +14,7 @@
           hp-sqrt hp-square hp-inverse
           hp-ln hp-log hp-exp hp-exp10 hp-power
           hp-sin hp-cos hp-tan hp-asin hp-acos hp-atan
-          hp-pi
+          pi hp-pi
           polar->x polar->y xy->radius xy->angle)
 
   (import (scheme base)

@@ -1,5 +1,5 @@
 ;;;; examples/functions.scm -- functions written in Scheme
-;;;; hp41c-scheme v0.7.0 -- made by Claude AI
+;;;; hp41c-scheme v0.7.4 -- made by Claude AI
 ;;;
 ;;; Load with:  load examples/functions.scm
 
@@ -27,6 +27,10 @@
               product
               (loop (- n 1) (* product n))))
         (fail "DATA ERROR"))))
+
+;; pi comes from (hp41 user).  Volume of a ball from its radius.
+(add-one-number 'ball
+  (lambda (r) (* 4/3 pi r r r)))
 
 ;; Two numbers in, one out.  Y comes first.
 (add-two-number 'hypot
