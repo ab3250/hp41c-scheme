@@ -1,5 +1,5 @@
 ;;;; hp41/entry.scm -- a number while you are typing it
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 
 (define-library (hp41 entry)
 

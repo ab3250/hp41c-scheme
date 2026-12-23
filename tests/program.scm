@@ -1,5 +1,5 @@
 ;;;; tests/program.scm -- running, writing and saving programs
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 
 (import (scheme base)
         (scheme file)

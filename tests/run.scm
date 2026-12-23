@@ -1,5 +1,5 @@
 ;;;; tests/run.scm -- tests for (hp41 number)
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 
 (import (scheme base)
         (test)                  ; the CHICKEN test egg

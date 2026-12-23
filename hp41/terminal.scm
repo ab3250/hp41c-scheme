@@ -1,5 +1,5 @@
 ;;;; hp41/terminal.scm -- use the calculator from a terminal
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 ;;;
 ;;; You type words separated by spaces, such as "3 4 +".  Each word is
 ;;; a key or a whole number.
@@ -16,7 +16,8 @@
           (hp41 words)
           (hp41 machine)
           (hp41 calc)
-          (hp41 loader))
+          (hp41 loader)
+          (hp41 store))
 
   (begin
 
@@ -182,11 +183,24 @@
                 (for-each (lambda (line) (say "  " line)) lines)
                 (say "No program called " (car words))))))
 
-    ;; files: names of function files to load before starting
-    (define (run-terminal files)
-      (say "HP-41C style calculator, v0.9.0.  Type help or quit.")
+    ;; arguments: what came after the program's name on the command line
+    (define (run-terminal arguments)
+      (guard (e ((error-object? e)
+                 (say (error->string e))
+                 (say usage)))
+        (let ((options (parse-arguments arguments)))
+          (if options
+              (use-store (open-store (car options)) (cdr options))
+              (say usage)))))
+
+    (define (use-store store files)
+      (say "HP-41C style calculator, v1.0.0.  Type help or quit.")
+      (when (store-news store) (say (store-news store)))
       (watch-for-ctrl-c)
-      (let loop ((c (load-files new-calc files)))
+      (let loop ((c (load-files (store-calc store) files)))
+        ;; Save after every line, so nothing is lost if the power goes.
+        (let ((problem (store-save! store c)))
+          (when problem (say problem)))
         (show c)
         (display (string-append (if (calc-user? c) "USER" "")
                                 (if (calc-editing? c) "PRGM" "")

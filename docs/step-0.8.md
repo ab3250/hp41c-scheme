@@ -53,11 +53,10 @@ USER> aview
 ## Your own colors
 
 ```sh
-cp examples/my-style.css .
+cp examples/my-style.css ~/.config/hp41c-scheme/
 ```
 
-Change the colors in your copy and run `make window` again. Git ignores that file, so a pull
-never touches it.
+Change the colors in your copy. Since step 1.0 the window follows as soon as you save it.
 
 ## A key is a name
 
@@ -92,7 +91,7 @@ A record can only be one type, so the calculator can never be waiting for two th
 ## Exercises
 
 1. Put `sdev` on `Σ−` and `mean` on `Σ+`. Why is the second one a bad idea?
-2. `cp examples/my-style.css .` and give the ENTER key a new color.
+2. Make your own `my-style.css` and give the ENTER key a new color.
 3. Add a function `len` that puts the length of the ALPHA text in X. Which table does it belong in?
    Hint: `machine-alpha`.
 
@@ -100,6 +99,6 @@ A record can only be one type, so the calculator can never be waiting for two th
 
 - CATALOG opens the Functions menu.
 - There is no ASTO yet: registers hold only numbers.
-- Assignments are forgotten when you quit. Saving comes in step 1.0.
+- Since step 1.0 assignments are remembered when you quit.
 
-<sub>v0.8.0 · made by Claude AI</sub>
+<sub>v1.0.0 · made by Claude AI</sub>

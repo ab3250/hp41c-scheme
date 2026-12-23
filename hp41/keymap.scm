@@ -1,5 +1,5 @@
 ;;;; hp41/keymap.scm -- the buttons, and what the PC keyboard does
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 ;;;
 ;;; Nothing here but data and a lookup, so it can be tested without a
 ;;; window.  Change these tables to rearrange the calculator.
@@ -9,7 +9,7 @@
   (export button-rows
           button-label button-key button-width button-style
           button-text button-letter
-          keyname->key keyname->letter keyname->char)
+          keyname->key keyname->letter code->char)
 
   (import (scheme base)
           (scheme char))
@@ -115,27 +115,6 @@
         ("w" . prgm)           ("space" . r/s)
         ("Page_Down" . sst)    ("Page_Up" . bst)))
 
-    ;; Characters whose GTK name is a word.
-    (define character-names
-      '(("space" . #\space)     ("period" . #\.)    ("comma" . #\,)
-        ("plus" . #\+)          ("minus" . #\-)     ("asterisk" . #\*)
-        ("slash" . #\/)         ("equal" . #\=)     ("question" . #\?)
-        ("colon" . #\:)         ("less" . #\<)      ("greater" . #\>)
-        ("percent" . #\%)       ("asciicircum" . #\^)
-        ("KP_Add" . #\+)        ("KP_Subtract" . #\-)
-        ("KP_Multiply" . #\*)   ("KP_Divide" . #\/)
-        ("KP_Decimal" . #\.)))
-
-    ;; The character a PC key types in ALPHA mode, or #f.  Letters are
-    ;; capitals, as on the calculator.
-    (define (keyname->char name)
-      (cond ((assoc name character-names) => cdr)
-            ((digit-name->key name))
-            ((and (= (string-length name) 1)
-                  (char<=? #\a (char-downcase (string-ref name 0)) #\z))
-             (char-upcase (string-ref name 0)))
-            (else #f)))
-
     ;; "7" or "KP_7" -> #\7
     (define (digit-name->key name)
       (let* ((size (string-length name))
@@ -151,4 +130,13 @@
       (or (digit-name->key name)
           (let ((found (or (assoc name key-names)
                            (assoc (string-downcase name) key-names))))
-            (and found (cdr found)))))))
+            (and found (cdr found)))))
+
+    ;; The character to type in ALPHA mode for a key's character code, or
+    ;; #f.  Letters become capitals, as on the calculator.  A quote would
+    ;; look like the end of the text in a program file.
+    (define (code->char code)
+      (let ((char (and (<= 32 code 126) (integer->char code))))
+        (and char
+             (not (char=? char #\"))
+             (char-upcase char))))))

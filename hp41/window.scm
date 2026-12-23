@@ -1,5 +1,5 @@
 ;;;; hp41/window.scm -- the GTK 4 window
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 ;;;
 ;;; The window owns one variable, `calc`.  A click or a key press
 ;;; replaces it with the next calculator and redraws the display.
@@ -13,11 +13,14 @@
           (scheme char)
           (gtk4)
           (scheme file)
+          (scheme write)
           (only (chicken process-context) current-directory)
+          (only (chicken file posix) file-modification-time)
           (hp41 machine)
           (hp41 words)
           (hp41 calc)
           (hp41 loader)
+          (hp41 store)
           (hp41 keymap))
 
   (begin
@@ -73,6 +76,8 @@
         border: 1px solid #6a6058; border-radius: 0; box-shadow: none;
       }
       .hint { color: #b9bfa6; font-size: 13px; }
+      window.calculator switch         { background: #57504a; }
+      window.calculator switch:checked { background: #d9a441; }
 
       /* The shifted function, printed above each key. */
       .legend {
@@ -156,14 +161,11 @@
         (set-property! label 'max-width-chars 1)
         label))
 
-    ;; If there is a file my-style.css in this folder, it is added at the
-    ;; end, where it wins over the same rule above.  Git ignores that
-    ;; file, so your changes are safe when you pull.
-    (define (whole-style-sheet)
-      (if (file-exists? "my-style.css")
-          (string-append style-sheet
-                         (call-with-input-file "my-style.css" read-all))
-          style-sheet))
+    (define (count-lines text)
+      (let loop ((chars (string->list text)) (lines 1))
+        (cond ((null? chars) lines)
+              ((char=? (car chars) #\newline) (loop (cdr chars) (+ lines 1)))
+              (else (loop (cdr chars) lines)))))
 
     (define (read-all port)
       (let loop ((text ""))
@@ -187,13 +189,49 @@
 
     ;;; --- The window --------------------------------------------------
 
-    ;; files: names of function files to load before starting
-    (define (run-window files)
-      (gtk-run "io.github.ab3250.hp41c-scheme"
-               (lambda (app) (open-window app files))))
+    ;; arguments: what came after the program's name on the command line
+    (define (run-window arguments)
+      (guard (e ((error-object? e)
+                 (complain (error->string e))
+                 (complain usage)))
+        (let ((options (parse-arguments arguments)))
+          (if options
+              (run-with (open-store (car options)) (cdr options))
+              (complain usage)))))
 
-    (define (open-window app files)
-      (define calc new-calc)            ; the calculator right now
+    (define (complain text)
+      (write-string text (current-error-port))
+      (newline (current-error-port)))
+
+    ;; GTK runs one copy for each name.  Starting a second one brings the
+    ;; first to the front, so two windows never save over each other.
+    ;; Another folder is another calculator, so it gets another name.
+    (define (run-with store files)
+      (let ((present #f))
+        (gtk-run (application-name (store-folder store))
+                 (lambda (app)
+                   (if present
+                       (present)
+                       (set! present (open-window app store files)))))))
+
+    (define (application-name folder)
+      (let ((name "io.github.ab3250.hp41c-scheme"))
+        (if (string=? folder (default-folder))
+            name
+            (string-append name ".folder" (number->string (hash folder))))))
+
+    ;; A number that stands for a text.
+    (define (hash text)
+      (let loop ((chars (string->list text)) (sum 7))
+        (if (null? chars)
+            sum
+            (loop (cdr chars)
+                  (modulo (+ (* sum 31) (char->integer (car chars)))
+                          1000000007)))))
+
+    ;; Returns a procedure that brings the window to the front.
+    (define (open-window app store files)
+      (define calc (store-calc store))  ; the calculator right now
       (define shifted? #f)              ; was SHIFT the last key?
 
       (define window (gtk-application-window-new app))
@@ -209,8 +247,10 @@
       (define loaded-names #f)          ; the functions in the menu
       (define keypad '())               ; (button widget labels own legend)
       (define shown-state #f)           ; how the keypad looks now
-      (define news "")                  ; the last thing we loaded or saved
+      (define news (or (store-news store) "")) ; what to tell you
       (define waiting? #f)              ; is a timer set for a program?
+      (define style (gtk-style-sheet-new))
+      (define style-date #f)            ; when my-style.css was changed
       (define screen (gtk-box-new 'vertical 1))
 
       ;;; Showing
@@ -254,6 +294,7 @@
       ;; SHIFT belongs to the keypad, not to the calculator: it only
       ;; chooses which key the next button sends.
       (define (press key)
+        (set! news "")
         (cond ((eq? key 'shift) (set-shift! (not shifted?)))
               ((eq? key 'catalog)
                (set-shift! #f)
@@ -287,11 +328,9 @@
                                   (now (calc-tick calc 2000))))
                            #f))))      ; don't repeat the timer
 
-      ;; Ring the bell of the terminal we were started from, and flash
-      ;; the display in case there isn't one.
+      ;; Beep, and flash the display in case the sound is off.
       (define (beep)
-        (write-string "\a" (current-error-port))
-        (flush-output-port (current-error-port))
+        (gdk-beep)
         (gtk-widget-add-css-class screen "flash")
         (g-timeout-add 150
                        (lambda ()
@@ -422,18 +461,46 @@
       ;; Returning #t tells GTK that we have dealt with the key.
       (define (key-pressed controller keyval keycode state)
         (let ((name (or (gdk-keyval-name keyval) "")))
-          (if (or (get-property menu 'visible)  ; the menu wants its keys
-                  (shortcut? state))
-              #f
-              (let ((key (pc-key name)))
-                (cond (key (press key) #t)
-                      ((and (string=? name "f") (eq? (keypad-mode) 'normal))
-                       (gtk-popover-popup menu)
-                       #t)
-                      (else #f))))))
+          (cond ((get-property menu 'visible) #f)  ; the menu wants its keys
+                ((shortcut? state) (shortcut name))
+                ((pc-key name (code->char (gdk-keyval-to-unicode keyval)))
+                 => (lambda (key) (press key) #t))
+                ((and (string=? name "f") (eq? (keypad-mode) 'normal))
+                 (gtk-popover-popup menu)
+                 #t)
+                (else #f))))
+
+      ;; Ctrl+C copies X and Ctrl+V pastes a number.
+      (define (shortcut name)
+        (cond ((member name '("c" "C")) (copy) #t)
+              ((member name '("v" "V")) (paste) #t)
+              ((member name '("q" "Q")) (gtk-window-close window) #t)
+              (else #f)))
+
+      ;; Every digit of X, without commas, so that other programs can
+      ;; read it.
+      (define (copy)
+        (let ((x (hp->text (machine-ref (calc-machine calc) 'x))))
+          (gtk-clipboard-set-text window x)
+          (tell (string-append "Copied " x))))
+
+      (define (paste)
+        (gtk-clipboard-get-text
+         window
+         (lambda (text)
+           (let ((number (and text (pasted-number text))))
+             (cond (number
+                    (set! news "")
+                    (now (calc-enter-number calc number)))
+                   (else
+                    (tell "There is no number to paste")))))))
+
+      (define (tell text)
+        (set! news text)
+        (show-calc))
 
       ;; What a key on the PC keyboard means just now, or #f.
-      (define (pc-key name)
+      (define (pc-key name char)
         (define (is? . names) (member name names))
         (case (keypad-mode)
           ((running) (and (is? "space" "Escape") 'r/s))
@@ -441,14 +508,14 @@
            (cond ((is? "Return" "KP_Enter" "Escape") 'alpha)
                  ((is? "BackSpace") 'back)
                  ((is? "Delete") 'clx)
-                 (else (keyname->char name))))
+                 (else char)))
           ((name)
            (cond ((is? "Return" "KP_Enter") 'alpha)
                  ((is? "BackSpace" "Escape") 'back)
                  ((and (calc-wants-label? calc) (keyname->key name))
                   => (lambda (key)
-                       (if (char? key) key (spell name))))
-                 (else (spell name))))
+                       (if (char? key) key (spell char))))
+                 (else (spell char))))
           (else
            (or (and (is? "Escape") (calc-waiting?) 'back)
                ;; In "STO __", x means the X register.
@@ -456,10 +523,9 @@
                (keyname->key name)))))
 
       ;; Start on a name with its first letter, without ALPHA.
-      (define (spell name)
-        (let ((letter (keyname->char name)))
-          (when letter (press 'alpha))
-          letter))
+      (define (spell char)
+        (when char (press 'alpha))
+        char)
 
       (define (calc-waiting?)
         (or (calc-asking? calc) (calc-wants-key? calc)))
@@ -475,6 +541,13 @@
         (show-menu)
         (show-calc))
 
+      ;; The dialogs open where you were last time.
+      (define (last-folder)
+        (let ((folder (setting store 'last-folder)))
+          (if (and (string? folder) (file-exists? folder))
+              folder
+              (current-directory))))
+
       (define (load-file file)
         (report-on file "Loaded "
                    (lambda () (set! calc (load-functions calc file)))))
@@ -485,19 +558,28 @@
       (define file-filters
         '(("Function files" "txt" "scm") ("All files" "*")))
 
+      ;; What to do with the file you chose in a dialog.  The next dialog
+      ;; opens in the same folder.
+      (define (with-chosen action)
+        (lambda (file)
+          (when file
+            (guard (e ((error-object? e) #f))   ; not worth a message
+              (set-setting! store 'last-folder (folder-of file)))
+            (action file))))
+
       (define (choose-load)
         (gtk-file-open window
-                       (lambda (file) (when file (load-file file)))
+                       (with-chosen load-file)
                        title: "Load functions"
-                       initial-folder: (current-directory)
+                       initial-folder: (last-folder)
                        filters: file-filters))
 
       (define (choose-save)
         (gtk-file-save window
-                       (lambda (file) (when file (save-file file)))
+                       (with-chosen save-file)
                        title: "Save programs"
                        initial-name: "my-programs.txt"
-                       initial-folder: (current-directory)))
+                       initial-folder: (last-folder)))
 
       ;; A button for each function of yours.  Make them all again when
       ;; the list has changed.
@@ -585,7 +667,8 @@
                            hint
                            loaded-scroll
                            (menu-command "Load functions…" choose-load)
-                           (menu-command "Save programs…" choose-save))
+                           (menu-command "Save programs…" choose-save)
+                           (menu-command "Settings…" open-settings))
           (show-menu)
           (gtk-popover-set-child menu box)
           (gtk-popover-set-has-arrow menu #f)
@@ -601,7 +684,7 @@
       (define (build-window)
         (let ((box  (gtk-box-new 'vertical 10))
               (keys (gtk-event-controller-key-new)))
-          (gtk-load-css (whole-style-sheet))
+          (load-style)
           (gtk-widget-add-css-class window "calculator")
           (gtk-window-set-title window "HP-41C style calculator")
           (gtk-window-set-resizable window #f)
@@ -618,7 +701,102 @@
           (g-signal-connect keys "key-pressed" key-pressed)
           (gtk-widget-add-controller window keys)))
 
+      ;;; Remembering
+
+      ;; Save every few seconds if something changed, and when the window
+      ;; closes.  So even a power cut costs you very little.
+      (define (save-now)
+        (let ((problem (store-save! store calc)))
+          (when problem (tell problem))))
+
+      ;;; Colors
+
+      ;; Your own style sheet: in the calculator's folder, or in the
+      ;; folder you started from.
+      (define (own-style-file)
+        (let ((kept (store-file store "my-style.css")))
+          (cond ((file-exists? kept) kept)
+                ((file-exists? "my-style.css") "my-style.css")
+                (else #f))))
+
+      ;; It goes after ours, where it wins over the same rule above.
+      (define (load-style)
+        (let* ((file (own-style-file))
+               (own  (if file (call-with-input-file file read-all) ""))
+               (problem (gtk-style-sheet-load!
+                         style (string-append style-sheet "\n" own))))
+          (set! style-date (and file (file-modification-time file)))
+          (when problem
+            (set! news (string-append
+                        "my-style.css, line "
+                        (number->string (- (car problem)
+                                           (count-lines style-sheet)))
+                        ": " (cdr problem))))))
+
+      ;; Did you save a change to it?  Then use it at once.
+      (define (watch-style)
+        (let ((file (own-style-file)))
+          (unless (eqv? style-date (and file (file-modification-time file)))
+            (set! news "Colors changed")
+            (load-style)
+            (show-calc))))
+
+      ;;; Settings
+
+      (define (open-settings)
+        (let ((dialog (gtk-window-new))
+              (box    (gtk-box-new 'vertical 12)))
+          (gtk-widget-add-css-class dialog "calculator")
+          (gtk-window-set-title dialog "Settings")
+          (gtk-window-set-transient-for dialog window)
+          (gtk-window-set-modal dialog #t)
+          (gtk-window-set-resizable dialog #f)
+          (gtk-widget-set-margins box 18)
+          (gtk-box-append*
+           box
+           (make-switch "Remember everything when I quit" 'remember)
+           (make-switch "Load the functions folder at start" 'functions)
+           (make-note "Everything is kept in" #f)
+           (make-note (store-folder store) #t)
+           (make-button "Close" "load"
+                        (lambda () (gtk-window-destroy dialog))))
+          (gtk-window-set-child dialog box)
+          (gtk-window-present dialog)))
+
+      (define (make-switch text name)
+        (let ((row    (gtk-box-new 'horizontal 24))
+              (label  (gtk-label-new text))
+              (switch (gtk-switch-new)))
+          (gtk-widget-add-css-class label "hint")
+          (gtk-widget-set-hexpand label #t)
+          (gtk-widget-set-halign label 'start)
+          (gtk-switch-set-active switch (setting store name))
+          (g-signal-connect
+           switch "notify::active"
+           (lambda (switch what)
+             (guard (e ((error-object? e) (tell (error->string e))))
+               (set-setting! store name (gtk-switch-get-active switch)))))
+          (gtk-box-append* row label switch)
+          row))
+
+      ;; copy?: can you select the text with the mouse?
+      (define (make-note text copy?)
+        (let ((label (gtk-label-new text)))
+          (gtk-widget-add-css-class label "hint")
+          (gtk-widget-set-halign label 'start)
+          (set-property! label 'selectable copy?)
+          label))
+
       (build-window)
       (for-each load-file files)
+      (show-keypad)
+      (show-menu)
       (show-calc)
-      (gtk-window-present window))))
+      (gtk-window-present window)
+      (g-signal-connect window "close-request"
+                        (lambda (window)
+                          (save-now)
+                          #f))          ; yes, do close
+      (g-timeout-add 3000 (lambda () (save-now) #t))
+      (g-timeout-add 1000 (lambda () (watch-style) #t))
+      (lambda () (gtk-window-present window)))))

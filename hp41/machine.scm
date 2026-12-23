@@ -1,5 +1,5 @@
 ;;;; hp41/machine.scm -- everything the calculator remembers
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 ;;;
 ;;; The stack, 100 storage registers, 56 flags and the display format.
 ;;; Every function on the calculator takes one machine and returns the
@@ -10,6 +10,7 @@
   (export new-machine machine?
           machine-stack with-stack on-stack
           machine-ref machine-store clear-registers
+          register-count flag-count
           machine-flag? set-flag
           machine-style machine-digits with-format
           machine-notice with-notice
@@ -39,6 +40,9 @@
 
     (define zero (exact->hp 0))
 
+    (define register-count 100)
+    (define flag-count 56)
+
     ;; A copy of a vector with one place changed.
     (define (vector-with v index value)
       (let ((new (vector-copy v)))
@@ -49,8 +53,10 @@
     ;; gives 1,234.5000.
     (define new-machine
       (make-machine empty-stack
-                    (make-vector 100 zero)
-                    (vector-with (vector-with (make-vector 56 #f) 28 #t) 29 #t)
+                    (make-vector register-count zero)
+                    (vector-with (vector-with (make-vector flag-count #f)
+                                              28 #t)
+                                 29 #t)
                     'fix 4 #f "" #f))
 
     ;;; --- Changing one part -------------------------------------------
@@ -115,7 +121,7 @@
                                          place number))))
 
     (define (clear-registers m)
-      (with-registers m (make-vector 100 zero)))
+      (with-registers m (make-vector register-count zero)))
 
     ;;; --- Flags -------------------------------------------------------
 

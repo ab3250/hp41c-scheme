@@ -1,16 +1,18 @@
 ;;;; hp41/words.scm -- splitting text into words
-;;;; hp41c-scheme v0.9.0 -- made by Claude AI
+;;;; hp41c-scheme v1.0.0 -- made by Claude AI
 ;;;
 ;;; Shared by the terminal and the function files.
 
 (define-library (hp41 words)
 
-  (export split-words quoted-text number-word? word->name error->string)
+  (export hp->text pasted-number
+          split-words quoted-text number-word? word->name error->string)
 
   (import (scheme base)
           (scheme char)
           (scheme write)
-          (hp41 number))
+          (hp41 number)
+          (hp41 display))
 
   (begin
 
@@ -47,6 +49,26 @@
     (define (number-word? word)
       (guard (e ((hp-error? e) #t))
         (and (string->hp word) #t)))
+
+    ;; A number for another program: every digit and no commas.  Other
+    ;; programs write 1.5e-20 without a space.
+    (define (hp->text x)
+      (string-append-map (lambda (c) (if (char=? c #\space) "" (string c)))
+                         (hp->display x 'all 0)))
+
+    ;; Find the number in text copied from somewhere: " $1,234.50 " is
+    ;; 1234.50.  Returns #f if it is anything else.
+    (define (pasted-number text)
+      (let ((plain (string-append-map
+                    (lambda (c)
+                      (if (or (char-whitespace? c) (memv c '(#\, #\$)))
+                          ""
+                          (string c)))
+                    text)))
+        (and (number-word? plain) plain)))
+
+    (define (string-append-map f text)
+      (apply string-append (map f (string->list text))))
 
     ;; "Cube" -> cube
     (define (word->name word)

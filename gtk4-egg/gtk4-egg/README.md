@@ -1,6 +1,6 @@
 # gtk4 — GTK 4 bindings for CHICKEN Scheme 5
 
-Version 1.2
+Version 1.3
 
 ## Requirements
 
@@ -46,6 +46,10 @@ if it declares foreign functions of its own.
 - Errors inside callbacks are printed and never unwind through GTK.
 
 ## Changes
+
+**1.3**: `gdk-beep`, `gdk-keyval-to-unicode`, `gtk-clipboard-set-text`,
+`gtk-clipboard-get-text`, and style sheets that can be replaced while the program
+runs: `gtk-style-sheet-new` and `gtk-style-sheet-load!`.
 
 **1.2**: File dialogs (`gtk-file-open`, `gtk-file-save`, `gtk-folder-select`)
 take an `initial-folder:` option, the folder the dialog opens in. Anything

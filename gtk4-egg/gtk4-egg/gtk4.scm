@@ -1,6 +1,9 @@
 ;;;; gtk4.scm - GTK 4 bindings for CHICKEN Scheme 5
-;;;; Version 1.2
+;;;; Version 1.3
 ;;;;
+;;;; 1.3  Added gdk-beep, gdk-keyval-to-unicode, clipboard text, and style
+;;;;      sheets that can be replaced and report their errors.  Nothing
+;;;;      removed.
 ;;;; 1.2  File dialogs take an initial-folder: option.
 ;;;; 1.1  Added popovers, widget parenting, root focus, gesture button,
 ;;;;      controller propagation phase, base keyval of a key press, widget
@@ -344,6 +347,47 @@ static char *cg4_file_dialog_finish(void *d, void *res, int mode) {
   g_object_unref(f);
   return path;
 }
+
+/* ---- additions in 1.3 ---- */
+static void cg4_beep(void) {
+  GdkDisplay *d = gdk_display_get_default();
+  if (d) gdk_display_beep(d);
+}
+static void cg4_clipboard_set_text(void *w, const char *text) {
+  gdk_clipboard_set_text(gtk_widget_get_clipboard(GTK_WIDGET(w)), text);
+}
+static void cg4_clipboard_read_text(void *w, int id) {
+  gdk_clipboard_read_text_async(gtk_widget_get_clipboard(GTK_WIDGET(w)), NULL,
+                                cg4_async_cb, GINT_TO_POINTER(id));
+}
+static char *cg4_clipboard_read_finish(void *clipboard, void *res) {
+  return gdk_clipboard_read_text_finish(GDK_CLIPBOARD(clipboard),
+                                        G_ASYNC_RESULT(res), NULL);
+}
+
+/* The first error of the load in progress, or line 0 if there is none. */
+static int cg4_css_line = 0;
+static char *cg4_css_message = NULL;
+static void cg4_css_error(GtkCssProvider *p, GtkCssSection *section,
+                          GError *error, gpointer data) {
+  if (cg4_css_line) return;
+  cg4_css_line = 1 + (int) gtk_css_section_get_start_location(section)->lines;
+  g_free(cg4_css_message);
+  cg4_css_message = g_strdup(error->message);
+}
+static void *cg4_style_sheet_new(void) {
+  GtkCssProvider *p = gtk_css_provider_new();
+  g_signal_connect(p, "parsing-error", G_CALLBACK(cg4_css_error), NULL);
+  gtk_style_context_add_provider_for_display(gdk_display_get_default(),
+      GTK_STYLE_PROVIDER(p), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+  return p;                              /* the caller keeps this reference */
+}
+static int cg4_style_sheet_load(void *p, const char *css) {
+  cg4_css_line = 0;
+  gtk_css_provider_load_from_string(GTK_CSS_PROVIDER(p), css);
+  return cg4_css_line;
+}
+static const char *cg4_style_sheet_message(void) { return cg4_css_message; }
 
 /* ---- additions in 1.2 ---- */
 static void cg4_file_dialog_set_initial_folder_path(void *d, const char *path) {
@@ -1399,5 +1443,42 @@ static char *cg4_value_file_path(void *v0) {
                         #t))
     (gtk-widget-add-controller widget t)
     t))
+;;; ------------------------------------------------------------------
+;;; Additions in 1.3
+
+;; The desktop's own beep.  Silent if the desktop has beeps turned off.
+(define gdk-beep (foreign-safe-lambda void "cg4_beep"))
+
+;; The character code a key types, or 0 for a key such as Shift.
+(define gdk-keyval-to-unicode
+  (foreign-lambda unsigned-int32 "gdk_keyval_to_unicode" unsigned-int))
+
+;; Copy text.  WIDGET says which display's clipboard to use.
+(define gtk-clipboard-set-text
+  (foreign-safe-lambda void "cg4_clipboard_set_text" c-pointer c-string))
+
+;; Paste: PROC receives the text, or #f if there is none.  It is called
+;; later, because the text may have to come from another program.
+(define %clipboard-read (foreign-safe-lambda void "cg4_clipboard_read_text" c-pointer int))
+(define %clipboard-read-finish
+  (foreign-safe-lambda c-string* "cg4_clipboard_read_finish" c-pointer c-pointer))
+(define (gtk-clipboard-get-text widget proc)
+  (%clipboard-read
+   widget
+   (%register (lambda (clipboard res)
+                (proc (%clipboard-read-finish clipboard res))))))
+
+;; A style sheet whose rules can be replaced while the program runs:
+;;   (define sheet (gtk-style-sheet-new))      ; after the display is open
+;;   (gtk-style-sheet-load! sheet "label { color: red; }")
+;; Loading returns #f, or the first error as a pair: (line . message).
+;; The rules without errors are used in any case.
+(define gtk-style-sheet-new (foreign-safe-lambda c-pointer "cg4_style_sheet_new"))
+(define %style-sheet-load (foreign-safe-lambda int "cg4_style_sheet_load" c-pointer c-string))
+(define %style-sheet-message (foreign-lambda c-string "cg4_style_sheet_message"))
+(define (gtk-style-sheet-load! sheet css)
+  (let ((line (%style-sheet-load sheet css)))
+    (and (> line 0)
+         (cons line (%style-sheet-message)))))
 
 ) ; end module
