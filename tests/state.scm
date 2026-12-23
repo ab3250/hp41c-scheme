@@ -1,5 +1,5 @@
 ;;;; tests/state.scm -- remembering everything
-;;;; hp41c-scheme v1.1.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 
 (import (scheme base)
         (scheme file)
@@ -7,6 +7,8 @@
         (test)
         (only (chicken file)
               create-directory delete-directory directory-exists?)
+        (only (chicken process-context)
+              set-environment-variable! unset-environment-variable!)
         (hp41 machine)
         (hp41 words)
         (hp41 calc)
@@ -144,10 +146,16 @@
         (calc-display (store-calc (start)))))
 
 (test-group "command line"
+  (unset-environment-variable! "HP41C_DIR")
   (test (list (default-folder)) (parse-arguments '()))
   (test '("/x" "a.txt" "b.scm")
         (parse-arguments '("a.txt" "--dir" "/x" "b.scm")))
   (test '("/x") (parse-arguments '("--dir=/x")))
+  (set-environment-variable! "HP41C_DIR" "/from/env")
+  (test "HP41C_DIR" '("/from/env") (parse-arguments '()))
+  (test "--dir wins" '("/x") (parse-arguments '("--dir" "/x")))
+  (set-environment-variable! "HP41C_DIR" "")
+  (test "empty means not set" (list (default-folder)) (parse-arguments '()))
   (test #f (parse-arguments '("--help")))
   (test-error (parse-arguments '("--dir")))
   (test-error (parse-arguments '("--frobnicate"))))

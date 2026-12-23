@@ -1,5 +1,5 @@
 ;;;; hp41/program.scm -- programs as data
-;;;; hp41c-scheme v1.1.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 ;;;
 ;;; A program is a vector of steps.  Because it is data, we can show it,
 ;;; edit it, save it and run it one step at a time.  This library does

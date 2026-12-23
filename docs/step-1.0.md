@@ -41,6 +41,14 @@ make window DIR=/media/stick/calc
 csi -R r7rs -s window.scm --dir /media/stick/calc     # the same thing
 ```
 
+An environment variable does the same, for every way of starting the calculator:
+
+```sh
+export HP41C_DIR=$HOME/calc       # in ~/.bashrc, to make it permanent
+```
+
+If you use both, `--dir` wins.
+
 ## What is remembered
 
 - The window saves every few seconds and when you close it. The terminal saves after every line.
@@ -100,4 +108,4 @@ If `state` can't be read anyway, it is renamed to `state.bad` and you start fres
 3. What would go wrong if two windows used the same folder at once? See how `run-with` in
    `hp41/window.scm` prevents that. Does anything prevent it for the terminal?
 
-<sub>v1.0.0 · made by Claude AI</sub>
+<sub>v1.2.0 · made by Claude AI</sub>

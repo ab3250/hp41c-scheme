@@ -8,3 +8,5 @@ packaging/AppDir/
 packaging/hp41c
 packaging/build.log
 *.AppImage
+build/
+/hp41c

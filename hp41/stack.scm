@@ -1,5 +1,5 @@
 ;;;; hp41/stack.scm -- the four-level RPN stack
-;;;; hp41c-scheme v1.1.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 ;;;
 ;;;     T   top
 ;;;     Z

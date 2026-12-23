@@ -1,5 +1,5 @@
 ;;;; hp41/terminal.scm -- use the calculator from a terminal
-;;;; hp41c-scheme v1.1.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 ;;;
 ;;; You type words separated by spaces, such as "3 4 +".  Each word is
 ;;; a key or a whole number.
@@ -194,7 +194,7 @@
               (say usage)))))
 
     (define (use-store store files)
-      (say "HP-41C style calculator, v1.1.0.  Type help or quit.")
+      (say "HP-41C style calculator, v1.2.0.  Type help or quit.")
       (when (store-news store) (say (store-news store)))
       (watch-for-ctrl-c)
       (let loop ((c (load-files (store-calc store) files)))

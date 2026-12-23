@@ -1,5 +1,5 @@
 ;;;; hp41/display.scm -- numbers as people like to read them
-;;;; hp41c-scheme v1.1.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 ;;;
 ;;; The display never changes a number.  It only decides how many of
 ;;; its ten digits to show.

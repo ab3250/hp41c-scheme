@@ -1,6 +1,6 @@
 #!/bin/sh
 # packaging/make-appimage.sh -- packs the calculator into one file
-# hp41c-scheme v1.1.0 -- made by Claude AI
+# hp41c-scheme v1.2.0 -- made by Claude AI
 #
 # Run it with:  make executable
 #
@@ -10,7 +10,7 @@
 set -e
 cd "$(dirname "$0")/.."
 
-VERSION=1.1.0
+VERSION=1.2.0
 ARCH=$(uname -m)
 OUT="hp41c-$VERSION-$ARCH.AppImage"
 TOOLS="$PWD/packaging/tools"

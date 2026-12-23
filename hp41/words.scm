@@ -1,5 +1,5 @@
 ;;;; hp41/words.scm -- splitting text into words
-;;;; hp41c-scheme v1.1.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 ;;;
 ;;; Shared by the terminal and the function files.
 

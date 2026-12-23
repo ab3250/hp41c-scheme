@@ -1,5 +1,5 @@
 ;;;; tests/keymap.scm -- tests for (hp41 keymap)
-;;;; hp41c-scheme v1.1.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 
 (import (scheme base)
         (test)

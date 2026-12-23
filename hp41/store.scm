@@ -1,5 +1,5 @@
 ;;;; hp41/store.scm -- the folder where everything is kept
-;;;; hp41c-scheme v1.1.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 ;;;
 ;;;     ~/.config/hp41c-scheme/
 ;;;       functions/      your .txt and .scm files, loaded at every start
@@ -7,7 +7,8 @@
 ;;;       settings
 ;;;       my-style.css    your colors, if you make one
 ;;;
-;;; --dir FOLDER on the command line uses another folder instead.
+;;; To use another folder, say --dir FOLDER on the command line, or put
+;;; it in the environment variable HP41C_DIR.  --dir wins.
 
 (define-library (hp41 store)
 
@@ -38,16 +39,19 @@
     (define usage
       "Usage: [--dir FOLDER] [FILE ...]
   --dir FOLDER   keep everything in FOLDER, not ~/.config/hp41c-scheme
-  --terminal     no window, use the terminal (only in the AppImage)
+  --terminal     no window, use the terminal (hp41c and the AppImage)
   --help         show this
-  FILE           also load this function file, .txt or .scm")
+  FILE           also load this function file, .txt or .scm
+The environment variable HP41C_DIR also sets the folder.  --dir wins.")
 
     ;; Returns a list: the folder, then the files to load.  Returns #f
     ;; if somebody asked for help.
     (define (parse-arguments arguments)
       (let loop ((arguments arguments) (folder #f) (files '()))
         (if (null? arguments)
-            (cons (if folder (whole-path folder) (default-folder))
+            (cons (whole-path (or folder
+                                  (environment "HP41C_DIR")
+                                  (default-folder)))
                   (reverse files))
             (let ((this (car arguments))
                   (rest (cdr arguments)))
@@ -75,13 +79,15 @@
     ;; Linux programs keep such things in ~/.config, or wherever
     ;; XDG_CONFIG_HOME says.
     (define (default-folder)
-      (let ((config (get-environment-variable "XDG_CONFIG_HOME")))
-        (string-append
-         (if (and config (not (string=? config "")))
-             config
-             (string-append (or (get-environment-variable "HOME") ".")
-                            "/.config"))
-         "/hp41c-scheme")))
+      (string-append (or (environment "XDG_CONFIG_HOME")
+                         (string-append (or (environment "HOME") ".")
+                                        "/.config"))
+                     "/hp41c-scheme"))
+
+    ;; An environment variable, or #f if it is missing or empty.
+    (define (environment name)
+      (let ((value (get-environment-variable name)))
+        (and value (not (string=? value "")) value)))
 
     ;;; --- The store ---------------------------------------------------
 

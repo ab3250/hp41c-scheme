@@ -1,5 +1,5 @@
-;;;; hp41c.scm -- the program inside the AppImage
-;;;; hp41c-scheme v1.1.0 -- made by Claude AI
+;;;; hp41c.scm -- the finished program (make program, make executable)
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 ;;;
 ;;; Starts the window, or with --terminal the terminal version.
 
