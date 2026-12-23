@@ -1,5 +1,5 @@
 ;;;; tests/user.scm -- ALPHA, XEQ, ASN and USER mode
-;;;; hp41c-scheme v0.8.0 -- made by Claude AI
+;;;; hp41c-scheme v0.9.0 -- made by Claude AI
 
 (import (scheme base)
         (test)
@@ -35,7 +35,8 @@
   (test "back out of ALPHA" "XEQ __" (keys 'xeq 'alpha 'back))
   (test "back cancels" "2.0000" (keys #\2 'xeq 'back))
   (test "empty name cancels" "2.0000" (keys #\2 'xeq 'alpha 'alpha))
-  (test "other keys wait" "XEQ __" (keys 'xeq #\5 'sin 'user)))
+  (test "other keys wait" "XEQ __" (keys 'xeq 'sin 'user))
+  (test "digits are for labels" "XEQ 0_" (keys 'xeq #\0)))
 
 (define assigned (press start 'asn 'alpha "CUBE" 'alpha 'ln))
 

@@ -1,5 +1,5 @@
 # examples/functions.txt -- functions written as key presses
-# hp41c-scheme v0.8.0 -- made by Claude AI
+# hp41c-scheme v0.9.0 -- made by Claude AI
 #
 # Load with:  load examples/functions.txt
 

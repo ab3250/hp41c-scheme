@@ -1,5 +1,5 @@
 ;;;; hp41/functions.scm -- the built-in functions
-;;;; hp41c-scheme v0.8.0 -- made by Claude AI
+;;;; hp41c-scheme v0.9.0 -- made by Claude AI
 ;;;
 ;;; Three dispatch tables: functions that only use the stack, functions
 ;;; that use the rest of the machine, and functions that ask for a
@@ -8,7 +8,9 @@
 (define-library (hp41 functions)
 
   (export builtin-function builtin-names
-          find-asking asking-width asking-stack? run-asking
+          find-question
+          find-asking asking-width asking-stack? asking-question?
+          run-asking
           argument-word->place
           combine-names)
 
@@ -48,6 +50,10 @@
             (cons '1/x   (one-number hp-inverse))
             (cons 'x^2   (one-number hp-square))
             (cons 'sqrt  (one-number hp-sqrt))
+            (cons 'int   (one-number hp-int))
+            (cons 'frc   (one-number hp-frc))
+            (cons 'abs   (one-number hp-abs))
+            (cons 'mod   (two-number hp-mod))
             (cons 'ln    (one-number hp-ln))
             (cons 'e^x   (one-number hp-exp))
             (cons 'log   (one-number hp-log))
@@ -137,6 +143,7 @@
             (cons 'mean (statistic mean))
             (cons 'sdev (statistic deviation))
             (cons 'all  (lambda (m) (with-format m 'all 0)))
+            (cons 'beep (lambda (m) (with-beep m #t)))
             (cons 'cla  (lambda (m) (with-alpha m "")))
             (cons 'aview (lambda (m) (with-notice m (machine-alpha m))))))
 
@@ -150,18 +157,76 @@
       (let ((found (assq name functions)))
         (and found (cdr found))))
 
+    ;;; --- Questions ---------------------------------------------------
+
+    ;; A question returns a pair: the answer and the next machine.  From
+    ;; the keyboard you see YES or NO.  In a program, NO skips a step.
+
+    (define (compare test)
+      (lambda (m)
+        (let ((s (machine-stack m)))
+          (cons (test (hp->exact (stack-x s)) (hp->exact (stack-y s)))
+                m))))
+
+    (define (compare-zero test)
+      (lambda (m)
+        (cons (test (hp->exact (stack-x (machine-stack m))) 0)
+              m)))
+
+    (define (different? a b) (not (= a b)))
+
+    (define questions
+      (list (cons 'x=y?  (compare =))
+            (cons 'x!=y? (compare different?))
+            (cons 'x<y?  (compare <))
+            (cons 'x<=y? (compare <=))
+            (cons 'x>y?  (compare >))
+            (cons 'x=0?  (compare-zero =))
+            (cons 'x!=0? (compare-zero different?))
+            (cons 'x<0?  (compare-zero <))
+            (cons 'x<=0? (compare-zero <=))
+            (cons 'x>0?  (compare-zero >))))
+
+    (define (find-question name)
+      (let ((found (assq name questions)))
+        (and found (cdr found))))
+
+    ;; ISG and DSE count in a register that holds iiiii.fffcc: the
+    ;; counter, where to stop, and the step.  1.01002 counts 1 3 5 7 9.
+    ;; No step means 1.
+    (define (count-with next-count go-on?)
+      (lambda (m place)
+        (let* ((value   (hp->exact (machine-ref m place)))
+               (counter (truncate value))
+               (rest    (abs (- value counter)))
+               (stop    (floor (* rest 1000)))
+               (step    (modulo (floor (* rest 100000)) 100))
+               (new     (next-count counter (if (zero? step) 1 step))))
+          (cons (go-on? new stop)
+                (machine-store m place
+                               (exact->hp (if (negative? new)
+                                              (- new rest)
+                                              (+ new rest))))))))
+
     ;;; --- Functions that ask for a number -----------------------------
 
     ;; width:  how many digits to wait for
     ;; stack?: may the answer be a stack letter instead, as in STO Y?
     ;; run:    a procedure from machine and place to machine
+    ;; question?: then run returns a pair instead, like other questions
     (define-record-type asking
-      (make-asking name width stack? run)
+      (make-full-asking name width stack? question? run)
       asking?
       (name   asking-name)
       (width  asking-width)
       (stack? asking-stack?)
+      (question? asking-question?)
       (run    asking-run))
+
+    (define (make-asking name width stack? run)
+      (make-full-asking name width stack? #f run))
+    (define (make-asking-question name stack? run)
+      (make-full-asking name 2 stack? #t run))
 
     (define (run-asking a m place)
       ((asking-run a) m place))
@@ -199,9 +264,7 @@
       (lambda (m number)
         (if (> number 55)
             (fail "NONEXISTENT")
-            (with-notice m (if (eq? (machine-flag? m number) wanted?)
-                               "YES"
-                               "NO")))))
+            (cons (eq? (machine-flag? m number) wanted?) m))))
 
     (define asking-functions
       (list (make-asking 'sto  2 #t (store-with (lambda (old x) x)))
@@ -217,8 +280,10 @@
             (make-asking 'eng  1 #f (format-as 'eng))
             (make-asking 'sf   2 #f (change-flag #t))
             (make-asking 'cf   2 #f (change-flag #f))
-            (make-asking 'fs?  2 #f (ask-flag #t))
-            (make-asking 'fc?  2 #f (ask-flag #f))))
+            (make-asking-question 'fs? #f (ask-flag #t))
+            (make-asking-question 'fc? #f (ask-flag #f))
+            (make-asking-question 'isg #t (count-with + <=))
+            (make-asking-question 'dse #t (count-with - >))))
 
     ;; The asking function with this name, or #f.
     (define (find-asking name)
@@ -253,4 +318,6 @@
 
     ;; Every built-in name, for help and to keep them from being reused.
     (define builtin-names
-      (append (map car functions) (map asking-name asking-functions)))))
+      (append (map car functions)
+              (map car questions)
+              (map asking-name asking-functions)))))

@@ -1,5 +1,5 @@
 ;;;; hp41/window.scm -- the GTK 4 window
-;;;; hp41c-scheme v0.8.0 -- made by Claude AI
+;;;; hp41c-scheme v0.9.0 -- made by Claude AI
 ;;;
 ;;; The window owns one variable, `calc`.  A click or a key press
 ;;; replaces it with the next calculator and redraws the display.
@@ -34,6 +34,7 @@
       .screen .level { font-size: 13px; opacity: 0.7; }
       .screen .x     { font-size: 25px; font-weight: bold; }
       .annunciator   { font-size: 11px; font-weight: bold; }
+      .screen.flash  { background: #f3eee6; }
 
       .status { color: #d9a441; font-size: 12px; }
 
@@ -78,7 +79,6 @@
         color: #b9bfa6; font-size: 11px; font-weight: bold;
         border-radius: 6px; padding: 0 2px;
       }
-      .legend.later { opacity: 0.4; }
       .legend.lit   { background: #b9bfa6; color: #1d2118; }
 
       /* USER, PRGM and ALPHA. */
@@ -204,25 +204,31 @@
       (define annunciator (make-label "annunciator" 1.0))
       (define status  (make-label "status" 0.0))
       (define menu (gtk-popover-new))
-      (define loaded-grid (make-grid 7))
       (define loaded-scroll (gtk-scrolled-window-new))
       (define hint (gtk-label-new "No functions loaded yet"))
-      (define loaded-names '())         ; functions that have a button
+      (define loaded-names #f)          ; the functions in the menu
       (define keypad '())               ; (button widget labels own legend)
       (define shown-state #f)           ; how the keypad looks now
-      (define news "")                  ; the last thing we loaded
+      (define news "")                  ; the last thing we loaded or saved
+      (define waiting? #f)              ; is a timer set for a program?
+      (define screen (gtk-box-new 'vertical 1))
 
       ;;; Showing
 
       (define (show-calc)
         (let ((m (calc-machine calc)))
-          (define (show-level label name letter)
+          ;; In PRGM mode the lines before this one take the place of
+          ;; the stack.
+          (define (show-level label name letter offset)
             (gtk-label-set-text
-             label (string-append name "  "
-                                  (show-number m (machine-ref m letter)))))
-          (show-level level-t "T" 't)
-          (show-level level-z "Z" 'z)
-          (show-level level-y "Y" 'y)
+             label
+             (if (calc-editing? calc)
+                 (calc-line-text calc offset)
+                 (string-append name "  "
+                                (show-number m (machine-ref m letter))))))
+          (show-level level-t "T" 't -3)
+          (show-level level-z "Z" 'z -2)
+          (show-level level-y "Y" 'y -1)
           (gtk-label-set-text level-x (calc-display calc))
           ;; A long message is cut short: hover to read all of it.
           (gtk-widget-set-tooltip-text level-x (calc-message calc))
@@ -232,7 +238,12 @@
       ;; a key.
       (define (advice)
         (case (keypad-mode)
-          ((name) "Press ALPHA to spell it, or pick from Functions")
+          ((name)
+           (case (calc-verb calc)
+             ((gto) "2 digits, or ALPHA name. For a new program: . .")
+             ((lbl) "2 digits, or ALPHA name ALPHA")
+             (else  "Press ALPHA to spell it, or pick from Functions")))
+          ((running) "Press R/S to stop")
           ((text) (and (calc-wants-name? calc)
                        "Spell the name, then press ALPHA"))
           ((assign) "Now press the key to put it on")
@@ -253,8 +264,39 @@
       (define (now next)
         (set! calc next)
         (set! shifted? #f)
+        (when (calc-beep? calc)
+          (beep)
+          (set! calc (calc-clear-beep calc)))
         (show-keypad)
-        (show-calc))
+        (show-menu)
+        (show-calc)
+        (carry-on))
+
+      ;; A program that isn't finished runs a little at a time, from a
+      ;; timer.  In between, GTK can draw and hear the keyboard.  A pause
+      ;; is just a longer wait.
+      (define (carry-on)
+        (when (and (calc-running? calc) (not waiting?))
+          (set! waiting? #t)
+          (g-timeout-add (if (calc-paused? calc) 1000 1)
+                         (lambda ()
+                           (set! waiting? #f)
+                           (cond ((calc-paused? calc)
+                                  (now (calc-resume calc)))
+                                 ((calc-running? calc)
+                                  (now (calc-tick calc 2000))))
+                           #f))))      ; don't repeat the timer
+
+      ;; Ring the bell of the terminal we were started from, and flash
+      ;; the display in case there isn't one.
+      (define (beep)
+        (write-string "\a" (current-error-port))
+        (flush-output-port (current-error-port))
+        (gtk-widget-add-css-class screen "flash")
+        (g-timeout-add 150
+                       (lambda ()
+                         (gtk-widget-remove-css-class screen "flash")
+                         #f)))
 
       ;; A function picked from the menu answers XEQ or ASN, if one of
       ;; them is waiting for a name.  Otherwise it runs.
@@ -270,7 +312,8 @@
 
       ;; What the calculator is waiting for decides what the keys do.
       (define (keypad-mode)
-        (cond ((calc-wants-letter? calc) 'letters)      ; STO . _
+        (cond ((calc-running? calc)      'running)
+              ((calc-wants-letter? calc) 'letters)      ; STO . _
               ((calc-wants-text? calc)   'text)         ; ALPHA
               ((calc-wants-name? calc)   'name)         ; XEQ __
               ((calc-wants-key? calc)    'assign)       ; ASN CUBE _
@@ -278,12 +321,14 @@
 
       ;; Redraw the buttons, but only if something about them changed.
       (define (show-keypad)
-        (let ((state (list (keypad-mode) shifted? (calc-user? calc))))
+        (let ((state (list (keypad-mode) (calc-verb calc) shifted?
+                           (calc-user? calc) (calc-editing? calc))))
           (unless (equal? state shown-state)
             (set! shown-state state)
             (gtk-label-set-text
              annunciator
              (string-append (if (calc-user? calc) " USER" "")
+                            (if (calc-editing? calc) " PRGM" "")
                             (if shifted? " SHIFT" "")
                             (if (calc-wants-text? calc) " ALPHA" "")))
             (for-each show-button keypad))))
@@ -297,9 +342,18 @@
             ((text)    (or back
                            (and (memv key '(alpha shift)) key)
                            (button-text button shifted?)))
-            ((name)    (or back (and (eq? key 'alpha) key)))
+            ((name)    (or back
+                           (and (eq? key 'alpha) key)
+                           (and (calc-wants-label? calc) (label-key? key)
+                                key)))
+            ((running) (and (eq? (button-key button #f) 'r/s) 'r/s))
             ((assign)  (and (not (memv key '(user prgm alpha catalog))) key))
-            (else      (and (or (not (key-note key)) (assigned key)) key)))))
+            (else      key))))
+
+      ;; Digits make a label.  GTO also takes a point.
+      (define (label-key? key)
+        (and (char? key)
+             (or (not (char=? key #\.)) (eq? (calc-verb calc) 'gto))))
 
       ;; The function you put on this key, if USER mode is on.
       (define (assigned key)
@@ -317,6 +371,7 @@
       ;; Is this mode button lit?
       (define (on? key)
         (or (and (eq? key 'user) (calc-user? calc))
+            (and (eq? key 'prgm) (calc-editing? calc))
             (and (eq? key 'alpha) (calc-wants-text? calc))))
 
       ;; Make a button match the keypad.
@@ -336,9 +391,7 @@
           (gtk-widget-set-sensitive widget (and key #t))
           (gtk-widget-set-tooltip-text
            widget
-           (if mine
-               (symbol->string mine)
-               (key-note (button-key button shifted?))))
+           (and mine (symbol->string mine)))
           (set-css-class! widget "on" (on? first))
           (set-css-class! widget "letter"
                           (and (memq (keypad-mode) '(letters text))
@@ -353,17 +406,12 @@
       ;; The small print: the shifted function, or yours if you put one
       ;; there.
       (define (show-legend legend button mine)
-        (let ((note (key-note (button-key button #t))))
-          (gtk-label-set-text legend
-                              (if mine
-                                  (symbol->string mine)
-                                  (button-label button #t)))
+        (let ((name (and mine (symbol->string mine))))
+          (gtk-label-set-text legend (or name (button-label button #t)))
           ;; A long name of your own must not widen the keypad.
           (set-property! legend 'max-width-chars (if mine 8 -1))
-          (gtk-widget-set-tooltip-text legend
-                                       (if mine (symbol->string mine) note))
-          (set-css-class! legend "assigned" mine)
-          (set-css-class! legend "later" (and note (not mine)))))
+          (gtk-widget-set-tooltip-text legend name)
+          (set-css-class! legend "assigned" mine)))
 
       ;; Is this one of Ctrl+something or Alt+something?  Leave those
       ;; to GTK.
@@ -388,6 +436,7 @@
       (define (pc-key name)
         (define (is? . names) (member name names))
         (case (keypad-mode)
+          ((running) (and (is? "space" "Escape") 'r/s))
           ((text)
            (cond ((is? "Return" "KP_Enter" "Escape") 'alpha)
                  ((is? "BackSpace") 'back)
@@ -396,64 +445,87 @@
           ((name)
            (cond ((is? "Return" "KP_Enter") 'alpha)
                  ((is? "BackSpace" "Escape") 'back)
-                 ((keyname->char name)
-                  => (lambda (letter)       ; no need to press ALPHA first
-                       (press 'alpha)
-                       letter))
-                 (else #f)))
+                 ((and (calc-wants-label? calc) (keyname->key name))
+                  => (lambda (key)
+                       (if (char? key) key (spell name))))
+                 (else (spell name))))
           (else
            (or (and (is? "Escape") (calc-waiting?) 'back)
                ;; In "STO __", x means the X register.
                (and (calc-asking? calc) (keyname->letter name))
                (keyname->key name)))))
 
+      ;; Start on a name with its first letter, without ALPHA.
+      (define (spell name)
+        (let ((letter (keyname->char name)))
+          (when letter (press 'alpha))
+          letter))
+
       (define (calc-waiting?)
         (or (calc-asking? calc) (calc-wants-key? calc)))
 
-      ;;; Loading functions
+      ;;; Loading and saving
 
-      (define (load-file file)
+      ;; Show what went wrong, or what went well.
+      (define (report-on file message action)
         (guard (e ((error-object? e)
                    (set! news (string-append file ": " (error->string e)))))
-          (set! calc (load-functions calc file))
-          (set! news (string-append "Loaded " file))
-          (add-loaded-buttons))
+          (action)
+          (set! news (string-append message file)))
+        (show-menu)
         (show-calc))
 
-      (define (choose-file)
+      (define (load-file file)
+        (report-on file "Loaded "
+                   (lambda () (set! calc (load-functions calc file)))))
+
+      (define (save-file file)
+        (report-on file "Saved " (lambda () (save-programs calc file))))
+
+      (define file-filters
+        '(("Function files" "txt" "scm") ("All files" "*")))
+
+      (define (choose-load)
         (gtk-file-open window
                        (lambda (file) (when file (load-file file)))
                        title: "Load functions"
                        initial-folder: (current-directory)
-                       filters: '(("Function files" "txt" "scm")
-                                  ("All files" "*"))))
+                       filters: file-filters))
 
-      ;; One button for each loaded function that has none yet.
-      (define (add-loaded-buttons)
-        (for-each
-         (lambda (name)
-           (unless (memq name loaded-names)
-             (let ((place (length loaded-names)))
-               (gtk-grid-attach loaded-grid
-                                (make-button (symbol->string name) "loaded"
-                                             (lambda ()
-                                               (gtk-popover-popdown menu)
-                                               (pick name)))
-                                (modulo place 4) (quotient place 4) 1 1)
-               (set! loaded-names (cons name loaded-names)))))
-         (calc-added-names calc))
-        (show-hint))
+      (define (choose-save)
+        (gtk-file-save window
+                       (lambda (file) (when file (save-file file)))
+                       title: "Save programs"
+                       initial-name: "my-programs.txt"
+                       initial-folder: (current-directory)))
 
-      ;; An empty menu says so.
-      (define (show-hint)
-        (gtk-widget-set-visible hint (null? loaded-names))
-        (gtk-widget-set-visible loaded-scroll (pair? loaded-names)))
+      ;; A button for each function of yours.  Make them all again when
+      ;; the list has changed.
+      (define (show-menu)
+        (let ((names (calc-added-names calc)))
+          (unless (equal? names loaded-names)
+            (set! loaded-names names)
+            (gtk-widget-set-visible hint (null? names))
+            (gtk-widget-set-visible loaded-scroll (pair? names))
+            (let ((grid (make-grid 7)))
+              (gtk-widget-set-margins grid 3)
+              (let loop ((names names) (place 0))
+                (unless (null? names)
+                  (gtk-grid-attach grid (make-menu-button (car names))
+                                   (modulo place 4) (quotient place 4) 1 1)
+                  (loop (cdr names) (+ place 1))))
+              (gtk-scrolled-window-set-child loaded-scroll grid)))))
+
+      (define (make-menu-button name)
+        (make-button (symbol->string name) "loaded"
+                     (lambda ()
+                       (gtk-popover-popdown menu)
+                       (pick name))))
 
       ;;; Building
 
       (define (build-screen)
-        (let ((screen (gtk-box-new 'vertical 1))
-              (top    (gtk-box-new 'horizontal 4)))
+        (let ((top (gtk-box-new 'horizontal 4)))
           (gtk-widget-add-css-class screen "screen")
           (gtk-box-append* top level-t annunciator)
           (gtk-box-append* screen top level-z level-y level-x)
@@ -509,21 +581,22 @@
           (gtk-scrolled-window-set-policy loaded-scroll 'never 'automatic)
           (set-property! loaded-scroll 'propagate-natural-height #t)
           (set-property! loaded-scroll 'max-content-height 320)
-          (gtk-widget-set-margins loaded-grid 3)
-          (gtk-scrolled-window-set-child loaded-scroll loaded-grid)
           (gtk-box-append* box
                            hint
                            loaded-scroll
-                           (make-button "Load functions…" "load"
-                                        (lambda ()
-                                          (gtk-popover-popdown menu)
-                                          (choose-file))))
-          (show-hint)
+                           (menu-command "Load functions…" choose-load)
+                           (menu-command "Save programs…" choose-save))
+          (show-menu)
           (gtk-popover-set-child menu box)
           (gtk-popover-set-has-arrow menu #f)
           (gtk-menu-button-set-label button "Functions")
           (set-property! button 'popover menu)
           button))
+
+      (define (menu-command text action)
+        (make-button text "load" (lambda ()
+                                   (gtk-popover-popdown menu)
+                                   (action))))
 
       (define (build-window)
         (let ((box  (gtk-box-new 'vertical 10))

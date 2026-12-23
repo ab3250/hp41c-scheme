@@ -1,16 +1,15 @@
 ;;;; hp41/loader.scm -- load functions from a file
-;;;; hp41c-scheme v0.8.0 -- made by Claude AI
+;;;; hp41c-scheme v0.9.0 -- made by Claude AI
 
 (define-library (hp41 loader)
 
-  (export load-functions)
+  (export load-functions save-programs)
 
   (import (scheme base)
           (scheme file)
           (scheme load)
           (hp41 words)
           (hp41 calc)
-          (hp41 keystrokes)
           (hp41 user))
 
   (begin
@@ -23,7 +22,7 @@
         (error "no such file"))
       (if (scheme-file? file)
           (load-scheme c file)
-          (add-keystroke-functions c (read-words file))))
+          (calc-add-programs c (read-words file))))
 
     (define (scheme-file? file)
       (let ((size (string-length file)))
@@ -45,7 +44,7 @@
 
     ;;; --- Text files --------------------------------------------------
 
-    ;; All the words in a file.  A # starts a comment.
+    ;; All the words in a file.
     (define (read-words file)
       (call-with-input-file file
         (lambda (port)
@@ -53,11 +52,26 @@
             (let ((line (read-line port)))
               (if (eof-object? line)
                   words
-                  (loop (append words
-                                (split-words (without-comment line))))))))))
+                  (loop (append words (split-words line)))))))))
 
-    (define (without-comment line)
-      (let loop ((i 0))
-        (cond ((= i (string-length line)) line)
-              ((char=? (string-ref line i) #\#) (substring line 0 i))
-              (else (loop (+ i 1))))))))
+    (define first-line "# Programs saved by hp41c-scheme")
+
+    ;; Write your programs to a file that can be loaded again.  Raises an
+    ;; error if there are none.
+    (define (save-programs c file)
+      (let ((text (calc-programs-text c)))
+        (when (string=? text "")
+          (error "no programs with a name to save"))
+        (when (scheme-file? file)
+          (error "programs are text, so the name can't end in .scm"))
+        ;; Replace a file we saved before, but never one you wrote: your
+        ;; comments would be lost.
+        (when (file-exists? file)
+          (unless (equal? (call-with-input-file file read-line) first-line)
+            (error "there is already a file that save did not make"))
+          (delete-file file))
+        (call-with-output-file file
+          (lambda (port)
+            (write-string first-line port)
+            (write-string "\n\n" port)
+            (write-string text port)))))))

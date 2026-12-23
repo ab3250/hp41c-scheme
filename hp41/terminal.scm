@@ -1,5 +1,5 @@
 ;;;; hp41/terminal.scm -- use the calculator from a terminal
-;;;; hp41c-scheme v0.8.0 -- made by Claude AI
+;;;; hp41c-scheme v0.9.0 -- made by Claude AI
 ;;;
 ;;; You type words separated by spaces, such as "3 4 +".  Each word is
 ;;; a key or a whole number.
@@ -9,6 +9,8 @@
   (export press-line run-terminal)
 
   (import (scheme base)
+          (only (chicken base) sleep)
+          (only (chicken process signal) set-signal-handler! signal/int)
           (scheme char)
           (scheme write)
           (hp41 words)
@@ -26,6 +28,8 @@
         (cond ((calc-asking? c) (press-answer c name))
               ((calc-wants-name? c)
                (calc-answer-name c (if (string=? word "\"\"") "" word)))
+              ((quoted-text word)
+               => (lambda (text) (calc-enter-text c text)))
               ((calc-wants-key? c) (press-assign c word name))
               ((calc-key? c name) (calc-press c name))
               ((number-word? word)
@@ -69,17 +73,46 @@
     (define (press-line c line)
       (let loop ((c c) (words (split-words line)))
         (cond ((null? words) (calc-end-entry c))
+              ((calc-running? c) (loop (finish-running c) words))
               ((and (word-is? (car words) "alpha")
                     (not (calc-wants-name? c)))
                (press-text c (cdr words)))
               (else
-               (let ((next (press-word c (car words))))
+               (let ((next (finish-running (press-word c (car words)))))
                  (if (calc-message next)
                      next
                      (loop next (cdr words))))))))
 
     (define (word-is? word name)
       (string=? (string-downcase word) name))
+
+    ;;; --- Running programs --------------------------------------------
+
+    ;; Ctrl-C stops a program, like R/S on the keypad.
+    (define stop-wanted? #f)
+
+    (define (watch-for-ctrl-c)
+      (set-signal-handler! signal/int
+                           (lambda (signal) (set! stop-wanted? #t))))
+
+    ;; Keep going until the program stops.  PSE shows X for a second.
+    (define (finish-running c)
+      (set! stop-wanted? #f)
+      (let loop ((c (ring c)))
+        (cond ((not (calc-running? c)) c)
+              (stop-wanted? (calc-stop c))
+              ((calc-paused? c)
+               (say "  X  " (calc-display c))
+               (sleep 1)
+               (loop (ring (calc-resume c))))
+              (else (loop (ring (calc-tick c 5000)))))))
+
+    (define (ring c)
+      (cond ((calc-beep? c)
+             (write-string "\a")
+             (flush-output-port)
+             (calc-clear-beep c))
+            (else c)))
 
     ;;; --- The loop ----------------------------------------------------
 
@@ -88,6 +121,15 @@
       (newline))
 
     (define (show c)
+      (if (calc-editing? c) (show-lines c) (show-stack c)))
+
+    ;; In PRGM mode, show the lines before this one instead of the stack.
+    (define (show-lines c)
+      (say "     " (calc-line-text c -2))
+      (say "     " (calc-line-text c -1))
+      (say "  >  " (calc-display c)))
+
+    (define (show-stack c)
       (let ((m (calc-machine c)))
         (say "  T  " (show-number m (machine-ref m 't)))
         (say "  Z  " (show-number m (machine-ref m 'z)))
@@ -102,7 +144,8 @@
       (newline)
       (say "Memory: 5 sto 1, rcl 1, sto + 1.  Display: fix 2, sci 4, all.")
       (say "Your keys: asn cube ln, then user.  Text: alpha Hello, aview.")
-      (say "Also: xeq NAME, back, help, quit, load FILE"))
+      (say "Programs: prgm to write one, list NAME, save FILE, load FILE.")
+      (say "Also: xeq NAME, back, help, quit.  Ctrl-C stops a program."))
 
     (define (command? words name)
       (word-is? (car words) name))
@@ -122,12 +165,32 @@
           (say "Loaded " file)
           loaded)))
 
+    (define (save-file c words)
+      (guard (e ((error-object? e)
+                 (say "Could not save: " (error->string e))))
+        (when (null? words)
+          (error "save needs a file name, such as my.txt"))
+        (save-programs c (car words))
+        (say "Saved " (car words))))
+
+    ;; "list cube" shows a program, and "list" shows them all.
+    (define (list-programs c words)
+      (if (null? words)
+          (say (calc-programs-text c))
+          (let ((lines (calc-program-lines c (word->name (car words)))))
+            (if lines
+                (for-each (lambda (line) (say "  " line)) lines)
+                (say "No program called " (car words))))))
+
     ;; files: names of function files to load before starting
     (define (run-terminal files)
-      (say "HP-41C style calculator, v0.8.0.  Type help or quit.")
+      (say "HP-41C style calculator, v0.9.0.  Type help or quit.")
+      (watch-for-ctrl-c)
       (let loop ((c (load-files new-calc files)))
         (show c)
-        (display (if (calc-user? c) "USER> " "> "))
+        (display (string-append (if (calc-user? c) "USER" "")
+                                (if (calc-editing? c) "PRGM" "")
+                                "> "))
         (flush-output-port)
         (let ((line (read-line)))
           (if (eof-object? line)
@@ -138,4 +201,10 @@
                       ((command? words "help") (help c) (loop c))
                       ((command? words "load")
                        (loop (load-files c (cdr words))))
+                      ((command? words "save")
+                       (save-file c (cdr words))
+                       (loop c))
+                      ((command? words "list")
+                       (list-programs c (cdr words))
+                       (loop c))
                       (else (loop (press-line c line)))))))))))

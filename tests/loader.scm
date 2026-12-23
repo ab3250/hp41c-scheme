@@ -1,5 +1,5 @@
 ;;;; tests/loader.scm -- tests for functions loaded from files
-;;;; hp41c-scheme v0.8.0 -- made by Claude AI
+;;;; hp41c-scheme v0.9.0 -- made by Claude AI
 
 (import (scheme base)
         (scheme file)
@@ -48,6 +48,13 @@
     (test "dist" "5" (shown c "1 1 4 5 dist"))
     (test "result is lifted" "13" (shown c "2 cube 5 +"))
     (test "original has no cube" "NONEXISTENT" (shown plain-calc "2 cube"))))
+
+(test-group "example programs"
+  (let ((c (load-functions plain-calc "examples/programs.txt")))
+    (test "sumto" "5050" (shown c "100 sumto"))
+    (test "a prime" "97" (shown c "97 prime?"))
+    (test "not a prime" "7" (shown c "91 prime?"))
+    (test "loan" "PAY 1199.10" (shown c "loan 200000 r/s 30 r/s 6 r/s"))))
 
 (test-group "example Scheme file"
   (let ((c (load-functions plain-calc "examples/functions.scm")))
@@ -102,8 +109,10 @@
         (error-from (lambda () (keys "lbl 5 1 end"))))
   (test "built-in name" "name is built in: enter"
         (error-from (lambda () (keys "lbl enter 1 end"))))
-  (test "calls itself" "unknown word: a"
-        (error-from (lambda () (keys "lbl a a end"))))
+  (test "no such label" "no lbl for gto 05 in: a"
+        (error-from (lambda () (keys "lbl a gto 05 end"))))
+  (test "no such program" "unknown word: b"
+        (error-from (lambda () (keys "lbl a gto b end"))))
   (test "no such file" "no such file"
         (error-from (lambda () (load-functions plain-calc "nowhere.txt")))))
 

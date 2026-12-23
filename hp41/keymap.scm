@@ -1,5 +1,5 @@
 ;;;; hp41/keymap.scm -- the buttons, and what the PC keyboard does
-;;;; hp41c-scheme v0.8.0 -- made by Claude AI
+;;;; hp41c-scheme v0.9.0 -- made by Claude AI
 ;;;
 ;;; Nothing here but data and a lookup, so it can be tested without a
 ;;; window.  Change these tables to rearrange the calculator.
@@ -8,7 +8,7 @@
 
   (export button-rows
           button-label button-key button-width button-style
-          button-text button-letter key-note
+          button-text button-letter
           keyname->key keyname->letter keyname->char)
 
   (import (scheme base)
@@ -67,16 +67,6 @@
          (5 digit    "."    #\.        "LASTx" lastx #\, #\.)
          (5 function "R/S"  r/s        "VIEW"  view  #f  #f))))
 
-    ;; Keys that do nothing yet.  They are greyed out, unless you put a
-    ;; function of your own on them.
-    (define programs "Coming in step 0.9, programs")
-    (define later
-      '(prgm lbl gto sst bst isg rtn x=y? x<=y? x>y? x=0? beep r/s))
-
-    ;; Why a key does nothing, or #f if it works.
-    (define (key-note key)
-      (and (memv key later) programs))
-
     (define button-width car)
     (define button-style cadr)
 
@@ -121,7 +111,9 @@
         ("s" . shift)          ("p" . pi)
         ("m" . sto)            ("r" . rcl)
         ("a" . alpha)          ("u" . user)
-        ("q" . xeq)))
+        ("q" . xeq)            ("g" . gto)
+        ("w" . prgm)           ("space" . r/s)
+        ("Page_Down" . sst)    ("Page_Up" . bst)))
 
     ;; Characters whose GTK name is a word.
     (define character-names

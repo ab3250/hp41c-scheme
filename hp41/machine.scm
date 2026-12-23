@@ -1,5 +1,5 @@
 ;;;; hp41/machine.scm -- everything the calculator remembers
-;;;; hp41c-scheme v0.8.0 -- made by Claude AI
+;;;; hp41c-scheme v0.9.0 -- made by Claude AI
 ;;;
 ;;; The stack, 100 storage registers, 56 flags and the display format.
 ;;; Every function on the calculator takes one machine and returns the
@@ -14,6 +14,7 @@
           machine-style machine-digits with-format
           machine-notice with-notice
           machine-alpha with-alpha
+          machine-beep? with-beep
           show-number show-typed)
 
   (import (scheme base)
@@ -24,7 +25,8 @@
   (begin
 
     (define-record-type machine
-      (make-machine stack registers flags style digits notice alpha)
+      (make-machine stack registers flags style digits notice alpha
+                    beep?)
       machine?
       (stack     machine-stack)
       (registers machine-registers)     ; a vector of 100 numbers
@@ -32,7 +34,8 @@
       (style     machine-style)         ; fix, sci, eng or all
       (digits    machine-digits)        ; the 4 in FIX 4
       (notice    machine-notice)        ; text to show instead of X, or #f
-      (alpha     machine-alpha))        ; the ALPHA register, up to 24 letters
+      (alpha     machine-alpha)         ; the ALPHA register, up to 24 letters
+      (beep?     machine-beep?))        ; should somebody make a noise?
 
     (define zero (exact->hp 0))
 
@@ -48,33 +51,34 @@
       (make-machine empty-stack
                     (make-vector 100 zero)
                     (vector-with (vector-with (make-vector 56 #f) 28 #t) 29 #t)
-                    'fix 4 #f ""))
+                    'fix 4 #f "" #f))
 
     ;;; --- Changing one part -------------------------------------------
 
     (define (with-stack m stack)
       (make-machine stack (machine-registers m) (machine-flags m)
                     (machine-style m) (machine-digits m) (machine-notice m)
-                    (machine-alpha m)))
+                    (machine-alpha m) (machine-beep? m)))
 
     (define (with-registers m registers)
       (make-machine (machine-stack m) registers (machine-flags m)
                     (machine-style m) (machine-digits m) (machine-notice m)
-                    (machine-alpha m)))
+                    (machine-alpha m) (machine-beep? m)))
 
     (define (with-flags m flags)
       (make-machine (machine-stack m) (machine-registers m) flags
                     (machine-style m) (machine-digits m) (machine-notice m)
-                    (machine-alpha m)))
+                    (machine-alpha m) (machine-beep? m)))
 
     (define (with-format m style digits)
       (make-machine (machine-stack m) (machine-registers m) (machine-flags m)
-                    style digits (machine-notice m) (machine-alpha m)))
+                    style digits (machine-notice m) (machine-alpha m)
+                    (machine-beep? m)))
 
     (define (with-notice m notice)
       (make-machine (machine-stack m) (machine-registers m) (machine-flags m)
                     (machine-style m) (machine-digits m) notice
-                    (machine-alpha m)))
+                    (machine-alpha m) (machine-beep? m)))
 
     ;; The ALPHA register keeps the last 24 characters.
     (define (with-alpha m text)
@@ -82,7 +86,13 @@
         (make-machine (machine-stack m) (machine-registers m)
                       (machine-flags m) (machine-style m) (machine-digits m)
                       (machine-notice m)
-                      (substring text extra (string-length text)))))
+                      (substring text extra (string-length text))
+                      (machine-beep? m))))
+
+    (define (with-beep m on?)
+      (make-machine (machine-stack m) (machine-registers m)
+                    (machine-flags m) (machine-style m) (machine-digits m)
+                    (machine-notice m) (machine-alpha m) on?))
 
     ;; Turn a function on stacks into a function on machines.  Most of
     ;; the calculator's functions only care about the stack.
