@@ -1,5 +1,5 @@
 ;;;; hp41/functions.scm -- the built-in functions
-;;;; hp41c-scheme v0.7.0 -- made by Claude AI
+;;;; hp41c-scheme v0.8.0 -- made by Claude AI
 ;;;
 ;;; Three dispatch tables: functions that only use the stack, functions
 ;;; that use the rest of the machine, and functions that ask for a
@@ -136,7 +136,9 @@
             (cons 'cls  clear-sums)
             (cons 'mean (statistic mean))
             (cons 'sdev (statistic deviation))
-            (cons 'all  (lambda (m) (with-format m 'all 0)))))
+            (cons 'all  (lambda (m) (with-format m 'all 0)))
+            (cons 'cla  (lambda (m) (with-alpha m "")))
+            (cons 'aview (lambda (m) (with-notice m (machine-alpha m))))))
 
     ;; One table of functions from machine to machine.
     (define functions
@@ -177,6 +179,11 @@
     (define (view m place)
       (with-notice m (show-number m (machine-ref m place))))
 
+    ;; ARCL adds a number, as displayed, to the ALPHA register.
+    (define (alpha-recall m place)
+      (with-alpha m (string-append (machine-alpha m)
+                                   (show-number m (machine-ref m place)))))
+
     (define (format-as style)
       (lambda (m digits) (with-format m style digits)))
 
@@ -204,6 +211,7 @@
             (make-asking 'st/  2 #t (store-with hp/))
             (make-asking 'rcl  2 #t recall)
             (make-asking 'view 2 #t view)
+            (make-asking 'arcl 2 #t alpha-recall)
             (make-asking 'fix  1 #f (format-as 'fix))
             (make-asking 'sci  1 #f (format-as 'sci))
             (make-asking 'eng  1 #f (format-as 'eng))

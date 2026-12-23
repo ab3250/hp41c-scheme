@@ -1,4 +1,4 @@
-# hp41c-scheme v0.7.0 -- made by Claude AI
+# hp41c-scheme v0.8.0 -- made by Claude AI
 # -R r7rs loads the r7rs egg, so files can use define-library.
 CSC  = csc -X r7rs -R r7rs
 CSI  = csi -R r7rs
@@ -47,6 +47,7 @@ test: $(LIBS)
 	$(CSI) -s tests/math.scm
 	$(CSI) -s tests/calc.scm
 	$(CSI) -s tests/memory.scm
+	$(CSI) -s tests/user.scm
 	$(CSI) -s tests/loader.scm
 	$(CSI) -s tests/keymap.scm
 

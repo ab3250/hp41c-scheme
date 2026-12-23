@@ -1,5 +1,5 @@
 ;;;; tests/stack.scm -- tests for (hp41 stack)
-;;;; hp41c-scheme v0.7.0 -- made by Claude AI
+;;;; hp41c-scheme v0.8.0 -- made by Claude AI
 
 (import (scheme base)
         (test)

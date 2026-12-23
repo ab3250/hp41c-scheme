@@ -1,5 +1,5 @@
 ;;;; tests/memory.scm -- registers, flags, formats and statistics
-;;;; hp41c-scheme v0.7.0 -- made by Claude AI
+;;;; hp41c-scheme v0.8.0 -- made by Claude AI
 
 (import (scheme base)
         (test)

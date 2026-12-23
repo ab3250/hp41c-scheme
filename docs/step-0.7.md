@@ -21,7 +21,8 @@ On the PC keyboard, `m` is STO (memory) and `r` is RCL.
 
 ## In the terminal and in text files
 
-`5 sto 1`, `rcl 1`, `3 sto + 1`, `rcl y`, `fix 2`, `sf 5`, `view 1`. These have no button yet:
+`5 sto 1`, `rcl 1`, `3 sto + 1`, `rcl y`, `fix 2`, `sf 5`, `view 1`. These have no button,
+but since step 0.8 you can run them with XEQ:
 
 - `clrg` clears every register, and `fc?` asks if a flag is clear
 - `mean` and `sdev` give the average and standard deviation. X gets the answer for x, Y for y
@@ -73,4 +74,4 @@ Nothing changes in the machine until the answer is complete, so cancelling is fr
 - Flags 28 (point or comma) and 29 (separate thousands) work. Others are just switches for you.
 - Everything is forgotten when you quit. Saving comes in step 1.0.
 
-<sub>v0.7.0 · made by Claude AI</sub>
+<sub>v0.8.0 · made by Claude AI</sub>
