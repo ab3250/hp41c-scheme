@@ -1,0 +1,49 @@
+# examples/programs.txt -- programs with tests, loops and questions
+# hp41c-scheme v0.9.0 -- made by Claude AI
+#
+# Load with:  load examples/programs.txt
+
+lbl sumto         # 1 + 2 + ... + x, with a loop.  100 sumto is 5050
+  sto 00
+  0
+  lbl 01
+    rcl 00 +
+    dse 00        # take 1 from register 00.  Skip the next step at 0
+    gto 01
+end
+
+lbl prime?        # smallest number that divides x.  x itself if prime
+  sto 01
+  2 sto 02
+  lbl 01
+    rcl 01  rcl 02 x^2
+    x>y?          # tried far enough: x is prime
+    gto 02
+    rcl 01  rcl 02  mod
+    x=0?          # it divides
+    gto 03
+    1 sto + 02
+    gto 01
+  lbl 02  rcl 01  rtn
+  lbl 03  rcl 02
+end
+
+lbl countdown     # 3 2 1 beep
+  3 sto 00
+  lbl 01
+    rcl 00 pse
+    dse 00
+    gto 01
+  beep
+end
+
+lbl loan          # monthly payment.  Answer each question, then R/S
+  "AMOUNT?" prompt  sto 01
+  "YEARS?" prompt   12 *  sto 02
+  "RATE %?" prompt  1200 /  sto 03
+  rcl 01  rcl 03 *
+  1  1 rcl 03 +  rcl 02 chs y^x  -
+  /
+  fix 2
+  "PAY " arcl x aview
+end

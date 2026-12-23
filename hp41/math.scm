@@ -1,5 +1,5 @@
 ;;;; hp41/math.scm -- SIN, LOG, Y^X and friends
-;;;; hp41c-scheme v0.8.0 -- made by Claude AI
+;;;; hp41c-scheme v0.9.0 -- made by Claude AI
 ;;;
 ;;; Scheme's own sin, log and so on work in floating point, which is
 ;;; good for about 16 digits.  We need 10, so there is room to spare,
@@ -12,6 +12,7 @@
 
   (export real->hp
           hp-sqrt hp-square hp-inverse
+          hp-int hp-frc hp-abs hp-mod
           hp-ln hp-log hp-exp hp-exp10 hp-power
           hp-sin hp-cos hp-tan hp-asin hp-acos hp-atan
           pi hp-pi
@@ -49,6 +50,16 @@
 
     (define pi (* 4 (atan 1)))
     (define hp-pi (real->hp pi))
+
+    ;; -3.7 is -3 and -0.7.
+    (define hp-int (on-number truncate))
+    (define hp-frc (on-number (lambda (x) (- x (truncate x)))))
+    (define hp-abs (on-number abs))
+
+    ;; What is left of y after taking away whole x's.
+    (define (hp-mod y x)
+      (let ((y (hp->exact y)) (x (hp->exact x)))
+        (real->hp (if (zero? x) y (- y (* x (floor (/ y x))))))))
 
     ;;; --- Logarithms --------------------------------------------------
 

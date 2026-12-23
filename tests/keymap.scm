@@ -1,5 +1,5 @@
 ;;;; tests/keymap.scm -- tests for (hp41 keymap)
-;;;; hp41c-scheme v0.8.0 -- made by Claude AI
+;;;; hp41c-scheme v0.9.0 -- made by Claude AI
 
 (import (scheme base)
         (test)
@@ -8,9 +8,9 @@
 
 (define buttons (apply append button-rows))
 
-;; A key must work, or have a note, or be one the window looks after.
+;; A key must work, or be one the window looks after.
 (define (good-key? key)
-  (or (memv key '(shift catalog)) (key-note key) (calc-key? new-calc key)))
+  (or (memv key '(shift catalog)) (calc-key? new-calc key)))
 
 (define (bad-labels shifted?)
   (let loop ((buttons buttons) (bad '()))

@@ -1,5 +1,5 @@
 ;;;; tests/math.scm -- tests for (hp41 math) and its keys
-;;;; hp41c-scheme v0.8.0 -- made by Claude AI
+;;;; hp41c-scheme v0.9.0 -- made by Claude AI
 
 (import (scheme base)
         (test)
@@ -23,6 +23,14 @@
   (test "compound interest" "2.718281815" (shown "1.00000001 1e8 y^x"))
   (test "OUT OF RANGE" (shown "9e99 9e99 y^x"))
   (test "0" (shown ".5 9e99 y^x")))
+
+(test-group "whole numbers"
+  (test "-3" (shown "-3.7 int"))
+  (test "-0.7" (shown "-3.7 frc"))
+  (test "3.7" (shown "-3.7 abs"))
+  (test "1" (shown "10 3 mod"))
+  (test "2" (shown "-10 3 mod"))
+  (test "MOD 0" "10" (shown "10 0 mod")))
 
 (test-group "logarithms"
   (test "0.6931471806" (shown "2 ln"))
