@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=HP-41C style calculator
+Comment=Programmable RPN calculator
+Exec=hp41c
+Icon=hp41c
+Categories=Utility;Calculator;
+Keywords=RPN;calculator;programmable;
+Terminal=false
+X-AppImage-Version=1.2.0

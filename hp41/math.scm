@@ -1,5 +1,5 @@
 ;;;; hp41/math.scm -- SIN, LOG, Y^X and friends
-;;;; hp41c-scheme v1.0.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 ;;;
 ;;; Scheme's own sin, log and so on work in floating point, which is
 ;;; good for about 16 digits.  We need 10, so there is room to spare,

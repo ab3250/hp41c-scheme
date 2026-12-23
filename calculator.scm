@@ -1,5 +1,5 @@
 ;;;; calculator.scm -- start the terminal calculator (make run)
-;;;; hp41c-scheme v1.0.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 ;;;
 ;;; Options: --dir FOLDER, --help, and function files to load.
 

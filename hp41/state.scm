@@ -1,5 +1,5 @@
 ;;;; hp41/state.scm -- a whole calculator as a list, and back
-;;;; hp41c-scheme v1.0.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 ;;;
 ;;; The list is only data.  Reading it back runs nothing, and anything
 ;;; that makes no sense in it raises an error.

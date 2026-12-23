@@ -1,5 +1,5 @@
 ;;;; hp41/keymap.scm -- the buttons, and what the PC keyboard does
-;;;; hp41c-scheme v1.0.0 -- made by Claude AI
+;;;; hp41c-scheme v1.2.0 -- made by Claude AI
 ;;;
 ;;; Nothing here but data and a lookup, so it can be tested without a
 ;;; window.  Change these tables to rearrange the calculator.
