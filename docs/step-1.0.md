@@ -6,9 +6,8 @@ are all still there.
 ## First, update the gtk4 egg
 
 ```sh
-cd gtk4-egg/gtk4-egg
-chicken-install -s
-cd ../..
+git clone https://github.com/ab3250/gtk4-egg /tmp/gtk4-egg
+(cd /tmp/gtk4-egg && chicken-install -s)
 make window
 ```
 

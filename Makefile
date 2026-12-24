@@ -52,7 +52,8 @@ hp41.window.so: hp41.store.so hp41.keymap.so | gtk4-egg-1.3
 gtk4-egg-1.3:
 	@chicken-status gtk4 2>/dev/null | grep -qE 'version: (1\.([3-9]|[1-9][0-9])|[2-9])' || \
 	  { echo "The window needs the gtk4 egg, version 1.3 or later:"; \
-	    echo "    cd gtk4-egg/gtk4-egg && chicken-install -s"; exit 1; }
+	    echo "    git clone https://github.com/ab3250/gtk4-egg"; \
+	    echo "    cd gtk4-egg && chicken-install -s"; exit 1; }
 
 window: $(LIBS) hp41.window.so
 	@$(CSI) -s window.scm $(OPTIONS) $(FILES)

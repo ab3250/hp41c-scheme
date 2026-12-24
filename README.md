@@ -15,7 +15,7 @@ any key.
 ```sh
 chicken-install r7rs test   # once, if you don't have the eggs (may need root)
 make test                   # build and run the tests
-make window                 # the GTK window (needs the gtk4 egg 1.3)
+make window                 # the GTK window (needs the gtk4 egg, see below)
 make run                    # the same calculator in a terminal
 make window FILES="examples/functions.txt examples/functions.scm"
 make program                # build an ordinary program, ./hp41c
@@ -26,6 +26,9 @@ make repl                   # try the Scheme code interactively
 
 Your programs, functions, settings and colors are kept in `~/.config/hp41c-scheme`. For another
 folder, use `--dir folder` or set the environment variable `HP41C_DIR`.
+
+The window needs version 1.3 or later of the
+[gtk4 egg](https://github.com/ab3250/gtk4-egg).
 
 ## Steps
 
